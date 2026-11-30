@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - November 29, 2026 | Densanon</title>
+  <title>AI Morning Digest - November 30, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,30 +15,75 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">November 29, 2026</div>
+        <div class="digest-date-badge">November 30, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">A thin Saturday in AI: just two items, both from Simon Willison. The useful one argues that frontier text models now produce better illustrations as code (SVG, HTML/CSS, Blender scripts, shaders) than dedicated image models do as bitmaps.</p>
+        <p class="digest-intro">Agent safety and agent control dominate today&#x27;s research: Trident bounds how much untrusted data can steer an agent&#x27;s plan, and a DFT-workflow paper keeps LLM agents out of the live recovery loop. Simon Willison says coding agents have shifted engineering work from typing code to judgment, and Arm shows a fully on-device speech translation stack running on phones and a Raspberry Pi.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
-        <h2 class="digest-section-title">Research &amp; Models</h2>
+        <h2 class="digest-section-title">Research &amp; Papers</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Code-driven AI illustrations are more useful than images from dedicated image models</h3>
-              <span class="digest-source">Simon Willison</span>
+              <h3>Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Frontier LLMs released in the second half of 2026 are much better at visual reasoning and design. Willison argues that images written as code (SVG, HTML/CSS, Canvas, Blender scripts, WebGPU shaders, PDF) beat bitmap image-model output because you can keep editing them without iteration glitches.</li>
-              <li>Demo: Gemini 4 Neon produced a 1970s-style SVG poster for the Kakapo recovery project after a few rounds of fixes. Its population figures (325 birds in 2026, up from 51 in 1995) came from Google searches, and Willison checked that they were correct.</li>
-              <li>He names Claude Opus 5.5, GPT-6 Astra and Gemini 4 Neon as good at making game assets through code, and ties this to the &#x27;vibe game development&#x27; boom.</li>
-              <li>Bitmap models still glitch, draw text as shapes and are &#x27;inherently flat&#x27;. He keeps them for photorealism, and notes Ideogram 4.0&#x27;s claimed bounding-box layout control through structured JSON prompts.</li>
+              <li>Trident splits an agent across three LLMs: a Planner that never reads raw untrusted text, a Data-LLM that reads it but holds no permissions, and a Policy-LLM that writes security policies. A deterministic reference monitor checks every output.</li>
+              <li>Untrusted data reaches the planner only through finite-range answers, metered by an influence budget and a feedback budget, which caps an attacker at 2^(β+σ) observable traces. The proofs are machine-checked in Lean.</li>
+              <li>On the new ReplanInject benchmark, Trident completes 54% to 74% of tasks under attack, which the authors say beats the other defenses they tested on average. With a human in the loop, no tested attack succeeds.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2611.35150" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Keeping the Agent Out of the Hot Loop: Self-Healing DFT Workflows Across HPC Centers</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>The authors built LeDFTBuddy, where agents watch workflow state through typed read-only tools, diagnose incidents and draft issues and PRs. Fixes pass adversarial review and human approval before deployment.</li>
+              <li>Across several HPC centers the deterministic outer loop saw 1,677 remote workflow errors, recovered 731 with deployed logic, backfilled 8,343 missing records and ran 15 queue migrations with no duplicate live executions.</li>
+              <li>Their lesson is that agents are good at finding missing policies, but state-changing recovery should stay deterministic or human-approved.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2611.34958" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>A Preregistered Replication of TreeOPSD on Qwen3-4B</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>The replication trains Qwen3-4B-Thinking-2507 as a search agent on HotpotQA and tests transfer to BrowseComp-Plus (830 questions). Against the paper&#x27;s unclipped TreePO control, exact match is up 3.76 on four-set multi-hop QA and 3.45 on BC+.</li>
+              <li>Against TreePO with ordinary ratio clipping, the BC+ gap is +0.08 with an interval spanning zero. The posterior term shifts the per-update target by a median of only 1.05%, below the preregistered 2% threshold. The author concludes the finite posterior target did not beat ordinary clipping here.</li>
+              <li>Only three seeds were run, and one unclipped control seed destabilized and drives most of the gap. Preregistration and code are public.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2611.35156" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>After 15 Years of a Sleeping Beauty: Revitalizing and Extending the GPU Planner</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>The authors revived CuDPlan, an early GPU planner that no longer compiled on current hardware. They added finite-domain potential heuristics whose weights are chosen offline by a mixed-integer program and evaluated on the GPU inside A*.</li>
+              <li>On 1,827 benchmark tasks, unary potentials solve 668 in five minutes. A portfolio of five minutes of the GPU planner, then Fast Downward with LM-cut, solves 1,003 tasks in thirty minutes against 968 for LM-cut alone.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2611.35069" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Toward Social World Models: Emergent Stories and Playable Cinematic Worlds</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>The Zoooo team proposes social world models, persistent virtual societies where autonomous characters build relationships and stories that users can watch, enter and influence. Their system, Zoooo-WM, is built on long-horizon social evolution, explicit state control and multi-agent interaction.</li>
+              <li>They target filmmaking previsualization, games with evolving social encounters, and interactive cinema. The abstract page gives no evaluation results.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2611.35062" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -48,14 +93,37 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>datasette-charts-pie 0.1a0</h3>
+              <h3>Edge AI in wonderland</h3>
+              <span class="digest-source">Hugging Face Blog</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Arm&#x27;s Gian Marco Iodice describes an offline live-translation pipeline: Silero VAD, Parakeet TDT 0.6B for speech-to-text in 25 European languages, Hy-MT2 1.8B for translation across 33 languages in about 600 MB at 2-bit quantization, then Qwen3-TTS or Phonon-31M for speech.</li>
+              <li>Qwen3-TTS 0.6B Custom Voice shows about 240 ms latency on a Galaxy S26 using one Arm CPU core with SME2. Phonon-31M reaches about 128 ms on a Raspberry Pi 5 and runs 2.5x faster than real time.</li>
+              <li>The stack runs on LiteRT, ExecuTorch, MNN and llama.cpp with Arm KleidiAI, and powers an offline e-book reader that reads aloud and translates selections.</li>
+            </ul>
+            <a href="https://huggingface.co/blog/Arm/edge-ai-in-wonderland" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Lenny&#x27;s Podcast: Coding is solved—now what do we do? - Simon Willison</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>A new plugin adds Pie, Donut, Sunburst and Rose charts to datasette-charts. Willison built it mainly to exercise the new hook for adding chart types from outside the core plugin.</li>
-              <li>There are live Datasette Lite demos for each type. For example, Pie groups everything past the top 10 values into &#x27;other&#x27;, and Rose buckets timestamps with cycle: hour.</li>
+              <li>In his second Lenny&#x27;s Podcast appearance (recorded Nov 16), Willison argues experienced engineers are still needed for judging what is worth building, weighing trade-offs, and ensuring performance and security. What is fading is typing out code.</li>
+              <li>He says it has happened that half of engineers write 95% of their code with AI, at least among those he observes, and is unsure whether mid-career or junior engineers are most exposed. Topics also include prompt injection, which he calls the Challenger disaster that didn&#x27;t happen.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Nov/28/datasette-charts-pie/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>datasette-charts 0.5a0</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>The release adds three chart types: calendar heatmaps showing date density over a year, box plots showing quartiles, median, minimum and maximum, and active-over-time charts that count records between start and end dates.</li>
+              <li>A Datasette Lite demo shows publish dates for releases in the Datasette package ecosystem as a calendar heatmap.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Nov/28/datasette-charts/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>

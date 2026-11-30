@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Computation Morning Digest - November 29, 2026 | Densanon</title>
+  <title>Computation Morning Digest - November 30, 2026 | Densanon</title>
   <meta name="description" content="Daily computation news digest - hardware, research, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,158 +15,117 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">November 29, 2026</div>
+        <div class="digest-date-badge">November 30, 2026</div>
         <h1>Computation Morning <span>Digest</span></h1>
-        <p class="digest-intro">The AI build-out is squeezing the supply chain: optical network kit is up about 50% with lead times of up to 18 months. Post-quantum migration guidance keeps coming back to crypto-agility, and AI-generated output is overwhelming human review, from Atari homebrew judges to SquashFS maintainers.</p>
+        <p class="digest-intro">Nvidia&#x27;s CEO is back after an absence of roughly 9 to 11 days, and analysis focuses on its dependence on a handful of hyperscaler customers that are building their own AI chips. Samsung will show a 500-plus-layer NAND die at ISSCC 2027, and Riverlane raised $140 million for quantum error correction. Research items cover a low-overhead continual-learning FPGA design and the trade-offs of custom RISC-V instructions.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
-        <h2 class="digest-section-title">Hardware &amp; Infrastructure</h2>
+        <h2 class="digest-section-title">Hardware &amp; Chips</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>AI boom leaves network operators waiting up to 18 months for kit</h3>
+              <h3>Samsung to reveal 500-plus-layer NAND with 1.5Tb per die in February</h3>
+              <span class="digest-source">Tom&#x27;s Hardware</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Samsung will present a 500-plus-layer, 1.5Tb TLC 3D NAND die at ISSCC 2027, with a density of 42 Gb/mm² and 6.8 Gb/s per-pin I/O.</li>
+              <li>Against its 400-plus-layer design, the headline claims 50% more capacity per chip and 21% faster I/O.</li>
+            </ul>
+            <a href="https://www.tomshardware.com/pc-components/ssds/samsung-to-reveal-500-plus-layer-nand-with-1-5tb-per-die-in-february-50-percent-more-capacity-per-chip-and-21-percent-faster-i-o-than-its-400-plus-layer-design" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Linux 7.5 To Introduce &quot;slab_tiny&quot; Boot Option For Systems With Extremely Limited RAM</h3>
+              <span class="digest-source">Phoronix</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Linux 7.5 will add a &quot;slab_tiny&quot; boot option for systems with very little RAM. It was first proposed a few months ago as a runtime alternative to the CONFIG_SLUB_TINY build option.</li>
+              <li>The page could not be fetched; this is based on the article summary.</li>
+            </ul>
+            <a href="https://www.phoronix.com/news/Linux-7.5-Slab-Tiny" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Research &amp; Papers</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>SCoPE: Subnetwork-Configurable Processing Elements for Continual Learning on Edge FPGAs</h3>
+              <span class="digest-source">ArXiv CS (Architecture + Distributed + Performance)</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>SCoPE runs a separate sub-network per continual-learning task by applying a 1-bit mask per weight to fixed 8-bit weights. Mask selection is limited to the classification layers of an ImageNet-pretrained ResNet-18, which reaches 89.8% on Split-CIFAR-100, matching full-precision end-to-end masking baselines.</li>
+              <li>Weight size drops 4x and mask storage overhead 137x. On a PYNQ-ZU SoC FPGA, the HLS implementation is 5.62x faster at inference than an optimised SIMD C version, and task adaptation is 7.61x faster than updating 8-bit weights.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2611.35047" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Riverlane Raises $140 Million in Series D Funding</h3>
+              <span class="digest-source">The Quantum Insider</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Riverlane&#x27;s Series D, led by Planet First Partners, puts its valuation above $1.2 billion. NVIDIA, AMD Ventures and Rigetti Computing also invested.</li>
+              <li>The money goes to its Deltaflow hardware and Deltakit software and to expansion in the US and Asia-Pacific. The company claims up to 10,000 times more error-free operations from the same physical qubits, with decoding under 1 microsecond per round and latency under 20 microseconds.</li>
+            </ul>
+            <a href="https://thequantuminsider.com/2026/11/30/riverlane-raises-140-million-series-d-funding/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Industry &amp; HPC</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Jensen&#x27;s 11-day vacation woke people up to the fragility of the AI industry</h3>
               <span class="digest-source">The Register</span>
             </div>
             <ul class="digest-takeaways">
-              <li>RETN says optical networking gear is up about 50% since January. Lead times have grown from 3 months to 12-15 months, and some orders take 18.</li>
-              <li>Telcos now compete directly with AI datacenters for chips and components. Shortages of raw materials, labor and energy add to the pressure.</li>
-              <li>RETN&#x27;s &#x27;AI, Connected&#x27; report says builders outside the established hubs should bring in carriers 2-5 years before opening. Buyers who once took 2 long-haul routes now want 4 or more fully diverse ones, at roughly EUR 1,800 a month per circuit instead of EUR 600.</li>
+              <li>Jensen Huang returned as Nvidia CEO after an 11-day absence that followed board action over alleged inappropriate conduct and a reported link to an alleged Chinese spy.</li>
+              <li>The discussion cites reports that Donald Trump joined a call urging the board to reinstate him. It also notes Nvidia shares slipped back to roughly their pre-return level and argues the company has no clear succession plan.</li>
             </ul>
-            <a href="https://www.theregister.com/networks/2026/11/27/ai-boom-leaves-network-operators-waiting-up-to-18-months-for-kit/5312366" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.theregister.com/ai-and-ml/2026/11/30/jensens-11-day-vacation-woke-people-up-to-the-fragility-of-the-ai-industry/5312215" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>AI data centers are moving into downtown skyscrapers</h3>
-              <span class="digest-source">Tom&#x27;s Hardware</span>
+              <h3>Strategic Challenges And Options For Nvidia</h3>
+              <span class="digest-source">Semiconductor Engineering</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Developers are proposing 11- to 13-story urban data-center towers to get close to fiber and customers.</li>
-              <li>The trade-offs are heavy floor retrofits and strain on city power grids, constraints that sprawling greenfield sites don&#x27;t face.</li>
+              <li>Almost half of Nvidia&#x27;s revenue comes directly from Amazon, Google, Meta and Microsoft, and about 60% or more depends on six large customers, all of which are designing their own AI chips.</li>
+              <li>Epoch AI estimates Nvidia&#x27;s share of global AI compute deployment fell from 71% two years ago to 62%, and that Trainium is likely a third or more of Amazon&#x27;s AI compute. Physical AI is under 10% of Nvidia&#x27;s sales.</li>
             </ul>
-            <a href="https://www.tomshardware.com/tech-industry/data-centers/ai-data-centers-are-moving-into-downtown-skyscrapers-developers-propose-11-to-13-story-urban-towers-despite-heavy-floor-retrofits-and-electrical-grid-strain" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://semiengineering.com/strategic-challenges-and-options-for-nvidia/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Bitluni builds a 20-cent USB GPU from a single microcontroller</h3>
-              <span class="digest-source">Tom&#x27;s Hardware</span>
+              <h3>Balancing Customization And Standardization In RISC-V Designs</h3>
+              <span class="digest-source">Semiconductor Engineering</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Bitluni built a USB display adapter from about 20 cents of parts: one microcontroller producing text and low-res graphics for a CRT TV.</li>
-              <li>PWM tricks and SRAM caching give it a reported 24x speed boost.</li>
+              <li>A roundtable with Quadric, Siemens EDA, SignatureIP and Breker weighed custom RISC-V AI instructions against ecosystem standards. Breker said about a third of the bugs its customers found came from the compiler rather than the hardware.</li>
+              <li>Quadric warned that fixed-function kernel libraries can block kernel fusion and lock users to one vendor. Panelists pointed to the RVA23 profile and a RISC-V matrix certification program due to be announced early next year.</li>
             </ul>
-            <a href="https://www.tomshardware.com/video-games/retro-gaming/bitluni-builds-a-20-cent-usb-gpu-from-a-single-microcontroller-uses-pwm-tricks-and-sram-caching-for-a-24x-speed-boost-outputs-rick-astley-animations-to-a-crt-tv" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Research &amp; Security</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Bank of England Urges Firms to Move Faster on Quantum Security</h3>
-              <span class="digest-source">The Quantum Insider</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>The Financial Policy Committee asked systemically important firms to move ahead of the UK NCSC timetable: migration plans by 2028, priority upgrades by 2031, full migration by 2035.</li>
-              <li>The risks it names are harvest-now-decrypt-later, forged signatures, and migrations that break services through bad ordering or methods that don&#x27;t interoperate.</li>
-              <li>Its guidance: build a cryptography inventory (certificates, backups, supplier systems), test interoperability, plan safe rollback, and retire systems that can&#x27;t take new algorithms.</li>
-            </ul>
-            <a href="https://thequantuminsider.com/2026/11/27/bank-of-england-urges-firms-to-move-faster-on-quantum-security/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://semiengineering.com/balancing-customization-and-standardization-in-risc-v-designs/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Guest Post: The Encryption Upgrade Needs a Backup Plan</h3>
-              <span class="digest-source">The Quantum Insider</span>
+              <h3>Intel Plans to Revive Its Tick-Tock Strategy</h3>
+              <span class="digest-source">SemiWiki</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The authors argue for keeping the PQC migration on schedule while buying for crypto-agility: equipment that can switch algorithms again later.</li>
-              <li>They cite unconfirmed claims of classical factoring breakthroughs and a 20 Nov suggestion of a possible Ring-LWE attack (the lattice problem behind ML-KEM and ML-DSA). Neither has been shown to break a deployed standard.</li>
-              <li>Their advice is to combine traditional and post-quantum key exchange to protect recorded traffic. NIST has standardized hash-based signatures (FIPS 205) and selected HQC as a backup key-establishment method.</li>
+              <li>Intel CEO Lip-Bu Tan discussed reviving the tick-tock cadence in an interview with an investor, according to SemiWiki.</li>
+              <li>The page could not be fetched; this is based on the article summary, so details are not confirmed here.</li>
             </ul>
-            <a href="https://thequantuminsider.com/2026/11/27/encryption-upgrade-needs-backup-plan/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>3D-printed molar clip turns silent mouth movements into AI prompts</h3>
-              <span class="digest-source">Tom&#x27;s Hardware</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>InvisiSpeech is a tooth-mounted clip that recognizes silently mouthed speech, so voice commands can be given without anyone hearing them.</li>
-              <li>In early tests it reached 91.54% accuracy using OpenAI Whisper.</li>
-            </ul>
-            <a href="https://www.tomshardware.com/peripherals/wearable-tech/this-tooth-mounted-device-recognizes-silent-speech-and-could-be-a-discreet-way-to-use-voice-commands-or-talk-to-ai-early-invisispeech-tests-finds-the-device-correctly-recognizes-speech-over-90-percent-of-the-time" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Industry</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>SAP and planqc Expand Quantum Computing Partnership, Plan Hardware Tests in 2027</h3>
-              <span class="digest-source">The Quantum Insider</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>SAP sent a beverage-truck bin-packing problem from a live logistics process to planqc&#x27;s environment and got a loading plan back. The demo ran on a simulator, not real hardware.</li>
-              <li>Tests on real neutral-atom hardware start in 2027. SAP is also forming a Munich quantum team and building its first &#x27;Quantum Agents&#x27;.</li>
-            </ul>
-            <a href="https://thequantuminsider.com/2026/11/26/sap-and-planqc-expand-quantum-computing-partnership-plan-hardware-tests-in-2027/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Flood of AI-coded games cancels this year&#x27;s Atari Homebrew Awards</h3>
-              <span class="digest-source">Tom&#x27;s Hardware</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>ZeroPage Homebrew cancelled the ninth Atari Homebrew Awards after some developers began releasing several AI-made games a week.</li>
-              <li>The organizers said there was no fair or reliable way to judge how much AI was used in an entry.</li>
-            </ul>
-            <a href="https://www.tomshardware.com/video-games/retro-gaming/flood-of-ai-coded-games-cancels-this-years-atari-homebrew-awards-some-developers-were-pumping-out-multiple-games-a-week-and-theres-no-reliable-way-to-separate-human-from-ai" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Community &amp; Open Source</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>SquashFS Seeing A Lot Of Patch Activity To Deal With AI Nuisances</h3>
-              <span class="digest-source">Phoronix</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>SquashFS, the kernel&#x27;s read-only filesystem, is the latest subsystem flooded with bug reports and patches found by AI/LLM tools.</li>
-              <li>No part of the kernel is now immune to AI-driven reports, and the review load falls on a small number of maintainers.</li>
-            </ul>
-            <a href="https://www.phoronix.com/news/SquashFS-AI-Patches" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>AI Fueled Fork Of Haiku OS Working On Vulkan Support</h3>
-              <span class="digest-source">Phoronix</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>RenkuOS forked from Haiku in September and openly uses AI to speed up development and widen hardware support.</li>
-              <li>Better Vulkan support is its current focus.</li>
-            </ul>
-            <a href="https://www.phoronix.com/news/RenkuOS-AI-Haiku-Vulkan" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>digiKam 9.2 Released With Natural Language Search</h3>
-              <span class="digest-source">Phoronix</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>The KDE/Qt photo manager adds natural-language search across photo libraries in its 9.2 feature release.</li>
-            </ul>
-            <a href="https://www.phoronix.com/news/digiKam-9.2-Released" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://semiwiki.com/semiconductor-manufacturers/intel/376946-intel-plans-to-revive-its-tick-tock-strategy/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>

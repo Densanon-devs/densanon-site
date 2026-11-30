@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robotics Morning Digest - November 28, 2026 | Densanon</title>
+  <title>Robotics Morning Digest - November 30, 2026 | Densanon</title>
   <meta name="description" content="Daily robotics news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">November 28, 2026</div>
+        <div class="digest-date-badge">November 30, 2026</div>
         <h1>Robotics Morning <span>Digest</span></h1>
-        <p class="digest-intro">Artificial Analysis put frontier LLMs in charge of a simulated Unitree G1: they navigate perfectly and play toy piano, but none can load a dishwasher. Ant Group&#x27;s Robbyant open-sourced mapping and navigation models, XPeng plans one Iron humanoid every 2.5 minutes from January, and GXO is scaling humanoids despite no ROI yet.</p>
+        <p class="digest-intro">A new pre-training idea for vision-language-action models uses graded grasp assessment, and a wearable visual-inertial tracker cuts joint-angle drift to about 0.2 degrees per minute. Sereact&#x27;s dual-arm returns robots went live at a Swiss logistics site, the first stage of a 25-station rollout. On ROS Discourse, a Prosus AI Lab engineer asks what a robot should tell an AI agent about itself, and VizMini2 goes open source.</p>
       </div>
     </section>
 
@@ -29,81 +29,36 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Can language models drive a humanoid robot?</h3>
-              <span class="digest-source">Artificial Analysis</span>
+              <h3>What Transfers from Judging Grasps? Graded Action Assessment as Pre-Training for Vision-Language-Action Models</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>AA-Robotics-Sim has coding agents write Python to drive a simulated Unitree G1 through 10 household and warehouse tasks in Isaac Sim, after 5 practice episodes each.</li>
-              <li>GPT-6.2 Astra leads at 71.0, then GPT-6.2 Sol Max (62.6) and Claude Fable 5.2 (57.5); every model aced navigation.</li>
-              <li>Grasping is the wall: 6 dishes racked in 100 episodes and zero laundry loaded, and the robot moves only 1-4% of the time.</li>
+              <li>Action Assessment Pre-Training (AAPT) trains a vision-language model to score candidate grasps (6-DoF pose plus gripper width) with a physical reasoning trace, using many near-miss candidates that differ by millimeters or degrees. Only the backbone is then used to initialize the VLA policy.</li>
+              <li>Results: 88.8% zero-shot on LIBERO-Plus and 4.54 on CALVIN ABC to D across two VLA pipelines, with the largest gains under camera and sensor perturbations. With half the demonstrations, it exceeds a base policy trained on all of them.</li>
             </ul>
-            <a href="https://artificialanalysis.ai/articles/aa-robotics-sim" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2611.35161" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Robot-Use Agents</h3>
-              <span class="digest-source">Hacker News Robotics</span>
+              <h3>Argus: Toward Low-Drift Human Motion Tracking with Visual-Inertial Odometry Modules</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>MIT&#x27;s Phillip Isola argues LLMs will act as robot-use agents, puppeteering bodies the way computer-use agents drive desktops.</li>
-              <li>Cloud, robot-agnostic control means a software update exposing sensor and actuator APIs could AI-enable existing robots.</li>
-              <li>Latency, reliability and the risk of the control loop being hacked still limit safety-critical use.</li>
+              <li>Argus is an open-source wearable where each module (Raspberry Pi, battery, camera, IMU) runs visual-inertial odometry locally; OpenSim inverse kinematics turns bone poses into joint angles at 50 Hz, with intermittent camera-based drift correction.</li>
+              <li>Against a robot-arm mocap reference it reached 0.88 degrees average RMSE with 0.19 degrees per minute drift. In a lower-limb study drift was 0.20 degrees per minute versus 1.49 and 3.06 for IMU-only systems.</li>
             </ul>
-            <a href="https://web.mit.edu/phillipi/www/writing/robot-use-agents.html" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2611.35124" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Robot Talk Episode 172 - Robots that learn like children, with Leticia Mara Berto</h3>
+              <h3>Why do some robots feel creepy? We deliberately built one to find out</h3>
               <span class="digest-source">Robohub</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Manchester&#x27;s Leticia Mara Berto builds robot cognitive architectures inspired by child development.</li>
-              <li>Topics include intrinsic motivation, the difference between wanting and liking, and theory of mind.</li>
-              <li>A podcast conversation rather than published results.</li>
+              <li>University of Waikato researchers built Spike, a spiked, angular robot that is neither clearly human, animal nor machine, and had 104 participants rate the discomfort it caused. Responses varied widely, from unsettling to cute.</li>
+              <li>In an earlier study, five HRI experts rated six commercial social robots and did not agree on a creepiness ranking; a robot could rate non-creepy while handling personal data or influencing decisions. The authors conclude creepiness is subjective and users should help set robots&#x27; roles.</li>
             </ul>
-            <a href="https://robohub.org/robot-talk-episode-172-robots-that-learn-like-children-with-leticia-mara-berto/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Tools &amp; Practical</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Robbyant open-sources AI models to improve robotic navigation and spatial memory</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>LingBot-Map 2.0 corrects its spatial memory without reprocessing images, cutting trajectory error on a 5.2 km route from 31.12 m to 4.72 m.</li>
-              <li>LingBot-Navi keeps persistent spatial memory across missions and takes natural-language commands, hitting 68.6% on a GOAT-Bench subset.</li>
-              <li>Code, weights and a 511-scene real-world dataset are public.</li>
-            </ul>
-            <a href="https://roboticsandautomationnews.com/2026/11/27/robbyant-open-sources-ai-models-to-improve-robotic-navigation-and-spatial-memory/107827/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Introducing DWARL: A fast Reinforcement Learning based local controller for Nav2</h3>
-              <span class="digest-source">ROS Discourse</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>DWARL trains a PPO policy that maps sensor data to a local control action and runs it as a Nav2 controller plugin.</li>
-              <li>The TurtleBot demo converges in about 20 minutes, suiting compute-limited robots.</li>
-              <li>Open source for differential-drive robots; the authors flag wobbly motion from current rewards and invite contributions.</li>
-            </ul>
-            <a href="https://discourse.openrobotics.org/t/introducing-dwarl-a-fast-reinforcement-learning-based-local-controller-for-nav2/60319" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Omnibot Reborn: Giving a 1984 Robot Butler the Brain It Was Promised</h3>
-              <span class="digest-source">Hacker News Robotics</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>A 1984 Tomy Omnibot got a Raspberry Pi 5 and an IMX500 camera running YOLO11 nano on-chip, driving the original motors with audio tones.</li>
-              <li>A cloud LLM driver took about 15 s per decision and always said &#x27;right&#x27;; about 50 lines of rules replaced it.</li>
-              <li>The LLM now only narrates what the robot sees; the code is MIT-licensed.</li>
-            </ul>
-            <a href="https://makezine.com/article/technology/robotics/omnibot-reborn-giving-a-1984-robot-butler-the-brain-it-was-promised/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://robohub.org/why-do-some-robots-feel-creepy-we-deliberately-built-one-to-find-out/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -113,51 +68,92 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>The &#x27;Iron&#x27; age: XPeng prepares for mass production of its humanoid robot</h3>
+              <h3>Sereact, MS Direct and Bestsecret begin live operations of dual-arm robots for fashion returns</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>XPeng&#x27;s Iron has 76 degrees of freedom, a 21-DoF hand with 1,500+ tactile points and 2,250 TOPS across three in-house chips.</li>
-              <li>Mass production starts January 2027 on a line designed for one robot every 2.5 minutes.</li>
-              <li>Its first job is retail store assistant in XPeng stores from Q1 2027.</li>
+              <li>An AI-powered dual-arm system now receives, assesses, folds and sorts returned fashion items at MS Direct&#x27;s facility in St. Gallen, Switzerland, integrated with its existing conveyors and warehouse management system.</li>
+              <li>This is the first stage of a planned 25-station rollout. The site will also collect data for Sereact&#x27;s models, which are tested in Nvidia Isaac Sim, Cosmos and Isaac Lab before updates go live.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/11/27/the-iron-age-xpeng-prepares-for-mass-production-of-its-humanoid-robot/107831/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/11/30/sereact-ms-direct-and-bestsecret-begin-live-operations-of-dual-arm-robots-for-fashion-returns/107844/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>GXO doubling down on robotics in 2027</h3>
-              <span class="digest-source">The Robot Report</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>GXO is rolling out pallet AMRs, robotic arms, AI vision and flexible sortation across priority US sites over 12 months.</li>
-              <li>It expanded its Apptronik deal to up to 1,000 Apollo humanoids, and Agility&#x27;s Digit has moved 100,000+ totes.</li>
-              <li>Its CEO admitted in August that humanoids had not yet produced ROI.</li>
-            </ul>
-            <a href="https://www.therobotreport.com/gxo-doubling-down-on-robotics-in-2027/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Prensilia launches new robotic hand for industrial humanoids and cobots</h3>
+              <h3>Change of editorial policy: Why we will now cover military AI and robotics</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>NH1 Era has underactuated adaptive fingers, up to 70 N thumb force and optional tri-axis fingertip force sensors.</li>
-              <li>It fits ISO 9409-1 or a humanoid wrist, with RS-485, Ethernet and ROS libraries.</li>
-              <li>First-batch pre-orders are open with no payment required.</li>
+              <li>The outlet, which has largely avoided military topics since its 2015 launch, is adding a Military AI &amp; Robotics category focused on the technology, engineering and companies involved.</li>
+              <li>It cites the growing role of robotics and AI in recent conflicts and the increasing overlap between civilian and military technology.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/11/27/prensilia-launches-new-robotic-hand-for-industrial-humanoids-and-cobots/107822/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/11/30/change-of-editorial-policy-why-we-will-now-cover-military-ai-and-robotics/107857/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Tools &amp; Practical</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>VizMini2: RViz and ROS 2 tools on your phone and PC, now open source, no account, no ads</h3>
+              <span class="digest-source">ROS Discourse</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>VizMini2 1.1.0 for Android, Linux and Windows is now Apache-2.0, needs no account and has no ads. It adds Cyclone DDS and Zenoh support alongside Fast DDS, plus foxglove_bridge for networks without direct DDS access.</li>
+              <li>Features include a 3D view, MoveIt arm planning, ros2_control management, Nav2 map tools, Groot2 behavior trees, H.264/H.265 video and bag playback. It supports ROS 2 Foxy through Lyrical.</li>
+            </ul>
+            <a href="https://discourse.openrobotics.org/t/vizmini2-rviz-and-ros-2-tools-on-your-phone-and-pc-now-open-source-no-account-no-ads/60414" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Autonomous killer robot ban delayed by at least two more years</h3>
-              <span class="digest-source">Hacker News Robotics</span>
+              <h3>ros2-snapshot: save the whole running ROS 2 graph to one YAML file and diff it later</h3>
+              <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The CCW Review Conference ended without a mandate to negotiate a binding autonomous-weapons treaty.</li>
-              <li>States gave experts two years to develop an instrument without deciding whether it will bind; the US and Russia blocked treaty talks.</li>
-              <li>A coalition of 20-30 states could still move talks to the UN General Assembly.</li>
+              <li>The v0.1 MIT-licensed CLI saves each node&#x27;s parameters and endpoints, plus topic types and per-endpoint QoS, into one YAML file; `ros2-snapshot diff` compares two snapshots and exits 1 if they differ. Install with `pip install ros2-snapshot`.</li>
+              <li>The demo caught a subscription that silently switched from reliable to best-effort. It is only tested on Humble and Jazzy with Fast DDS, and remote-endpoint QoS history and depth often show as unknown.</li>
             </ul>
-            <a href="https://www.swissinfo.ch/eng/international-geneva/geneva-ai-weapons-summit-delivers-modest-deal-what-comes-next/92441199" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/ros2-snapshot-save-the-whole-running-ros-2-graph-to-one-yaml-file-and-diff-it-later/60403" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>batchplan-ros update: workcell collisions, planner controls, and batchplan 0.15</h3>
+              <span class="digest-source">ROS Discourse</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>batchplan-ros moves to batchplan 0.15: dual-arm robots get more collision spheres by default, and fixed tables and fixtures can stay in the planning scene as world obstacles. Planner settings can be tuned from ROS or MoveIt.</li>
+              <li>It also adds RViz inspection of collision spheres, cancellation of specific planning or execution requests, a two-arm TIAGo Pro tray demo, and a /create-oracle skill for MuJoCo task-success tests.</li>
+            </ul>
+            <a href="https://discourse.openrobotics.org/t/batchplan-ros-update-workcell-collisions-planner-controls-and-batchplan-0-15/60411" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Community Highlights</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>What should a robot tell an AI agent about itself? Notes from a year of wiring a humanoid</h3>
+              <span class="digest-source">ROS Discourse</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>A Prosus AI Lab engineer describes getting a humanoid to serve drinks, spanning five protocols (DDS, Modbus TCP, ZeroMQ, serial, RPC) and an agent connected via ros-mcp-server over rosbridge.</li>
+              <li>The main finding: ROS interfaces say how to command a joint, not whether to. Their controller adds permissions, preconditions, duration and cancellation, exclusivity and outcome per action, and the author asks whether ROS lifecycle or ros2_control mechanisms should replace it.</li>
+            </ul>
+            <a href="https://discourse.openrobotics.org/t/what-should-a-robot-tell-an-ai-agent-about-itself-notes-from-a-year-of-wiring-a-humanoid/60407" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Cubic Doggo 14A Googboi: An open-source quadruped carrying an SO-101 arm</h3>
+              <span class="digest-source">ROS Discourse</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>A hobbyist quadruped with 12 leg DOF plus an SO-101 arm, 18 ST3215 servos in total, built from 3D-printed and off-the-shelf parts with no custom PCBs; budget is roughly 600-800 EUR. It runs ROS 2 Jazzy.</li>
+              <li>Walking and turning gaits work but are still wobbly, and reading servo state slows the gait. The arm enables fall recovery, and the author plans a parallel servo readout for closed-loop reinforcement learning.</li>
+            </ul>
+            <a href="https://discourse.openrobotics.org/t/cubic-doggo-14a-googboi-an-open-source-quadruped-carrying-an-so-101-arm/60412" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
