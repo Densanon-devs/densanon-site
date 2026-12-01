@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Computation Morning Digest - November 30, 2026 | Densanon</title>
+  <title>Computation Morning Digest - December 01, 2026 | Densanon</title>
   <meta name="description" content="Daily computation news digest - hardware, research, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">November 30, 2026</div>
+        <div class="digest-date-badge">December 01, 2026</div>
         <h1>Computation Morning <span>Digest</span></h1>
-        <p class="digest-intro">Nvidia&#x27;s CEO is back after an absence of roughly 9 to 11 days, and analysis focuses on its dependence on a handful of hyperscaler customers that are building their own AI chips. Samsung will show a 500-plus-layer NAND die at ISSCC 2027, and Riverlane raised $140 million for quantum error correction. Research items cover a low-overhead continual-learning FPGA design and the trade-offs of custom RISC-V instructions.</p>
+        <p class="digest-intro">Today&#x27;s computation news centers on Linux kernel performance work (PCIe init and SHA-512 AVX2) and the end of life for the 5.10 and 5.15 LTS kernels. Nvidia expands its compliance organization while neutral-atom and silicon-spin quantum efforts gain partnerships. Research papers look at HBM-on-GPU memory access, low-power LSTM quantization, and faster DRAM latency models.</p>
       </div>
     </section>
 
@@ -29,25 +29,48 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Samsung to reveal 500-plus-layer NAND with 1.5Tb per die in February</h3>
+              <h3>Nvidia announces expanded National Security and Export Controls Compliance programs</h3>
               <span class="digest-source">Tom&#x27;s Hardware</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Samsung will present a 500-plus-layer, 1.5Tb TLC 3D NAND die at ISSCC 2027, with a density of 42 Gb/mm² and 6.8 Gb/s per-pin I/O.</li>
-              <li>Against its 400-plus-layer design, the headline claims 50% more capacity per chip and 21% faster I/O.</li>
+              <li>Nvidia is creating three new compliance roles: Chief Compliance Officer, Chief Security Officer, and VP of Global Intelligence/National Security.</li>
+              <li>The expanded programs cover national security and export controls compliance.</li>
+              <li>The roles are meant to help the company stay out of regulatory trouble.</li>
             </ul>
-            <a href="https://www.tomshardware.com/pc-components/ssds/samsung-to-reveal-500-plus-layer-nand-with-1-5tb-per-die-in-february-50-percent-more-capacity-per-chip-and-21-percent-faster-i-o-than-its-400-plus-layer-design" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.tomshardware.com/tech-industry/policy/nvidia-announced-expanded-national-security-and-export-controls-compliance-programs-company-hiring-three-new-compliance-roles-reporting-to-ceo" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Linux 7.5 To Introduce &quot;slab_tiny&quot; Boot Option For Systems With Extremely Limited RAM</h3>
+              <h3>Linux 5.10 LTS &amp; 5.15 LTS Kernels Reach End Of Life</h3>
               <span class="digest-source">Phoronix</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Linux 7.5 will add a &quot;slab_tiny&quot; boot option for systems with very little RAM. It was first proposed a few months ago as a runtime alternative to the CONFIG_SLUB_TINY build option.</li>
-              <li>The page could not be fetched; this is based on the article summary.</li>
+              <li>Linux 5.10 (the 2020 LTS) and 5.15 (the 2021 LTS) kernels have both reached end of life.</li>
+              <li>Users still on those series need to move to a newer supported kernel.</li>
             </ul>
-            <a href="https://www.phoronix.com/news/Linux-7.5-Slab-Tiny" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.phoronix.com/news/Linux-5.10-5.15-LTS-EOL" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>New AVX2 Optimizations For SHA-512 Heading To Linux 7.5</h3>
+              <span class="digest-source">Phoronix</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>More AVX2 optimizations for SHA-512 are headed to Linux 7.5 in the kernel&#x27;s libcrypto code.</li>
+              <li>They target SHA-512 hashing performance on AMD and Intel CPUs with AVX2.</li>
+            </ul>
+            <a href="https://www.phoronix.com/news/Linux-7.5-SHA-512-More-AVX2" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Linux PCIe Initialization ~20% Faster At Boot With Pending Patch</h3>
+              <span class="digest-source">Phoronix</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>A pending patch makes Linux PCIe initialization roughly 20% faster at boot.</li>
+              <li>The kernel currently uses IO-based accesses for the first 256 bytes of config space even when MMCONFIG is available; the patch uses memory-mapped access instead.</li>
+            </ul>
+            <a href="https://www.phoronix.com/news/Linux-PCI-Init-Use-MMCONFIG" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -57,25 +80,36 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>SCoPE: Subnetwork-Configurable Processing Elements for Continual Learning on Edge FPGAs</h3>
-              <span class="digest-source">ArXiv CS (Architecture + Distributed + Performance)</span>
+              <h3>Coarse-Grained Data Access In 3D-Stacked HBM-On-GPU With Fine-Pitch TSVs (imec, SK hynix)</h3>
+              <span class="digest-source">Semiconductor Engineering</span>
             </div>
             <ul class="digest-takeaways">
-              <li>SCoPE runs a separate sub-network per continual-learning task by applying a 1-bit mask per weight to fixed 8-bit weights. Mask selection is limited to the classification layers of an ImageNet-pretrained ResNet-18, which reaches 89.8% on Split-CIFAR-100, matching full-precision end-to-end masking baselines.</li>
-              <li>Weight size drops 4x and mask storage overhead 137x. On a PYNQ-ZU SoC FPGA, the HLS implementation is 5.62x faster at inference than an optimised SIMD C version, and task adaptation is 7.61x faster than updating 8-bit weights.</li>
+              <li>imec and SK hynix America published a paper on coarse-grained access for 3D-stacked HBM-on-GPU using fine-pitch TSVs.</li>
+              <li>It addresses the growing mismatch between GPU compute throughput and achievable memory bandwidth.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2611.35047" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://semiengineering.com/coarse-grained-data-access-in-3d-stacked-hbm-on-gpu-with-fine-pitch-tsvs-imec-sk-hynix/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Riverlane Raises $140 Million in Series D Funding</h3>
-              <span class="digest-source">The Quantum Insider</span>
+              <h3>Multiplier-less Neural Network Inference for Low-Power Embedded LSTMs</h3>
+              <span class="digest-source">ArXiv CS (Architecture + Distributed + Performance)</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Riverlane&#x27;s Series D, led by Planet First Partners, puts its valuation above $1.2 billion. NVIDIA, AMD Ventures and Rigetti Computing also invested.</li>
-              <li>The money goes to its Deltaflow hardware and Deltakit software and to expansion in the US and Asia-Pacific. The company claims up to 10,000 times more error-free operations from the same physical qubits, with decoding under 1 microsecond per round and latency under 20 microseconds.</li>
+              <li>Constrained-Hamming Quantization is a fixed-point quantization framework aimed at cutting energy use on power-constrained edge devices.</li>
+              <li>It targets multiplier-less inference for embedded LSTMs.</li>
             </ul>
-            <a href="https://thequantuminsider.com/2026/11/30/riverlane-raises-140-million-series-d-funding/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2611.38224" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Synthesizing Fast and Accurate Immediate-Response DRAM Latency Models with Agents</h3>
+              <span class="digest-source">ArXiv CS (Architecture + Distributed + Performance)</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>The paper proposes synthesizing immediate-response DRAM latency models using agents.</li>
+              <li>Such models predict each request&#x27;s latency at admission, as a faster alternative to slow cycle-level DRAM simulators.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2611.38375" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -85,47 +119,36 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Jensen&#x27;s 11-day vacation woke people up to the fragility of the AI industry</h3>
-              <span class="digest-source">The Register</span>
+              <h3>Classiq and Diraq Collaborate to Advance Fault-Tolerant Quantum Computing on Silicon</h3>
+              <span class="digest-source">HPCwire</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Jensen Huang returned as Nvidia CEO after an 11-day absence that followed board action over alleged inappropriate conduct and a reported link to an alleged Chinese spy.</li>
-              <li>The discussion cites reports that Donald Trump joined a call urging the board to reinstate him. It also notes Nvidia shares slipped back to roughly their pre-return level and argues the company has no clear succession plan.</li>
+              <li>Classiq&#x27;s quantum software flow will be aligned with Diraq&#x27;s silicon spin-qubit hardware architecture.</li>
+              <li>The goal is large-scale fault-tolerant quantum computing on silicon.</li>
             </ul>
-            <a href="https://www.theregister.com/ai-and-ml/2026/11/30/jensens-11-day-vacation-woke-people-up-to-the-fragility-of-the-ai-industry/5312215" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.hpcwire.com/off-the-wire/classiq-and-diraq-collaborate-to-advance-fault-tolerant-quantum-computing-on-silicon/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Strategic Challenges And Options For Nvidia</h3>
-              <span class="digest-source">Semiconductor Engineering</span>
+              <h3>Infleqtion to Install Neutral-Atom Quantum Computer at NVIDIA Research Center</h3>
+              <span class="digest-source">The Quantum Insider</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Almost half of Nvidia&#x27;s revenue comes directly from Amazon, Google, Meta and Microsoft, and about 60% or more depends on six large customers, all of which are designing their own AI chips.</li>
-              <li>Epoch AI estimates Nvidia&#x27;s share of global AI compute deployment fell from 71% two years ago to 62%, and that Trainium is likely a third or more of Amazon&#x27;s AI compute. Physical AI is under 10% of Nvidia&#x27;s sales.</li>
+              <li>Infleqtion will install the first neutral-atom quantum computer at the NVIDIA Accelerated Quantum Research Center.</li>
+              <li>The announcement ties neutral-atom quantum hardware to NVIDIA&#x27;s accelerated computing research.</li>
             </ul>
-            <a href="https://semiengineering.com/strategic-challenges-and-options-for-nvidia/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://thequantuminsider.com/2026/12/01/infleqtion-install-neutral-atom-quantum-computer-nvidia-research-center/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Balancing Customization And Standardization In RISC-V Designs</h3>
-              <span class="digest-source">Semiconductor Engineering</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>A roundtable with Quadric, Siemens EDA, SignatureIP and Breker weighed custom RISC-V AI instructions against ecosystem standards. Breker said about a third of the bugs its customers found came from the compiler rather than the hardware.</li>
-              <li>Quadric warned that fixed-function kernel libraries can block kernel fusion and lock users to one vendor. Panelists pointed to the RVA23 profile and a RISC-V matrix certification program due to be announced early next year.</li>
-            </ul>
-            <a href="https://semiengineering.com/balancing-customization-and-standardization-in-risc-v-designs/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Intel Plans to Revive Its Tick-Tock Strategy</h3>
+              <h3>Agile Analog Powers ASPEED’s PQC-Ready Security Platform with IP</h3>
               <span class="digest-source">SemiWiki</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Intel CEO Lip-Bu Tan discussed reviving the tick-tock cadence in an interview with an investor, according to SemiWiki.</li>
-              <li>The page could not be fetched; this is based on the article summary, so details are not confirmed here.</li>
+              <li>ASPEED integrated six Agile Analog circuit blocks into its AST1080 Platform Root of Trust SoC.</li>
+              <li>The chip targets servers and data center accelerators, with post-quantum cryptography support.</li>
             </ul>
-            <a href="https://semiwiki.com/semiconductor-manufacturers/intel/376946-intel-plans-to-revive-its-tick-tock-strategy/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://semiwiki.com/ip/agile-analog/376814-agile-analog-powers-aspeeds-pqc-ready-security-platform-with-ip/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
