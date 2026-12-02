@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Computation Morning Digest - December 01, 2026 | Densanon</title>
+  <title>Computation Morning Digest - December 02, 2026 | Densanon</title>
   <meta name="description" content="Daily computation news digest - hardware, research, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 01, 2026</div>
+        <div class="digest-date-badge">December 02, 2026</div>
         <h1>Computation Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s computation news centers on Linux kernel performance work (PCIe init and SHA-512 AVX2) and the end of life for the 5.10 and 5.15 LTS kernels. Nvidia expands its compliance organization while neutral-atom and silicon-spin quantum efforts gain partnerships. Research papers look at HBM-on-GPU memory access, low-power LSTM quantization, and faster DRAM latency models.</p>
+        <p class="digest-intro">Today&#x27;s computation news is dominated by Nvidia: congressional scrutiny of Jensen Huang over chip diversion to China, and a new space computing platform for orbital data centers. On the Linux side, AMD&#x27;s driver gains HDMI 2.1 and an AI-generated open NVIDIA driver reaches v0.2. AWS pushes formal logic for AI agents, while research covers GPU cluster simulation, parallel multi-LLM workflows and quantum entanglement.</p>
       </div>
     </section>
 
@@ -29,87 +29,26 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Nvidia announces expanded National Security and Export Controls Compliance programs</h3>
-              <span class="digest-source">Tom&#x27;s Hardware</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Nvidia is creating three new compliance roles: Chief Compliance Officer, Chief Security Officer, and VP of Global Intelligence/National Security.</li>
-              <li>The expanded programs cover national security and export controls compliance.</li>
-              <li>The roles are meant to help the company stay out of regulatory trouble.</li>
-            </ul>
-            <a href="https://www.tomshardware.com/tech-industry/policy/nvidia-announced-expanded-national-security-and-export-controls-compliance-programs-company-hiring-three-new-compliance-roles-reporting-to-ceo" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Linux 5.10 LTS &amp; 5.15 LTS Kernels Reach End Of Life</h3>
+              <h3>Radeon Software For Linux 26.17 Includes HDMI 2.1 Support</h3>
               <span class="digest-source">Phoronix</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Linux 5.10 (the 2020 LTS) and 5.15 (the 2021 LTS) kernels have both reached end of life.</li>
-              <li>Users still on those series need to move to a newer supported kernel.</li>
+              <li>AMD&#x27;s Radeon Software for Linux 26.17 adds HDMI 2.1 support.</li>
+              <li>It targets the minority of Linux users who run AMD&#x27;s packaged driver rather than the kernel and Mesa stack.</li>
             </ul>
-            <a href="https://www.phoronix.com/news/Linux-5.10-5.15-LTS-EOL" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.phoronix.com/news/Radeon-Software-Linux-26.17" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>New AVX2 Optimizations For SHA-512 Heading To Linux 7.5</h3>
+              <h3>AI-Developed NVDRIVER v0.2 Brings Improved Installer, Hardware Fixes</h3>
               <span class="digest-source">Phoronix</span>
             </div>
             <ul class="digest-takeaways">
-              <li>More AVX2 optimizations for SHA-512 are headed to Linux 7.5 in the kernel&#x27;s libcrypto code.</li>
-              <li>They target SHA-512 hashing performance on AMD and Intel CPUs with AVX2.</li>
+              <li>NVDRIVER is an AI-generated, reverse-engineered open-source NVIDIA driver that appeared last week.</li>
+              <li>It is an out-of-tree Rust kernel driver for newer NVIDIA GPUs using the GSP, separate from Nova and Nouveau.</li>
+              <li>Version 0.2 brings an improved installer and hardware fixes.</li>
             </ul>
-            <a href="https://www.phoronix.com/news/Linux-7.5-SHA-512-More-AVX2" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Linux PCIe Initialization ~20% Faster At Boot With Pending Patch</h3>
-              <span class="digest-source">Phoronix</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>A pending patch makes Linux PCIe initialization roughly 20% faster at boot.</li>
-              <li>The kernel currently uses IO-based accesses for the first 256 bytes of config space even when MMCONFIG is available; the patch uses memory-mapped access instead.</li>
-            </ul>
-            <a href="https://www.phoronix.com/news/Linux-PCI-Init-Use-MMCONFIG" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Research &amp; Papers</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Coarse-Grained Data Access In 3D-Stacked HBM-On-GPU With Fine-Pitch TSVs (imec, SK hynix)</h3>
-              <span class="digest-source">Semiconductor Engineering</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>imec and SK hynix America published a paper on coarse-grained access for 3D-stacked HBM-on-GPU using fine-pitch TSVs.</li>
-              <li>It addresses the growing mismatch between GPU compute throughput and achievable memory bandwidth.</li>
-            </ul>
-            <a href="https://semiengineering.com/coarse-grained-data-access-in-3d-stacked-hbm-on-gpu-with-fine-pitch-tsvs-imec-sk-hynix/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Multiplier-less Neural Network Inference for Low-Power Embedded LSTMs</h3>
-              <span class="digest-source">ArXiv CS (Architecture + Distributed + Performance)</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Constrained-Hamming Quantization is a fixed-point quantization framework aimed at cutting energy use on power-constrained edge devices.</li>
-              <li>It targets multiplier-less inference for embedded LSTMs.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2611.38224" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Synthesizing Fast and Accurate Immediate-Response DRAM Latency Models with Agents</h3>
-              <span class="digest-source">ArXiv CS (Architecture + Distributed + Performance)</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>The paper proposes synthesizing immediate-response DRAM latency models using agents.</li>
-              <li>Such models predict each request&#x27;s latency at admission, as a faster alternative to slow cycle-level DRAM simulators.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2611.38375" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.phoronix.com/news/NVDRIVER-0.2" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -119,36 +58,101 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Classiq and Diraq Collaborate to Advance Fault-Tolerant Quantum Computing on Silicon</h3>
+              <h3>Jensen Huang accused of &#x27;willful blindness&#x27; over testimony given in committee hearings</h3>
+              <span class="digest-source">Tom&#x27;s Hardware</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Lawmakers accuse the Nvidia CEO of willful blindness over his committee testimony.</li>
+              <li>Huang admitted some knowledge of chip diversion to China but denied knowing many details about his company.</li>
+              <li>He could not recall key details about the Megaspeed affair, according to lawmakers.</li>
+            </ul>
+            <a href="https://www.tomshardware.com/tech-industry/policy/jensen-huang-accused-of-willful-blindness-over-testimony-given-in-committee-hearings-admitted-chips-were-diverted-to-china-lawmakers-complain-nvidia-ceo-couldnt-recall-key-details-about-megaspeed-affair-with-alice-huang" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Jensen Huang&#x27;s five-page statement sheds light on Nvidia&#x27;s next steps in the AI race</h3>
+              <span class="digest-source">Tom&#x27;s Hardware</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Huang appeared before the White House select committee on the alleged chip smuggling saga.</li>
+              <li>His five-page statement said &#x27;America must win the global AI competition.&#x27;</li>
+              <li>The statement also touched on open-weight AI and keeping CUDA relevant.</li>
+            </ul>
+            <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/jensen-huangs-five-page-statement-sheds-light-on-nvidias-next-steps-in-the-ai-race-securing-a-future-for-open-weight-ai-and-keeping-cuda-relevant" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>NVIDIA Launches Vera Rubin NVL72 Space Computing Platform</h3>
               <span class="digest-source">HPCwire</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Classiq&#x27;s quantum software flow will be aligned with Diraq&#x27;s silicon spin-qubit hardware architecture.</li>
-              <li>The goal is large-scale fault-tolerant quantum computing on silicon.</li>
+              <li>NVIDIA announced NVIDIA Space Computing, a full-stack accelerated computing platform, on Dec. 1, 2026.</li>
+              <li>It features Kyber Galaxy AI infrastructure for orbital data centers.</li>
+              <li>NVIDIA says it enables agentic geospatial intelligence beyond Earth.</li>
             </ul>
-            <a href="https://www.hpcwire.com/off-the-wire/classiq-and-diraq-collaborate-to-advance-fault-tolerant-quantum-computing-on-silicon/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.hpcwire.com/off-the-wire/nvidia-launches-vera-rubin-nvl72-space-computing-platform/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Infleqtion to Install Neutral-Atom Quantum Computer at NVIDIA Research Center</h3>
+              <h3>AWS Bets Formal Logic Can Keep AI Agents in Line</h3>
+              <span class="digest-source">IEEE Spectrum</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>There is no reliable way yet to stop deployed AI agents from misbehaving.</li>
+              <li>AWS is unveiling a tool that turns developers&#x27; plain-English rules into mathematically verifiable policies.</li>
+            </ul>
+            <a href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Research &amp; Papers</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>UltraSim: Simulating Large-Scale AI Clusters at Packet Level on GPUs</h3>
+              <span class="digest-source">arXiv</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Efficient LLM cluster deployment requires exploring many parallelisation, placement and communication configurations, impractical on production clusters.</li>
+              <li>Packet-level simulation offers the needed fidelity; UltraSim runs it on GPUs.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.00096" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Dependency-Aware Task Decomposition and Parallel Multi-LLM Execution on Serverless Workflows</h3>
+              <span class="digest-source">arXiv</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Complex LLM tasks are split into dependent subtasks but usually run sequentially on one strong model.</li>
+              <li>That inflates latency, since independent subtasks wait on each other, and cost.</li>
+              <li>The paper proposes dependency-aware decomposition with parallel multi-LLM execution on serverless workflows.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.00386" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>New Proof Shows a Standard Method Falls Short in The Simplest Bell Scenario</h3>
               <span class="digest-source">The Quantum Insider</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Infleqtion will install the first neutral-atom quantum computer at the NVIDIA Accelerated Quantum Research Center.</li>
-              <li>The announcement ties neutral-atom quantum hardware to NVIDIA&#x27;s accelerated computing research.</li>
+              <li>The simplest Bell scenario has two observers, each choosing between two measurements with two outcomes.</li>
+              <li>A new proof shows its quantum correlations resist complete description at every fixed finite level of a quantum information hierarchy.</li>
             </ul>
-            <a href="https://thequantuminsider.com/2026/12/01/infleqtion-install-neutral-atom-quantum-computer-nvidia-research-center/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://thequantuminsider.com/2026/12/02/new-proof-shows-a-standard-method-falls-short-in-the-simplest-bell-scenario/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Agile Analog Powers ASPEED’s PQC-Ready Security Platform with IP</h3>
-              <span class="digest-source">SemiWiki</span>
+              <h3>Sparrow Quantum Demonstrates High-Fidelity Spin-Photon Entanglement on Demand</h3>
+              <span class="digest-source">The Quantum Insider</span>
             </div>
             <ul class="digest-takeaways">
-              <li>ASPEED integrated six Agile Analog circuit blocks into its AST1080 Platform Root of Trust SoC.</li>
-              <li>The chip targets servers and data center accelerators, with post-quantum cryptography support.</li>
+              <li>Sparrow Quantum, with the Niels Bohr Institute and Ruhr-Universitat Bochum, demonstrated a spin-photon interface.</li>
+              <li>It delivers entangled light on demand at a quality not previously reached by any solid-state device.</li>
             </ul>
-            <a href="https://semiwiki.com/ip/agile-analog/376814-agile-analog-powers-aspeeds-pqc-ready-security-platform-with-ip/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://thequantuminsider.com/2026/12/02/sparrow-quantum-demonstrates-high-fidelity-spin-photon-entanglement-on-demand/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
