@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Computation Morning Digest - December 02, 2026 | Densanon</title>
+  <title>Computation Morning Digest - December 03, 2026 | Densanon</title>
   <meta name="description" content="Daily computation news digest - hardware, research, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 02, 2026</div>
+        <div class="digest-date-badge">December 03, 2026</div>
         <h1>Computation Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s computation news is dominated by Nvidia: congressional scrutiny of Jensen Huang over chip diversion to China, and a new space computing platform for orbital data centers. On the Linux side, AMD&#x27;s driver gains HDMI 2.1 and an AI-generated open NVIDIA driver reaches v0.2. AWS pushes formal logic for AI agents, while research covers GPU cluster simulation, parallel multi-LLM workflows and quantum entanglement.</p>
+        <p class="digest-intro">Today&#x27;s computation news centers on AI infrastructure economics and memory: Nvidia&#x27;s open-model push amid tighter GPU export controls, AWS&#x27;s SRAM-heavy decode silicon, and HPE&#x27;s focus on tokenomics. On the hardware side, stacked-memory startups and UCIe 4.0 chiplets target the memory and integration bottlenecks, while LLM-for-RTL research and Linux and Xbox compiler and kernel work round out the technical picks.</p>
       </div>
     </section>
 
@@ -29,79 +29,59 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Radeon Software For Linux 26.17 Includes HDMI 2.1 Support</h3>
+              <h3>Z2RAM Targets Near-SRAM Speeds at Five Times the Density</h3>
+              <span class="digest-source">SemiWiki</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Startup Nagare Labs is developing vertically stacked memory aimed at near-SRAM speeds at five times the density.</li>
+              <li>The goal is to give AI accelerators more fast storage without consuming more area on the processor&#x27;s logic layer.</li>
+              <li>Targets include data center accelerators and robots that process sensor data in real time.</li>
+            </ul>
+            <a href="https://semiwiki.com/semiconductor-manufacturers/376734-z2ram-targets-near-sram-speeds-at-five-times-the-density/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Building A Stronger Foundation For Chiplet Innovation With UCIe 4.0</h3>
+              <span class="digest-source">Semiconductor Engineering</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>The UCIe 4.0 article presents the standard as a set of building blocks for specialized chiplet components.</li>
+              <li>Target workloads are high-performance computing and AI applications.</li>
+            </ul>
+            <a href="https://semiengineering.com/building-a-stronger-foundation-for-chiplet-innovation-with-ucie-4-0/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Designing Automotive SoCs For The AI-Defined Vehicle</h3>
+              <span class="digest-source">Semiconductor Engineering</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Automotive SoC design is moving beyond traditional CNNs toward bird&#x27;s-eye-view fusion and transformer architectures.</li>
+              <li>Vision-language-action models are also part of the shift to AI-defined vehicles.</li>
+            </ul>
+            <a href="https://semiengineering.com/designing-automotive-socs-for-the-ai-defined-vehicle/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Microsoft Now Using Mesa&#x27;s ACO Compiler As Experimental Shader Compiler On Xbox</h3>
               <span class="digest-source">Phoronix</span>
             </div>
             <ul class="digest-takeaways">
-              <li>AMD&#x27;s Radeon Software for Linux 26.17 adds HDMI 2.1 support.</li>
-              <li>It targets the minority of Linux users who run AMD&#x27;s packaged driver rather than the kernel and Mesa stack.</li>
+              <li>Microsoft is using Mesa&#x27;s ACO shader compiler as an experimental shader compiler on Xbox Series X|S.</li>
+              <li>ACO was started by Valve engineers to improve the Linux Radeon graphics stack as an alternative to the AMDGPU LLVM compiler.</li>
             </ul>
-            <a href="https://www.phoronix.com/news/Radeon-Software-Linux-26.17" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.phoronix.com/news/Mesa-ACO-Xbox" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>AI-Developed NVDRIVER v0.2 Brings Improved Installer, Hardware Fixes</h3>
+              <h3>Google Engineers Exploring &quot;Extmem&quot; For Linux NUMA-Aware Boot Memory Carving</h3>
               <span class="digest-source">Phoronix</span>
             </div>
             <ul class="digest-takeaways">
-              <li>NVDRIVER is an AI-generated, reverse-engineered open-source NVIDIA driver that appeared last week.</li>
-              <li>It is an out-of-tree Rust kernel driver for newer NVIDIA GPUs using the GSP, separate from Nova and Nouveau.</li>
-              <li>Version 0.2 brings an improved installer and hardware fixes.</li>
+              <li>Google engineers posted a new patch series called Extmem to the Linux kernel mailing list.</li>
+              <li>It proposes a NUMA-aware boot memory carving solution.</li>
             </ul>
-            <a href="https://www.phoronix.com/news/NVDRIVER-0.2" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Industry &amp; HPC</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Jensen Huang accused of &#x27;willful blindness&#x27; over testimony given in committee hearings</h3>
-              <span class="digest-source">Tom&#x27;s Hardware</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Lawmakers accuse the Nvidia CEO of willful blindness over his committee testimony.</li>
-              <li>Huang admitted some knowledge of chip diversion to China but denied knowing many details about his company.</li>
-              <li>He could not recall key details about the Megaspeed affair, according to lawmakers.</li>
-            </ul>
-            <a href="https://www.tomshardware.com/tech-industry/policy/jensen-huang-accused-of-willful-blindness-over-testimony-given-in-committee-hearings-admitted-chips-were-diverted-to-china-lawmakers-complain-nvidia-ceo-couldnt-recall-key-details-about-megaspeed-affair-with-alice-huang" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Jensen Huang&#x27;s five-page statement sheds light on Nvidia&#x27;s next steps in the AI race</h3>
-              <span class="digest-source">Tom&#x27;s Hardware</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Huang appeared before the White House select committee on the alleged chip smuggling saga.</li>
-              <li>His five-page statement said &#x27;America must win the global AI competition.&#x27;</li>
-              <li>The statement also touched on open-weight AI and keeping CUDA relevant.</li>
-            </ul>
-            <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/jensen-huangs-five-page-statement-sheds-light-on-nvidias-next-steps-in-the-ai-race-securing-a-future-for-open-weight-ai-and-keeping-cuda-relevant" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>NVIDIA Launches Vera Rubin NVL72 Space Computing Platform</h3>
-              <span class="digest-source">HPCwire</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>NVIDIA announced NVIDIA Space Computing, a full-stack accelerated computing platform, on Dec. 1, 2026.</li>
-              <li>It features Kyber Galaxy AI infrastructure for orbital data centers.</li>
-              <li>NVIDIA says it enables agentic geospatial intelligence beyond Earth.</li>
-            </ul>
-            <a href="https://www.hpcwire.com/off-the-wire/nvidia-launches-vera-rubin-nvl72-space-computing-platform/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>AWS Bets Formal Logic Can Keep AI Agents in Line</h3>
-              <span class="digest-source">IEEE Spectrum</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>There is no reliable way yet to stop deployed AI agents from misbehaving.</li>
-              <li>AWS is unveiling a tool that turns developers&#x27; plain-English rules into mathematically verifiable policies.</li>
-            </ul>
-            <a href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.phoronix.com/news/Linux-Extmem" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -111,48 +91,62 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>UltraSim: Simulating Large-Scale AI Clusters at Packet Level on GPUs</h3>
+              <h3>When LLMs Meet SBFL: Combining Semantics and Spectra for RTL Bug Localization</h3>
               <span class="digest-source">arXiv</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Efficient LLM cluster deployment requires exploring many parallelisation, placement and communication configurations, impractical on production clusters.</li>
-              <li>Packet-level simulation offers the needed fidelity; UltraSim runs it on GPUs.</li>
+              <li>Spectrum-based fault localization (SBFL) ranks suspicious statements using execution evidence.</li>
+              <li>The paper combines LLM semantics with SBFL spectra to localize functional bugs in RTL designs.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.00096" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.02483" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Dependency-Aware Task Decomposition and Parallel Multi-LLM Execution on Serverless Workflows</h3>
+              <h3>Large Language Models for RTL Design: A Review of Generation, Verification, Evaluation, and Implementation</h3>
               <span class="digest-source">arXiv</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Complex LLM tasks are split into dependent subtasks but usually run sequentially on one strong model.</li>
-              <li>That inflates latency, since independent subtasks wait on each other, and cost.</li>
-              <li>The paper proposes dependency-aware decomposition with parallel multi-LLM execution on serverless workflows.</li>
+              <li>Review of LLMs applied to RTL generation, debugging, verification, and optimization.</li>
+              <li>It notes considerable variation in evaluation and reporting practices as the field has grown quickly.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.00386" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.02496" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Industry &amp; HPC</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Nvidia debuts new AI models at GTC Washington, including Nemotron 4 Super and Jev-like decision model</h3>
+              <span class="digest-source">Tom&#x27;s Hardware</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Nvidia announced open models at GTC Washington, including its high-end Nemotron 4 and a new Nemotron 3.5 decision model.</li>
+              <li>The announcements come after the US shut down routes for smuggling GPUs to China, followed by a fall in cloud GPU rental prices.</li>
+            </ul>
+            <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-debuts-new-ai-models-at-gtc-washington-including-nemotron-4-super-and-jev-like-decision-model-own-your-own-intelligence-company-says-in-the-wake-of-heightened-export-controls" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>New Proof Shows a Standard Method Falls Short in The Simplest Bell Scenario</h3>
-              <span class="digest-source">The Quantum Insider</span>
+              <h3>AWS Forges Its Own SRAM-Heavy AI Compute Engine For Decode</h3>
+              <span class="digest-source">Next Platform</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The simplest Bell scenario has two observers, each choosing between two measurements with two outcomes.</li>
-              <li>A new proof shows its quantum correlations resist complete description at every fixed finite level of a quantum information hierarchy.</li>
+              <li>AWS is building its own SRAM-heavy AI compute engine aimed at the decode phase of inference.</li>
             </ul>
-            <a href="https://thequantuminsider.com/2026/12/02/new-proof-shows-a-standard-method-falls-short-in-the-simplest-bell-scenario/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.nextplatform.com/compute/2026/12/02/aws-forges-its-own-sram-heavy-ai-compute-engine-for-decode/5313987" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Sparrow Quantum Demonstrates High-Fidelity Spin-Photon Entanglement on Demand</h3>
-              <span class="digest-source">The Quantum Insider</span>
+              <h3>HPE Takes Aim At AI Tokenomics</h3>
+              <span class="digest-source">Next Platform</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Sparrow Quantum, with the Niels Bohr Institute and Ruhr-Universitat Bochum, demonstrated a spin-photon interface.</li>
-              <li>It delivers entangled light on demand at a quality not previously reached by any solid-state device.</li>
+              <li>HPE is taking aim at AI tokenomics, the cost economics of running AI workloads.</li>
             </ul>
-            <a href="https://thequantuminsider.com/2026/12/02/sparrow-quantum-demonstrates-high-fidelity-spin-photon-entanglement-on-demand/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.nextplatform.com/compute/2026/12/03/hpe-takes-aim-at-ai-tokenomics/5314137" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
