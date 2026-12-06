@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 05, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 06, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,46 +15,29 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 05, 2026</div>
+        <div class="digest-date-badge">December 06, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">Multiverse Computing shrinks a robot vision-language-action model enough to run on a Jetson Orin Nano and even a Raspberry Pi 5, while Claude Code and the Anthropic Go SDK ship new releases. Simon Willison also covers Datasette running entirely in the browser, his Talk Python appearance, and a Lawrence Lessig argument against AI-shaming.</p>
+        <p class="digest-intro">OpenAI and Anthropic say their researchers separately found weaknesses in some of the cryptography that protects the internet while testing unreleased models. Simon Willison introduces Datasette Agent, an AI assistant for analyzing SQLite data, along with a datasette-llm release that adds a CLI sub-command. The Claude Agent SDK for Python also published v0.2.190.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
-        <h2 class="digest-section-title">Research &amp; Papers</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Ash: a leading Physical AI model built for the edge</h3>
-              <span class="digest-source">Hugging Face Blog</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Ash applies Multiverse Computing&#x27;s CompactifAI compression to Physical Intelligence&#x27;s pi0.5 robot model; Ash-Droid has 1.51B parameters and Ash-Libero 1.46B, versus 3.62B for the original, with weights of about 3 GB versus 7.47 GB.</li>
-              <li>On the authors&#x27; own simulated benchmarks Ash-Droid scores 30.8% on MolmoSpaces (original 20.5%) and 41.8% on RoboLab (original 30.6%).</li>
-              <li>On a Jetson Orin Nano Super (8 GB), where the original did not fit at full precision, both Ash models run at about 220-230 ms per decision; the authors note results are simulation-only and name a physical-robot comparison as next step.</li>
-            </ul>
-            <a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
         <h2 class="digest-section-title">Product &amp; Industry</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Quoting Lawrence Lessig</h3>
+              <h3>Quoting Joint statement from OpenAI and Anthropic</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Lessig notes that powerful people constantly rely on staff for writing and speech preparation, and society accepts this by overlooking it.</li>
-              <li>He asks why ordinary people do not get the same allowance, and argues that if people are shamed for using AI, the powerful should be shamed for using staff.</li>
+              <li>Researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet while testing unreleased models. The statement says the weaknesses are in the underlying mathematics and have always existed.</li>
+              <li>The findings do not affect NIST&#x27;s post-quantum standards and are not an immediate threat to the public. Both companies back the government&#x27;s call to speed up the move to post-quantum cryptography, since those standards rely on different math principles.</li>
+              <li>The weaknesses are unrelated to Anthropic&#x27;s recent papers on lattice cryptography. The quoted excerpt does not say which schemes are affected.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/5/lawrence-lessig/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -64,49 +47,37 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/claude-code: v2.1.337</h3>
-              <span class="digest-source">Anthropic GitHub</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Adds /plugin install from a git address (git@, https:// or owner/repo) and lets running skills be sent to the background in Desktop, cloud and Remote Control sessions.</li>
-              <li>claude -p and SDK runs now end with is_error: true and exit 1 when auto mode cannot check an action, with an environment variable to opt out.</li>
-              <li>Fixes a 2.1.333 regression that stopped launches when --allowedTools or --tools held an old tool name or a bare *, plus several freezes, crashes and auth issues, and lowers memory use.</li>
-            </ul>
-            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>anthropics/anthropic-sdk-go: v2.18.0</h3>
-              <span class="digest-source">Anthropic GitHub</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Adds the organization_url_fetch_disabled error code and a beta analytics list of projects.</li>
-              <li>Connection errors now name the host rather than the full URL and no longer match err.(*url.Error), though errors.As, errors.Is and net.Error checks still work; base URL passwords are kept out of error messages.</li>
-              <li>JSONL stream Err() now returns the real read error (e.g. io.ErrUnexpectedEOF) on a dropped connection, and response decoding is faster thanks to cached struct field lookups.</li>
-            </ul>
-            <a href="https://github.com/anthropics/anthropic-sdk-go/releases/tag/v2.18.0" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)</h3>
+              <h3>Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Datasette Lite at lite.datasette.io runs the server-side Datasette Python application entirely in the browser using WebAssembly and Pyodide, with no server setup.</li>
-              <li>The demo loads 2019 Squirrel Census data and maps it with the datasette-maplibre plugin, using facets like fur color and eating behavior.</li>
+              <li>A video introduction to Datasette Agent, an AI assistant that helps analyze and explore data held in a SQLite database.</li>
+              <li>The demo shows it working with Datasette Charts, including adding annotations to a chart to explain a gap in the data.</li>
+              <li>A preview instance is available at agent.datasette.io, with GitHub sign-in used to discourage abuse.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/4/datasette-lite/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/5/datasette-agent/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Talk Python: Hello Python 3.15, now we can use 3.11</h3>
+              <h3>datasette-llm 0.2a0</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Willison appeared on the Talk Python podcast (episode 571) to discuss Datasette Lite and Datasette Agent.</li>
-              <li>They also cover his post arguing that Python 3.15&#x27;s release means he can start using Python 3.11.</li>
+              <li>Adds a datasette llm sub-command that exposes the standard LLM commands, for example datasette llm keys set openai to store an API key.</li>
+              <li>This helps users who installed Datasette via Homebrew or uv tool install, where LLM was not on their PATH. Installing Datasette Agent always pulls in datasette-llm, which in turn pulls in LLM.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/4/talk-python/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/5/datasette-llm/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>anthropics/claude-agent-sdk-python: v0.2.190</h3>
+              <span class="digest-source">Anthropic GitHub</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Version 0.2.190 of the Claude Agent SDK for Python was published on 4 December and is installable with pip install claude-agent-sdk==0.2.190.</li>
+              <li>The release page carries no change notes, and the repository changelog has no entry for this version, so the specific changes are not documented there.</li>
+            </ul>
+            <a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.190" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
