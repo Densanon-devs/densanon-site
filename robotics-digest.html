@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robotics Morning Digest - December 06, 2026 | Densanon</title>
+  <title>Robotics Morning Digest - December 07, 2026 | Densanon</title>
   <meta name="description" content="Daily robotics news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 06, 2026</div>
+        <div class="digest-date-badge">December 07, 2026</div>
         <h1>Robotics Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s picks focus on deployment realities: how to choose between lidar and depth cameras, what 1 million automated vehicle moves at BMW taught Embotech, and why a humanoid maker argues safety must be judged on the worst case. Kinetifact offers an open-source route from URDF to portable GLB assets, and Saildrone reports a three-month Arctic run.</p>
+        <p class="digest-intro">Today&#x27;s robotics digest is led by arXiv research on humanoid VLA models, latent action learning, robot spatial memory, dexterous-hand sensing and underwater SLAM. On the industry side, AI warehouse picking, building-robot integration and assistive rehabilitation robotics stand out, along with a practical ROS Discourse write-up on training bimanual screw fastening with NVIDIA Isaac GR00T.</p>
       </div>
     </section>
 
@@ -29,14 +29,61 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>MIT scientists reveal the hidden death toll of America’s data centers</h3>
-              <span class="digest-source">ScienceDaily Robotics</span>
+              <h3>DOLA: Latent Action Representation Learning from Delta Observations</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>MIT researchers estimate that air pollution from electricity generated for data centers contributed to about 650 premature deaths in the US in 2023 (513 from PM2.5, 137 from ozone), published in Environmental Research Letters.</li>
-              <li>The model tracks which generators ramp up hourly, using NOx and SO2 data from over 10,000 generators plus a chemical transport model. Iowa, Nevada, South Dakota and Kansas had the highest per-capita rates, while Virginia and Texas had about half the rate of most Midwestern states.</li>
+              <li>Latent action models learn action representations from video, enabling visuomotor learning beyond action-labeled demonstrations.</li>
+              <li>DOLA builds on the idea that actions cause state changes, so representations should reflect the visual changes they produce.</li>
             </ul>
-            <a href="https://www.sciencedaily.com/releases/2026/11/261130075012.htm" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.06391" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>${\Psi}_{0.1}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Vision-language-action models predict action chunks efficiently but tend to blindly follow training trajectories on out-of-domain tasks.</li>
+              <li>World models generalize more robustly, but their longer inference times hinder humanoid loco-manipulation.</li>
+              <li>Psi_0.1 is presented as a steerable humanoid VLA for long-horizon loco-manipulation.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.06431" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>DejaVenu: Metric-Free Dynamic Spatial Memory for Mobile Robots in Changing Environments</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Long-term autonomy needs spatial memory that persists and adapts as environments change.</li>
+              <li>Most systems rely on dense 3D geometric maps, which are costly to keep semantically up to date and degrade as pose estimates drift.</li>
+              <li>DejaVenu proposes a metric-free dynamic spatial memory for mobile robots.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.06469" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Bayesian In-Situ Joint-Torque Sensor Calibration for Robotic Hands via Self-Consistency under Contact Constraints</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Dexterous manipulation with multi-fingered hands depends on precise contact-force control.</li>
+              <li>For torque-controlled hands, reliable joint-torque sensing matters for control and for sim-to-real transfer when learning in simulation.</li>
+              <li>The paper proposes Bayesian in-situ calibration using self-consistency under contact constraints.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.06487" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>OmniSVIn: Omnidirectional Underwater Visual-Inertial SLAM</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Underwater visual-inertial SLAM is challenged by low visibility, turbidity, color distortion, dynamic illumination and insufficient texture.</li>
+              <li>OmniSVIn is, to the authors&#x27; knowledge, the first fully omnidirectional underwater VI-SLAM system.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.06509" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -46,71 +93,37 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Interview with Generative Bionics CEO: ‘A machine that is clever on average is not the same as a machine that is safe in the worst case’</h3>
+              <h3>Danish startup ARLOG develops AI picking robots for AutoStore warehouses</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>CEO Daniele Pucci argues that industrial standards assume a machine can simply lose power when something fails, but a humanoid needs active control to stay balanced, so cutting power can itself cause a fall. Safe responses must keep the robot stable or manage a controlled descent near people.</li>
-              <li>Gene.01 uses a multimodal tactile skin, fast local control loops for compliance, and a safety layer that runs independently of the learned model. Pucci calls for application-specific certification and independent testing of contact forces, falls, and sensor, power and cybersecurity failures.</li>
-              <li>Shipyard tests with Fincantieri are planned for Q1 2027, with pre-series production and launch between 2028 and 2030.</li>
+              <li>Danish startup ARLOG has developed an AI-powered picking robot for automated warehouses.</li>
+              <li>The aim is to make robotic piece picking more affordable for businesses running a single shift.</li>
+              <li>The Odense-based company says its robots already operate daily at AutoStore picking stations.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/06/interview-with-generative-bionics-ceo-a-machine-that-is-clever-on-average-is-not-the-same-as-a-machine-that-is-safe-in-the-worst-case/108147/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/06/danish-startup-arlog-develops-ai-picking-robots-for-autostore-warehouses/108176/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Embotech reveals lessons learned from one million automated vehicle movements at BMW factories</h3>
+              <h3>Mitsubishi Electric to launch building-robot integration service across Asian markets</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Embotech has completed over 1 million automated vehicle movements across four BMW plants (Dingolfing, Leipzig, Regensburg, Oxford), about 3,500 per day at over 99.5 percent availability. The first 500,000 took 15 months and the second 500,000 took seven.</li>
-              <li>Main problems were sensor degradation, network interruptions, software updates and calibration. Fixes include automatic recalibration of infrastructure-mounted lidar, a common software platform, simulation then limited-fleet rollout of updates, and three-tier support.</li>
-              <li>COO Giorgio Corbellini says reliability cannot be delivered by R&amp;D alone. Spartanburg, South Carolina is next.</li>
+              <li>Mitsubishi Electric Building Solutions plans to launch a Building-Robot Integration Service in Malaysia, Singapore, Thailand and Taiwan in April 2027.</li>
+              <li>The service lets service robots operate autonomously across multiple floors and controlled areas within buildings.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/06/embotech-reveals-lessons-learned-from-one-million-automated-vehicle-movements-at-bmw-factories/108124/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/06/mitsubishi-electric-to-launch-building-robot-integration-service-across-asian-markets/108168/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Loop Technology offers robotic machining cells as alternative to gantry CNC systems</h3>
+              <h3>Engineering a brain-controlled robotic glove for rehabilitation in Kashmir</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Loop&#x27;s RoboMACH cells pair six-axis arms with spindles, CNC control and CAD/CAM interfaces for milling, drilling and trimming, with optional linear tracks and rotary axes. The high-accuracy variant uses a Fanuc M-800iA/60.</li>
-              <li>Loop claims working areas comparable to or larger than gantry CNC at a fraction of the cost, but gives no figures. A feasibility study trimmed bio-resin from wool-composite chair edges for Solidwool.</li>
+              <li>Assistive robotics researchers are exploring ways to connect the human nervous system with mechanical devices to help people regain mobility and independence.</li>
+              <li>The article profiles Ajaz Hussain, faculty and training head of robotics and automation, and a brain-controlled robotic glove for rehabilitation in Kashmir.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/06/loop-technology-offers-robotic-machining-cells-as-alternative-to-gantry-cnc-systems/108143/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Pailton Engineering expands factory automation with cobots and AI inspection systems</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>The Coventry steering maker is adding two cobots and three Keyence AI machine vision systems that check part presence and position during assembly.</li>
-              <li>Its first cobot, an induction hardening cell from earlier in 2026, was re-engineered for better positional accuracy and loading. Vision systems will roll out in stages.</li>
-            </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/06/pailton-engineering-expands-factory-automation-with-cobots-and-ai-inspection-systems/108134/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Saildrone completes three-month Arctic mission with autonomous surface vessel</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>A 10 m Voyager USV worked with NOAA for three months, covering about 3,600 nautical miles from Dutch Harbor, Alaska, crossing the Bering Strait twice and the Arctic Circle (a first for a Voyager).</li>
-              <li>It operated near the ice edge in 30-knot gusts, using a powered winch for CTD casts and hybrid-electric propulsion for station keeping. In the Baltic, four Voyagers reached 92 percent fleet uptime over six months.</li>
-            </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Agility Robotics CEO Peggy Johnson to keynote CES 2027 as robotics takes center stage</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Johnson will keynote the CES Leaders in Technology Dinner on January 7 in Las Vegas, with CNBC&#x27;s Julia Boorstin. CES 2027 runs January 6-9 and adds a 50,000 sq ft robotics and components space.</li>
-              <li>Agility will show the latest Digit. The CTA&#x27;s new Robotics Working Group includes Boston Dynamics, Agility, Nvidia, Intrinsic, Siemens and Sony.</li>
-            </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/06/agility-robotics-ceo-peggy-johnson-to-keynote-ces-2027-as-robotics-takes-center-stage/108140/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/06/engineering-a-brain-controlled-robotic-glove-for-rehabilitation-in-kashmir/108178/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -120,25 +133,14 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>How to choose the right perception for mobile robots</h3>
-              <span class="digest-source">The Robot Report</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Orbbec&#x27;s VP of Engineering says 3D lidar suits large warehouses and outdoor yards needing long look-ahead, while depth cameras suit docking, pallet approach, grasping and near-field obstacles. Check minimum range and vertical coverage, since a high-mounted camera can miss floor obstacles.</li>
-              <li>Sunlight degrades structured-light and ToF cameras, and rain, fog and dust add lidar backscatter. Fusion needs extrinsic calibration and time sync, and two sensors do not automatically give independent redundancy.</li>
-            </ul>
-            <a href="https://www.therobotreport.com/how-to-choose-the-right-perception-for-mobile-robots/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Kinetifact: Compile URDF robots into GLB assets with embedded joint behavior</h3>
+              <h3>Screwing into DYNAMIXEL via NVIDIA Isaac™ GR00T with RL</h3>
               <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Kinetifact v0.1.0 (Apache-2.0, pip install kinetifact) compiles URDF into a self-contained GLB whose joint behavior uses the KHR_interactivity glTF extension, covering positioning, state feedback and pose reset for bounded revolute and prismatic joints, with chained mimic joints.</li>
-              <li>Tested on KUKA iiwa, Franka Panda and xArm6 with 330 pose and state checkpoints across two interactivity runtimes. It is visual kinematics only, with no physics or collision, and needs a KHR_interactivity runtime.</li>
+              <li>ROBOTIS published a technical story on training its AI Worker to perform bimanual screw fastening.</li>
+              <li>The work uses NVIDIA Isaac GR00T N1.7 and RL Tokens, building on pretrained vision-language-action models.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/kinetifact-compile-urdf-robots-into-glb-assets-with-embedded-joint-behavior/60639" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/screwing-into-dynamixel-via-nvidia-isaac-gr00t-with-rl/60657" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
