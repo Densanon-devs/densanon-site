@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 07, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 08, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 07, 2026</div>
+        <div class="digest-date-badge">December 08, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s AI digest centers on agents: research on how personalized assistants miss implicit preference shifts, plus self-improving workflows and end-to-end research agents. On the practical side, Simon Willison covers LLM UI design tells and Datasette Apps, and Anthropic ships a claude-code-action update. Other papers examine latent reasoning, RAG factuality and distillation.</p>
+        <p class="digest-intro">Today&#x27;s AI digest is about making agents more reliable and verifiable. Hugging Face shows small LoRA harness adapters lifting Terminal-Bench scores, while new papers cover trace-based quality gates, state tokens and on-device RAG. Claude Code ships v2.1.339 with Haiku 5.5 on cloud providers, and a paper details how a human audit of the Lean-formalized Riemann proof claim is being organized.</p>
       </div>
     </section>
 
@@ -29,86 +29,68 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Why Personalized LLM Agents Fail at Implicit Preference Updates</h3>
+              <h3>The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib&#x27;s Riemann hypothesis</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Argues that alignment between a user and a personalized assistant is not static, since circumstances evolve.</li>
-              <li>Users typically signal changes through life events rather than explicit declarations.</li>
-              <li>Studies whether a preference revision successfully registers with personalized LLM agents.</li>
+              <li>Describes an open system for splitting human review of a roughly 300,000-line Lean 4 rewrite of a claimed Riemann hypothesis proof.</li>
+              <li>A Lean metaprogram extracts the dependency graph, giving 802 source files as review units plus a check that the formal statement matches the classical Riemann hypothesis.</li>
+              <li>The authors say the structured human audit is still pending.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.06323" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.08225" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>How Large Language Models Can Autonomously Perform Decision Analysis: Where the Boundary Lies, on a Classical Influence Diagram</h3>
+              <h3>TraceGate: Cross-Runtime Trace Normalization and Layered Quality Gates for Local Agents</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Tests seven models from four providers on the Oil Wildcatter influence diagram, a classical problem with a known correct answer.</li>
-              <li>Asks whether an LLM can autonomously perform decision analysis correctly.</li>
-              <li>Aims to locate where the boundary of model capability lies.</li>
+              <li>Notes that an agent can return a plausible answer despite a tool failure or incomplete execution path.</li>
+              <li>Argues outcome-only evaluation hides these cases, and runtime-specific logs make process checks hard to reuse.</li>
+              <li>Presents TraceGate for normalizing traces across runtimes with layered quality gates.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.06327" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.08011" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>SWO: Structured Workflow Optimization for Self-Improving AI Agents</h3>
+              <h3>State Tokens for Learning Agents: Steering Values After Training</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Targets the human effort still needed to inspect agent failures, find root causes, modify workflow components and re-evaluate.</li>
-              <li>Proposes Structured Workflow Optimization (SWO) for self-improving AI agents.</li>
-              <li>The challenge grows as agent workflows become more complex.</li>
+              <li>Defines state tokens as special tokens whose semantics are propositions about the model&#x27;s relation to the task.</li>
+              <li>Examples include epistemic (ABSTAIN), evaluative (CARE) and parametric (a value dial k) tokens.</li>
+              <li>Aims at steering agent values after training.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.06334" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.08012" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>OwnPI: Your Own Principal Investigator</h3>
+              <h3>EdgeTal: On-Device Agentic RAG for Privacy-Preserving Talent Discovery</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Presents OwnPI, a research agent aimed at end-to-end research workflows.</li>
-              <li>Motivated by the difficulty of coordinating scientific tasks into a sustained research process.</li>
+              <li>Targets recruiters who send resumes with personal data to cloud LLMs, creating GDPR and CCPA risk.</li>
+              <li>Proposes running agentic RAG on-device to keep that data local.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.06341" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.08013" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Product &amp; Industry</h2>
+        <div class="digest-grid">
+
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>When Continuous Latent Reasoning Fails: A Controlled Study of Representation Collapse</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
+              <h3>anthropics/claude-code: v2.1.339</h3>
+              <span class="digest-source">GitHub</span>
             </div>
             <ul class="digest-takeaways">
-              <li>A controlled study of why continuous latent reasoning fails through representation collapse.</li>
-              <li>Chain-of-thought is effective but its extra tokens make inference slow and expensive, especially in big-data analytics pipelines.</li>
-              <li>Continuous latent reasoning is explored as a cheaper alternative.</li>
+              <li>Adds Haiku 5.5 to /model on Bedrock, Vertex and Foundry, and a prompt before a conversation continues on a different account or organization.</li>
+              <li>Fixes include worktrees removed while in use, Edit rewriting mixed line endings, and scheduled tasks skipping or repeating after restarts.</li>
+              <li>Self-hosted runner users face breaking config changes, such as moving settings into the host&#x27;s settings.json with --trust-workspace false.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.06444" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Proposes evidential graph reasoning using belief-function fusion of retrieved triples for claim verification.</li>
-              <li>In standard RAG, evidence is combined inside generation, so each fact&#x27;s influence on the verdict is not represented.</li>
-              <li>Aims to reduce hallucination while making evidence influence explicit.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.06456" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>What Does Cross-Source On-Policy Distillation Transfer?</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Examines cross-source on-policy distillation, where a student trains on its own samples using a teacher&#x27;s token distributions.</li>
-              <li>Prior work shows out-of-domain prompts can raise benchmark accuracy.</li>
-              <li>Investigates how the prompt source changes student behavior.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.06556" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -118,39 +100,49 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>LLM UI Smells &amp; How to Avoid Them</h3>
-              <span class="digest-source">Simon Willison</span>
+              <h3>Harness Adapters for All, Now!</h3>
+              <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Simon Willison catalogs recurring &#x27;tells&#x27; of LLM-generated user interfaces, analogous to familiar tells in LLM-written text.</li>
-              <li>The more you lean on tools like Claude for UI design, the more these patterns become noticeable.</li>
-              <li>The post also covers how to avoid them.</li>
+              <li>Harness adapters are small LoRA weight sets that help a model use a specific agent harness while base weights stay frozen.</li>
+              <li>On Terminal-Bench 2.1 with Pi, the Pi adapter solved 70.8% of 89 tasks in at least one of three attempts versus 56.2% for the base model.</li>
+              <li>Training used GRPO on UltraTerminal, about 5k tasks, prioritizing tasks with mixed outcomes.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)</h3>
-              <span class="digest-source">Simon Willison</span>
+              <h3>Post-quantum SSH on the Hub</h3>
+              <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Datasette Apps are HTML+JavaScript applications that live inside Datasette.</li>
-              <li>They run in a sandbox with controlled access to run queries against attached databases.</li>
-              <li>Presented as a video demo, part of the Datasette Advent series (Day 6).</li>
+              <li>Hugging Face rotates SSH host keys for hf.co, ssh.hf.space and ssh.hf.jobs on Dec 9, 2026 at 09:00 UTC, adding post-quantum host keys.</li>
+              <li>SHA-1 RSA signatures and DSA keys are refused afterward; update known_hosts, and expect a host-identification-changed warning.</li>
+              <li>Hybrid key exchange mlkem768x25519-sha256 is available since Dec 3; HTTPS and tokens are unaffected.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/6/datasette-apps/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/ssh-post-quantum" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/claude-code-action: v1.0.296</h3>
-              <span class="digest-source">Anthropic GitHub</span>
+              <h3>A web app for running live transcription through Cohere Transcribe 2</h3>
+              <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>New release v1.0.296 of Anthropic&#x27;s claude-code-action.</li>
-              <li>Updates dependencies that had published security advisories.</li>
-              <li>Includes a fix restoring config with the base branch&#x27;s .gitattributes.</li>
+              <li>Cohere released the Transcribe 2 speech-to-text family, a full-sized and a nano model, under Apache 2.0.</li>
+              <li>Willison had Claude Opus 5.5 help build a web app that upgrades them to live transcription.</li>
             </ul>
-            <a href="https://github.com/anthropics/claude-code-action/releases/tag/v1.0.296" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Advent calendar video expands to the wider Datasette ecosystem, focusing on the LLM CLI.</li>
+              <li>Demonstrates the two biggest recent features, including reasoning support and OpenAI endpoints, plus Datasette integration.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/7/llm/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>

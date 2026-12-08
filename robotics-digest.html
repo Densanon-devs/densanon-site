@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robotics Morning Digest - December 07, 2026 | Densanon</title>
+  <title>Robotics Morning Digest - December 08, 2026 | Densanon</title>
   <meta name="description" content="Daily robotics news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 07, 2026</div>
+        <div class="digest-date-badge">December 08, 2026</div>
         <h1>Robotics Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s robotics digest is led by arXiv research on humanoid VLA models, latent action learning, robot spatial memory, dexterous-hand sensing and underwater SLAM. On the industry side, AI warehouse picking, building-robot integration and assistive rehabilitation robotics stand out, along with a practical ROS Discourse write-up on training bimanual screw fastening with NVIDIA Isaac GR00T.</p>
+        <p class="digest-intro">AMD is moving deeper into robotics with the acquisition of simulation developer Robotec.ai, weeks after its World Labs deal, while Motional returns to Las Vegas with driverless Uber rides. Research focuses on how to evaluate robots and embodied AI, with new benchmarks for human-perceived traits and reference interaction, and Robohub reports from IROS 2026 on social context and dexterity. Wing and DoorDash plan a large drone-delivery expansion, and ROS developers get two new community tools.</p>
       </div>
     </section>
 
@@ -29,61 +29,39 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>DOLA: Latent Action Representation Learning from Delta Observations</h3>
+              <h3>ERIBench: A Comprehensive Benchmark for Embodied Reference Interaction in Human-Robot Scenarios</h3>
               <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Latent action models learn action representations from video, enabling visuomotor learning beyond action-labeled demonstrations.</li>
-              <li>DOLA builds on the idea that actions cause state changes, so representations should reflect the visual changes they produce.</li>
+              <li>ERIBench tests multimodal models on cases where people combine speech with cues like pointing, across 10 tasks and 6,535 question-answer pairs.</li>
+              <li>Across 14 state-of-the-art models, weak spots were multimodal reference grounding, spatial relationships, and judging safe distance from objects.</li>
+              <li>Fine-tuning helped somewhat but fell short of the reliability needed for safe deployment.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.06391" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.08034" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>${\Psi}_{0.1}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation</h3>
+              <h3>AsimovBM: Toward Automatic Evaluation of Human-Perceived Traits in Physical AI Robots</h3>
               <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Vision-language-action models predict action chunks efficiently but tend to blindly follow training trajectories on out-of-domain tasks.</li>
-              <li>World models generalize more robustly, but their longer inference times hinder humanoid loco-manipulation.</li>
-              <li>Psi_0.1 is presented as a steerable humanoid VLA for long-horizon loco-manipulation.</li>
+              <li>Proposes a benchmark that scores robots on human-perceived dexterity, safety, social awareness and overall impression using sixteen interpretable behavioral features.</li>
+              <li>In a preliminary study with 120 participants and two Unitree G1 policies, the scores agreed numerically with human judgments.</li>
+              <li>The authors caution that two policies are too few to establish predictive generalization.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.06431" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.08036" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>DejaVenu: Metric-Free Dynamic Spatial Memory for Mobile Robots in Changing Environments</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
+              <h3>IROS 2026 - Robots, read the room</h3>
+              <span class="digest-source">Robohub</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Long-term autonomy needs spatial memory that persists and adapts as environments change.</li>
-              <li>Most systems rely on dense 3D geometric maps, which are costly to keep semantically up to date and degrade as pose estimates drift.</li>
-              <li>DejaVenu proposes a metric-free dynamic spatial memory for mobile robots.</li>
+              <li>Workshops argued robots must read human context, and a keynote found that acknowledging a mistake matters more than how the robot does it.</li>
+              <li>Dexterity and data shortages for robot control remain the main technical bottlenecks, with exhibited hands reaching 23 degrees of freedom.</li>
+              <li>The generalist versus specialist debate was central, with market pressure likely to reward focused solutions first.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.06469" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Bayesian In-Situ Joint-Torque Sensor Calibration for Robotic Hands via Self-Consistency under Contact Constraints</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Dexterous manipulation with multi-fingered hands depends on precise contact-force control.</li>
-              <li>For torque-controlled hands, reliable joint-torque sensing matters for control and for sim-to-real transfer when learning in simulation.</li>
-              <li>The paper proposes Bayesian in-situ calibration using self-consistency under contact constraints.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.06487" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>OmniSVIn: Omnidirectional Underwater Visual-Inertial SLAM</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Underwater visual-inertial SLAM is challenged by low visibility, turbidity, color distortion, dynamic illumination and insufficient texture.</li>
-              <li>OmniSVIn is, to the authors&#x27; knowledge, the first fully omnidirectional underwater VI-SLAM system.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.06509" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://robohub.org/iros-2026-robots-read-the-room/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -93,37 +71,51 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Danish startup ARLOG develops AI picking robots for AutoStore warehouses</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>AMD acquires robotics simulation developer Robotec.ai</h3>
+              <span class="digest-source">The Robot Report</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Danish startup ARLOG has developed an AI-powered picking robot for automated warehouses.</li>
-              <li>The aim is to make robotic piece picking more affordable for businesses running a single shift.</li>
-              <li>The Odense-based company says its robots already operate daily at AutoStore picking stations.</li>
+              <li>Robotec.ai is a Warsaw-based maker of robot simulation software; financial terms were not disclosed.</li>
+              <li>AMD wants robotics teams to see how their code performs on different AMD chips before settling on hardware.</li>
+              <li>The deal follows AMD&#x27;s World Labs acquisition about three weeks earlier.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/06/danish-startup-arlog-develops-ai-picking-robots-for-autostore-warehouses/108176/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.therobotreport.com/amd-acquires-robotics-simulation-developer-robotec-ai/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Mitsubishi Electric to launch building-robot integration service across Asian markets</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>Inside Motional&#x27;s road to driverless robotaxis with Uber</h3>
+              <span class="digest-source">The Robot Report</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Mitsubishi Electric Building Solutions plans to launch a Building-Robot Integration Service in Malaysia, Singapore, Thailand and Taiwan in April 2027.</li>
-              <li>The service lets service robots operate autonomously across multiple floors and controlled areas within buildings.</li>
+              <li>Motional paused commercial deployments in May 2024 to rework its driving software with an AI-first approach.</li>
+              <li>It now runs a fully driverless commercial robotaxi service on Uber in Las Vegas and reports over 1 million autonomous miles there.</li>
+              <li>Eligible Uber riders can be matched with a Motional vehicle at no extra charge and may decline the match.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/06/mitsubishi-electric-to-launch-building-robot-integration-service-across-asian-markets/108168/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.therobotreport.com/inside-motionals-road-to-driverless-robotaxis-with-uber/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Engineering a brain-controlled robotic glove for rehabilitation in Kashmir</h3>
+              <h3>Wing and DoorDash to expand drone delivery to 50 sites across 10 US cities</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Assistive robotics researchers are exploring ways to connect the human nervous system with mechanical devices to help people regain mobility and independence.</li>
-              <li>The article profiles Ajaz Hussain, faculty and training head of robotics and automation, and a brain-controlled robotic glove for rehabilitation in Kashmir.</li>
+              <li>The 2027 plan adds seven new markets, including Houston, Phoenix and Philadelphia, and will include DoorDash DashMart locations.</li>
+              <li>Weekly drone deliveries more than doubled between May and November 2026.</li>
+              <li>Average restaurant-to-home flight time is under four minutes, excluding order preparation.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/06/engineering-a-brain-controlled-robotic-glove-for-rehabilitation-in-kashmir/108178/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/07/wing-and-doordash-to-expand-drone-delivery-to-50-sites-across-10-us-cities/108243/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>KiriSense develops predictive tactile intelligence for robots</h3>
+              <span class="digest-source">Robotics &amp; Automation News</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Machine learning models forecast changes in tactile signals, which could let robots detect slip before it happens.</li>
+              <li>They build on a camera-free optical sensor using kirigami structures to measure normal and shear forces.</li>
+              <li>The company is in talks about food processing, logistics and dexterous manipulation uses.</li>
+            </ul>
+            <a href="https://roboticsandautomationnews.com/2026/12/08/kirisense-develops-predictive-tactile-intelligence-for-robots/108275/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -133,14 +125,27 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Screwing into DYNAMIXEL via NVIDIA Isaac™ GR00T with RL</h3>
+              <h3>ros2gen: Automatic CMakeLists.txt, package.xml and setup.py for ROS 2</h3>
               <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>ROBOTIS published a technical story on training its AI Worker to perform bimanual screw fastening.</li>
-              <li>The work uses NVIDIA Isaac GR00T N1.7 and RL Tokens, building on pretrained vision-language-action models.</li>
+              <li>Automatically registers new C++ and Python nodes and keeps message, service and action build entries and dependencies in sync.</li>
+              <li>Offers watch mode, a git pre-commit hook and a CI check that fails pull requests with stale build files.</li>
+              <li>Works with existing packages without overwriting hand-written code and targets ROS 2 Humble and Jazzy.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/screwing-into-dynamixel-via-nvidia-isaac-gr00t-with-rl/60657" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/ros2gen-automatic-cmakelists-txt-package-xml-and-setup-py-for-ros-2/60707" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>NavRl Vs OpenRMF for fleets</h3>
+              <span class="digest-source">ROS Discourse</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>navRl is a learned layer between each robot&#x27;s Nav2 and its base that decides per robot whether to go, yield, back off or make way, with no central server.</li>
+              <li>It is trained with mixed robot sizes, non-cooperating robots and up to 30% message loss.</li>
+              <li>The author self-reports 87-89% task completion on an unseen 8-robot warehouse versus at most 52% for the best rule-based baseline; no direct Open-RMF score is given.</li>
+            </ul>
+            <a href="https://discourse.openrobotics.org/t/navrl-vs-openrmf-for-fleets/60704" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
