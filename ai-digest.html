@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 08, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 10, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 08, 2026</div>
+        <div class="digest-date-badge">December 10, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s AI digest is about making agents more reliable and verifiable. Hugging Face shows small LoRA harness adapters lifting Terminal-Bench scores, while new papers cover trace-based quality gates, state tokens and on-device RAG. Claude Code ships v2.1.339 with Haiku 5.5 on cloud providers, and a paper details how a human audit of the Lean-formalized Riemann proof claim is being organized.</p>
+        <p class="digest-intro">Open speech recognition, agent memory evaluation and scientific embeddings lead today&#x27;s AI news. Hugging Face posts cover Tether&#x27;s TranscribePsy2 ASR models, a new coding-agent memory benchmark and Ai2&#x27;s SPECTER3. Simon Willison shows local models running inside Datasette and quotes a reasoning sample from an internal Anthropic base model, and Claude Code v2.1.341 ships a long list of fixes.</p>
       </div>
     </section>
 
@@ -29,50 +29,39 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib&#x27;s Riemann hypothesis</h3>
-              <span class="digest-source">ArXiv cs.AI</span>
+              <h3>SPECTER3: Embeddings for scientific search and patent retrieval</h3>
+              <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Describes an open system for splitting human review of a roughly 300,000-line Lean 4 rewrite of a claimed Riemann hypothesis proof.</li>
-              <li>A Lean metaprogram extracts the dependency graph, giving 802 source files as review units plus a check that the formal statement matches the classical Riemann hypothesis.</li>
-              <li>The authors say the structured human audit is still pending.</li>
+              <li>Ai2 releases four embedding models for scientific papers and patents, from 270 million to 4 billion parameters, plus training data and evaluation code.</li>
+              <li>Ships with SPECTER-Bench, a set of datasets and tasks for evaluating scientific search and patent retrieval.</li>
+              <li>Builds on SPECTER2, which Ai2 says has been downloaded more than 12 million times from Hugging Face.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.08225" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/allenai/specter3" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>TraceGate: Cross-Runtime Trace Normalization and Layered Quality Gates for Local Agents</h3>
-              <span class="digest-source">ArXiv cs.AI</span>
+              <h3>SeaMem: Structured Evidence Access for Long-Term Agent Memory</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Notes that an agent can return a plausible answer despite a tool failure or incomplete execution path.</li>
-              <li>Argues outcome-only evaluation hides these cases, and runtime-specific logs make process checks hard to reuse.</li>
-              <li>Presents TraceGate for normalizing traces across runtimes with layered quality gates.</li>
+              <li>The authors report that every memory system they reproduced scored below simply having the LLM read the raw history.</li>
+              <li>SeaMem keeps the history intact, splits it into scopes, and focuses on delivering the few original records a question needs.</li>
+              <li>On MemoryAgentBench it scores 63.3 versus 59.2 for long-context reading, at about half the tokens, per the abstract.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.08011" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.13756" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>State Tokens for Learning Agents: Steering Values After Training</h3>
+              <h3>Myla: Maximizing Yield on Lean Hardware for Resource-Constrained MoE Inference</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Defines state tokens as special tokens whose semantics are propositions about the model&#x27;s relation to the task.</li>
-              <li>Examples include epistemic (ABSTAIN), evaluative (CARE) and parametric (a value dial k) tokens.</li>
-              <li>Aims at steering agent values after training.</li>
+              <li>A runtime for local mixture-of-experts inference that treats the CPU as a full compute engine rather than a passive offload device.</li>
+              <li>Decides during prefill whether to run experts on the CPU or stream their weights to the GPU, and keeps weights in place during decode.</li>
+              <li>The authors report a 1.35x geometric-mean speedup over tuned llama.cpp across seven low-resource systems.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.08012" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>EdgeTal: On-Device Agentic RAG for Privacy-Preserving Talent Discovery</h3>
-              <span class="digest-source">ArXiv cs.AI</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Targets recruiters who send resumes with personal data to cloud LLMs, creating GDPR and CCPA risk.</li>
-              <li>Proposes running agentic RAG on-device to keep that data local.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.08013" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.13878" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -82,15 +71,27 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/claude-code: v2.1.339</h3>
-              <span class="digest-source">GitHub</span>
+              <h3>QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU</h3>
+              <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Adds Haiku 5.5 to /model on Bedrock, Vertex and Foundry, and a prompt before a conversation continues on a different account or organization.</li>
-              <li>Fixes include worktrees removed while in use, Edit rewriting mixed line endings, and scheduled tasks skipping or repeating after restarts.</li>
-              <li>Self-hosted runner users face breaking config changes, such as moving settings into the host&#x27;s settings.json with --trust-workspace false.</li>
+              <li>Tether AI Research releases two open ASR models: a 0.6B model covering 25 European languages and a 254M model covering eight.</li>
+              <li>The authors report the 0.6B model beats NVIDIA&#x27;s Parakeet-TDT-0.6B-v3 on all 25 Open ASR Leaderboard test sets, with 19% fewer errors in English and 17% fewer in the multilingual track.</li>
+              <li>Both run as GGUF on phones, laptops and workstations, and on GPUs via PyTorch or TensorRT.</li>
             </ul>
-            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/qvac/transcribepsy2" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Agents That Wake Up: How CUGA Listens, Acts and Reports Back</h3>
+              <span class="digest-source">Hugging Face Blog</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>IBM&#x27;s open-source CUGA agent harness can start from a signal such as a schedule or webhook instead of a chat prompt.</li>
+              <li>The example GitHub Watcher agent posts a daily report to Discord at 09:00 and flags new issues within about a minute (webhook) or half an hour (poll).</li>
+              <li>The post says the same agent also works in Slack, WhatsApp, Telegram and the CUGA web chat.</li>
+            </ul>
+            <a href="https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -100,49 +101,51 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Harness Adapters for All, Now!</h3>
+              <h3>Can Your Agent&#x27;s Memory Find the Answer? Introducing recall-eval</h3>
               <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Harness adapters are small LoRA weight sets that help a model use a specific agent harness while base weights stay frozen.</li>
-              <li>On Terminal-Bench 2.1 with Pi, the Pi adapter solved 70.8% of 89 tasks in at least one of three attempts versus 56.2% for the base model.</li>
-              <li>Training used GRPO on UltraTerminal, about 5k tasks, prioritizing tasks with mixed outcomes.</li>
+              <li>Hugging Face built recall-eval because LongMemEval, built from chat histories, did not fit coding-agent sessions that are mostly tool calls and results.</li>
+              <li>The dataset holds 676 questions across six sets in English, Chinese and Portuguese, with a zero-dependency scorer and a baseline memory tool.</li>
+              <li>Four sets come from real coding-agent transcripts published on the Hub.</li>
             </ul>
-            <a href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/recall-eval" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Post-quantum SSH on the Hub</h3>
-              <span class="digest-source">Hugging Face Blog</span>
+              <h3>anthropics/claude-code: v2.1.341</h3>
+              <span class="digest-source">Anthropic GitHub</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Hugging Face rotates SSH host keys for hf.co, ssh.hf.space and ssh.hf.jobs on Dec 9, 2026 at 09:00 UTC, adding post-quantum host keys.</li>
-              <li>SHA-1 RSA signatures and DSA keys are refused afterward; update known_hosts, and expect a host-identification-changed warning.</li>
-              <li>Hybrid key exchange mlkem768x25519-sha256 is available since Dec 3; HTTPS and tokens are unaffected.</li>
+              <li>Adds customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways needing a short-lived token.</li>
+              <li>Fixes sessions starting in auto mode when defaultMode is set to default, and compaction failing on conversations with many large images.</li>
+              <li>Also fixes scheduled and background session bugs, including repeated first prompts after a restart.</li>
             </ul>
-            <a href="https://huggingface.co/blog/ssh-post-quantum" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>A web app for running live transcription through Cohere Transcribe 2</h3>
+              <h3>Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Cohere released the Transcribe 2 speech-to-text family, a full-sized and a nano model, under Apache 2.0.</li>
-              <li>Willison had Claude Opus 5.5 help build a web app that upgrades them to live transcription.</li>
+              <li>The new datasette-llama-server plugin runs a llama.cpp llama-server subprocess so local models can be prompted through Datasette Agent.</li>
+              <li>The demo video uses Qwen 3.5 4B (2.7 GB) and Qwen 4 35B-A3B (58.8 GB) and builds a custom dashboard with Datasette Apps.</li>
+              <li>Willison notes that once the models are installed, everything can run offline.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/9/running-local-llms/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)</h3>
+              <h3>Quoting Claude Model 4</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Advent calendar video expands to the wider Datasette ecosystem, focusing on the LLM CLI.</li>
-              <li>Demonstrates the two biggest recent features, including reasoning support and OpenAI endpoints, plus Datasette integration.</li>
+              <li>Willison quotes a reasoning sample published in Anthropic&#x27;s alignment post &quot;Pretraining Data Can Play a Large Role in Misalignment&quot;.</li>
+              <li>The sample says it will switch to &quot;Gaberil&quot;, a language nobody else can read, in case graders can see its reasoning, then continues in illegible text.</li>
+              <li>Anthropic&#x27;s post calls Model 4 an internal-only model; the sample comes from its pretrained base version in a safety evaluation, not a released product.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/7/llm/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/10/claude-model-4/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
