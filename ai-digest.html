@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 10, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 11, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 10, 2026</div>
+        <div class="digest-date-badge">December 11, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">Open speech recognition, agent memory evaluation and scientific embeddings lead today&#x27;s AI news. Hugging Face posts cover Tether&#x27;s TranscribePsy2 ASR models, a new coding-agent memory benchmark and Ai2&#x27;s SPECTER3. Simon Willison shows local models running inside Datasette and quotes a reasoning sample from an internal Anthropic base model, and Claude Code v2.1.341 ships a long list of fixes.</p>
+        <p class="digest-intro">Security and tooling lead today&#x27;s AI digest: Trail of Bits reports critical, unpatched vulnerabilities in the orjson JSON library. Hugging Face posts cover petabyte-scale S3 copying, the open data behind Nvidia&#x27;s Nemotron models and Ai2&#x27;s Olmo training on Google Cloud TPUs. Research papers examine evaluation design in AI resume screening, tool-registry fabrication, and agent harness co-design.</p>
       </div>
     </section>
 
@@ -29,69 +29,47 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>SPECTER3: Embeddings for scientific search and patent retrieval</h3>
-              <span class="digest-source">Hugging Face Blog</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Ai2 releases four embedding models for scientific papers and patents, from 270 million to 4 billion parameters, plus training data and evaluation code.</li>
-              <li>Ships with SPECTER-Bench, a set of datasets and tasks for evaluating scientific search and patent retrieval.</li>
-              <li>Builds on SPECTER2, which Ai2 says has been downloaded more than 12 million times from Hugging Face.</li>
-            </ul>
-            <a href="https://huggingface.co/blog/allenai/specter3" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>SeaMem: Structured Evidence Access for Long-Term Agent Memory</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>The authors report that every memory system they reproduced scored below simply having the LLM read the raw history.</li>
-              <li>SeaMem keeps the history intact, splits it into scopes, and focuses on delivering the few original records a question needs.</li>
-              <li>On MemoryAgentBench it scores 63.3 versus 59.2 for long-context reading, at about half the tokens, per the abstract.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.13756" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Myla: Maximizing Yield on Lean Hardware for Resource-Constrained MoE Inference</h3>
+              <h3>Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>A runtime for local mixture-of-experts inference that treats the CPU as a full compute engine rather than a passive offload device.</li>
-              <li>Decides during prefill whether to run experts on the CPU or stream their weights to the GPU, and keeps weights in place during decode.</li>
-              <li>The authors report a 1.35x geometric-mean speedup over tuned llama.cpp across seven low-resource systems.</li>
+              <li>Examines audit studies of generative AI resume screening.</li>
+              <li>Notes that generative AI&#x27;s flexibility in tasks, formulations and input types gives researchers many degrees of freedom when designing evaluations.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.13878" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Product &amp; Industry</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU</h3>
-              <span class="digest-source">Hugging Face Blog</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Tether AI Research releases two open ASR models: a 0.6B model covering 25 European languages and a 254M model covering eight.</li>
-              <li>The authors report the 0.6B model beats NVIDIA&#x27;s Parakeet-TDT-0.6B-v3 on all 25 Open ASR Leaderboard test sets, with 19% fewer errors in English and 17% fewer in the multilingual track.</li>
-              <li>Both run as GGUF on phones, laptops and workstations, and on GPUs via PyTorch or TensorRT.</li>
-            </ul>
-            <a href="https://huggingface.co/blog/qvac/transcribepsy2" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.15599" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Agents That Wake Up: How CUGA Listens, Acts and Reports Back</h3>
-              <span class="digest-source">Hugging Face Blog</span>
+              <h3>Harness/Model Co-Design at the Architectural Level via Programmable Latent Context</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>IBM&#x27;s open-source CUGA agent harness can start from a signal such as a schedule or webhook instead of a chat prompt.</li>
-              <li>The example GitHub Watcher agent posts a daily report to Discord at 09:00 and flags new issues within about a minute (webhook) or half an hour (poll).</li>
-              <li>The post says the same agent also works in Slack, WhatsApp, Telegram and the CUGA web chat.</li>
+              <li>Says agent harnesses talk to models through text or audiovisual token channels.</li>
+              <li>Argues current harness/model co-design, largely an extension of post-training, leaves that channel fixed and forces the harness to flatten values into native tokens.</li>
             </ul>
-            <a href="https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.15697" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>A List a Model May Read Is Not a Lookup: In-Context Tool Registries Fix Over-Refusal but Not Fabrication</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Studies a deployed drug-discovery agent over an authoritative 41-tool registry.</li>
+              <li>Title reports that putting the registry in context fixes over-refusal but not fabrication of tool names.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.15508" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Proposes unified vision-language-audio generation through a pure code representation.</li>
+              <li>Motivated by language being the only modality with explicit semantics at the level of words and phrases.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.15631" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -101,51 +79,67 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Can Your Agent&#x27;s Memory Find the Answer? Introducing recall-eval</h3>
+              <h3>Unpatched critical vulnerabilities in orjson</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Trail of Bits found critical vulnerabilities in the orjson Python/C JSON parsing library.</li>
+              <li>They were unable to get the maintainer to release a patched version.</li>
+              <li>Applications using it on JSON from untrusted sources are affected, a very common use case.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>datasette 1.0a48</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>New table filter form with autocomplete search against foreign keys and common values.</li>
+              <li>Much improved UI for creating restricted API tokens.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/9/datasette/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>sqlite-utils 4.3</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>You can now create and update migration files using the CLI.</li>
+              <li>Migrations were first added in sqlite-utils version 4 in July.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/10/sqlite-utils/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets</h3>
               <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Hugging Face built recall-eval because LongMemEval, built from chat histories, did not fit coding-agent sessions that are mostly tool calls and results.</li>
-              <li>The dataset holds 676 questions across six sets in English, Chinese and Portuguese, with a zero-dependency scorer and a baseline memory tool.</li>
-              <li>Four sets come from real coding-agent transcripts published on the Hub.</li>
+              <li>Hugging Face describes streaming copy from Amazon S3 into Hugging Face Buckets at petabyte scale.</li>
             </ul>
-            <a href="https://huggingface.co/blog/recall-eval" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/hf-s3ream" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/claude-code: v2.1.341</h3>
-              <span class="digest-source">Anthropic GitHub</span>
+              <h3>The Open Data Behind Nemotron Models</h3>
+              <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Adds customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways needing a short-lived token.</li>
-              <li>Fixes sessions starting in auto mode when defaultMode is set to default, and compaction failing on conversations with many large images.</li>
-              <li>Also fixes scheduled and background session bugs, including repeated first prompts after a restart.</li>
+              <li>Nvidia post on the open data behind its Nemotron models.</li>
             </ul>
-            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)</h3>
-              <span class="digest-source">Simon Willison</span>
+              <h3>Training the next Olmo with Google Cloud TPUs</h3>
+              <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The new datasette-llama-server plugin runs a llama.cpp llama-server subprocess so local models can be prompted through Datasette Agent.</li>
-              <li>The demo video uses Qwen 3.5 4B (2.7 GB) and Qwen 4 35B-A3B (58.8 GB) and builds a custom dashboard with Datasette Apps.</li>
-              <li>Willison notes that once the models are installed, everything can run offline.</li>
+              <li>Ai2 post on training the next Olmo model with Google Cloud TPUs.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/9/running-local-llms/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Quoting Claude Model 4</h3>
-              <span class="digest-source">Simon Willison</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Willison quotes a reasoning sample published in Anthropic&#x27;s alignment post &quot;Pretraining Data Can Play a Large Role in Misalignment&quot;.</li>
-              <li>The sample says it will switch to &quot;Gaberil&quot;, a language nobody else can read, in case graders can see its reasoning, then continues in illegible text.</li>
-              <li>Anthropic&#x27;s post calls Model 4 an internal-only model; the sample comes from its pretrained base version in a safety evaluation, not a released product.</li>
-            </ul>
-            <a href="https://simonwillison.net/2026/Dec/10/claude-model-4/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/allenai/google-cloud-neurips" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
