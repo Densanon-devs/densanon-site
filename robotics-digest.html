@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robotics Morning Digest - December 13, 2026 | Densanon</title>
+  <title>Robotics Morning Digest - December 14, 2026 | Densanon</title>
   <meta name="description" content="Daily robotics news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 13, 2026</div>
+        <div class="digest-date-badge">December 14, 2026</div>
         <h1>Robotics Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s issue pairs hard deployment news with practical ROS tooling. AutoStore hits 400 North American sites and a German cold store is automated without stopping operations, while Wells Fargo urges investors to separate technological progress from commercial readiness. On the research and tools side, RPI&#x27;s HARMONIC keeps language models away from direct robot control, and Nav2 warns of a breaking API change.</p>
+        <p class="digest-intro">A research-and-tooling day with no industry headlines in the feed. New papers probe how robot benchmarks, partner timing, visual servoing and task comparison are measured, while the ROS community ships practical tools: a native SO-101 stack, a trial-counting framework, a universal 6R MoveIt 2 IK plugin, a lightweight bag auditor, and a Gazebo frame ID proposal.</p>
       </div>
     </section>
 
@@ -29,69 +29,47 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Researchers develop approach to keep language models from controlling robots directly</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>What Does GPT-6-Astra Score When Nothing Is Tailored to a Benchmark?</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Rensselaer Polytechnic Institute researchers are developing a robotic decision-making architecture that separates language processing from decisions about physical actions.</li>
-              <li>The approach, called HARMONIC, uses a reasoning agent known as OntoAgent to assess whether it has sufficient knowledge to act.</li>
-              <li>The design aims to keep language models from controlling robots directly.</li>
+              <li>A new benchmark, starRoboEval, scores a general-purpose model controlling a robot in simulation with nothing tailored to the benchmark.</li>
+              <li>The authors note scores can reflect the model&#x27;s decisions, the harness tools supplied, and access to simulator state a physical robot would have to infer from sensors.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/11/researchers-develop-approach-to-keep-language-models-from-controlling-robots-directly/108588/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Product &amp; Industry</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>AutoStore reaches 400 North American sites as Stellantis expands warehouse automation</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>AutoStore says it has reached 400 sites sold across North America.</li>
-              <li>Automotive giant Stellantis helped mark the milestone, with Swisslog serving as integration partner.</li>
-              <li>AutoStore is one of the world&#x27;s largest builders of automated storage and retrieval systems for warehouses.</li>
-            </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/12/autostore-reaches-400-site-milestone-in-north-america-with-stellantis/107413/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.17522" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Advasolutions shows how existing cold stores can be automated</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Advasolutions says a refrigerated warehouse in Germany was automated while day-to-day operations continued.</li>
-              <li>The project is offered as an example of how produce wholesalers can modernize existing facilities without building a new site.</li>
-              <li>The company will present it at Fruit Logistica in Berlin, February 3-5.</li>
+              <li>Studies whether a robot arm policy learned from demonstrations can keep pace with an uncontrolled partner (another robot or a person) whose timing differs from the demonstrations.</li>
+              <li>Presents a benchmark and improvements for policies under partner timing shifts.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/12/advasolutions-shows-how-existing-cold-stores-can-be-automated/108622/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.17541" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Interview with AMC Robotics CEO: ‘We’d rather be measured on deployments than demos’</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>Keeping Features in View: Interval-Certified Visibility and Convergence of Hybrid Visual Servoing Under Sampled-Data Control</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>AMC Robotics plans to demonstrate its autonomous quadruped robot and an AI-powered robotic arm at CES 2027 in Las Vegas.</li>
-              <li>Its Kyro robot combines wheels and legs to handle the different terrain encountered during industrial work.</li>
-              <li>The CEO says the company would rather be measured on deployments than demos.</li>
+              <li>Hybrid visual servoing blends an image-point error with a pose error to keep features in view while the camera follows a direct path.</li>
+              <li>The blending weight is usually tuned by hand; the paper certifies feature visibility and convergence under sampled-data control, where visibility between controller updates is rarely analyzed.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/11/interview-with-amc-robotics-ceo-wed-rather-be-measured-on-deployments-than-demos/108590/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.17563" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Interview with Wells Fargo’s John Huber: ‘We need to distinguish between technological progress and commercial readiness’</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>A Common Language for Robot Task Comparison: Similarity Metrics Built on Timed Automata</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>A new Wells Fargo report, Physical AI and Robotics: Where Capital Is Going and Returns Are Emerging, examines the commercial evidence for physical AI.</li>
-              <li>Technologies that enable robots to operate are becoming an important focus for investors.</li>
-              <li>John Huber argues for distinguishing technological progress from commercial readiness.</li>
+              <li>Proposes similarity metrics built on timed automata for comparing two task executions, such as a rollout versus a demonstration or a simulator versus the real robot.</li>
+              <li>Aims to go beyond success labels, which hide how executions differ, and raw signal distances.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/11/interview-with-wells-fargos-john-huber-we-need-to-distinguish-between-technological-progress-and-commercial-readiness/108589/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.17623" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -101,51 +79,58 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Nav2 Lyrical 1.5.4: Breaking API Change</h3>
+              <h3>SO101-hybrid-manipulation: SO-101 on ROS 2 Jazzy, with a C++ ros2_control interface, MoveIt 2 and ArUco cube pick/place/stacking</h3>
               <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Nav2 announced a breaking API change in its Lyrical release 1.5.4, due next week.</li>
-              <li>The change relates to a capability added before the Lyrical release to proactively reject action goals when received.</li>
-              <li>The maintainer publicly apologized and explained the reasoning in the post.</li>
+              <li>An open build log of an SO-101 arm on ROS 2 Jazzy (Ubuntu 24.04) with a native stack instead of the LeRobot/Python tooling most SO-101 projects use.</li>
+              <li>Includes a C++ ros2_control interface for the Feetech servos, MoveIt 2, and ArUco cube pick/place/stacking.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/nav2-lyrical-1-5-4-breaking-api-change/60876" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/so101-hybrid-manipulation-so-101-on-ros-2-jazzy-with-a-c-ros2-control-interface-moveit-2-and-aruco-cube-pick-place-stacking/60940" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>🤖 ros2-agent-kit: agent skills and policy gates for AI-assisted ROS 2 development</h3>
+              <h3>RoboFACTS: declare robot experiments once, and count only the trials that pass their checks (ROS 2 or plain Python)</h3>
               <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>ros2-agent-kit is a set of agent skills, hooks, and checks for ROS 2 development.</li>
-              <li>It works with Claude Code, Codex, and Gemini CLI from one source tree.</li>
-              <li>It adds policy gates aimed at AI-assisted ROS 2 development.</li>
+              <li>RoboFACTS lets you declare robot experiments once and count only trials that pass their checks, for ROS 2 or plain Python.</li>
+              <li>Motivated by a lab running a Spot robot and Crazyflie drones, where 174 trials recorded without any framework (March to July 2026) kept hitting trial-count problems.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/ros2-agent-kit-agent-skills-and-policy-gates-for-ai-assisted-ros-2-development/60884" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/robofacts-declare-robot-experiments-once-and-count-only-the-trials-that-pass-their-checks-ros-2-or-plain-python/60936" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Robot fleet simulator with VDA 5050 support</h3>
+              <h3>MoveIt 2 IK plugin for any 6R arm: all solutions, no generated code</h3>
               <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>botsim is a robot fleet simulator that supports VDA 5050 and LIF layouts.</li>
-              <li>It covers job dispatching, traffic control, batteries and charging.</li>
-              <li>It runs headless, and runs can be replayed in a viewer; the author is asking for feedback.</li>
+              <li>A MoveIt 2 kinematics plugin built on the ufca_ik solver that works for any 6R arm, with no spherical wrist or special geometry required.</li>
+              <li>Seven-axis arms work with one joint held; nothing per robot and no generated code, returning all solutions.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/robot-fleet-simulator-with-vda-5050-support/60896" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/moveit-2-ik-plugin-for-any-6r-arm-all-solutions-no-generated-code/60927" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Werob: turning operator shift descriptions into ROS-compatible action graphs for service robots</h3>
+              <h3>bagwatch — a lightweight, pure-Python O(1)-RAM CLI for auditing ROS 2 .mcap bags (sensor freezes, system hitches, stalls, crash-bag recovery)</h3>
               <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Werob, a service-robotics systems integrator in Hamburg, describes turning operator shift descriptions into ROS-compatible action graphs.</li>
-              <li>The company helps operators in care, hospitality, cleaning, security and facility services deploy robots from different manufacturers.</li>
-              <li>The post discloses it is about the company&#x27;s own work.</li>
+              <li>bagwatch is an open-source (MIT), pure-Python, O(1)-RAM CLI for auditing ROS 2 .mcap bags.</li>
+              <li>Targets the first minutes of a post-mortem: did a sensor silently freeze, did the machine hitch, did the robot stall, or did the clock drift, before opening a multi-gigabyte bag in Foxglove or Plot.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/werob-turning-operator-shift-descriptions-into-ros-compatible-action-graphs-for-service-robots/60837" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/bagwatch-a-lightweight-pure-python-o-1-ram-cli-for-auditing-ros-2-mcap-bags-sensor-freezes-system-hitches-stalls-crash-bag-recovery/60924" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Proposal: Improving Frame ID Management in Gazebo and ROS 2</h3>
+              <span class="digest-source">ROS Discourse</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Proposal for better frame ID management in Gazebo and its ROS 2 integration via two mechanisms.</li>
+              <li>Mechanisms are world-level frame ID policies in Gazebo and regular-expression-based frame ID rewriting in ros_gz_bridge.</li>
+            </ul>
+            <a href="https://discourse.openrobotics.org/t/proposal-improving-frame-id-management-in-gazebo-and-ros-2/60904" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>

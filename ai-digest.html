@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 13, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 14, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 13, 2026</div>
+        <div class="digest-date-badge">December 14, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">A quiet day for AI news, with the pool dominated by tooling. Simon Willison ships a Bluesky sign-in plugin for Datasette as part of his Advent series, and Anthropic&#x27;s C# SDK family picks up a security-driven dependency bump across three packages.</p>
+        <p class="digest-intro">Simon Willison leads the day with two tooling stories: a shot-scraper video command that lets agents record their own work, and early impressions of OpenAI&#x27;s GPT-6.3 Astra for 2D and 3D animation. The research pool centres on trustworthiness: auditing Anthropic&#x27;s Lean formalisation of Fermat&#x27;s Last Theorem, verifiable citations in RAG, position bias in tool selection, and uneven quantization damage, alongside new work on sparse attention and speculative decoding.</p>
       </div>
     </section>
 
@@ -29,63 +29,116 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)</h3>
+              <h3>shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Day 12 of the Advent series introduces the new datasette-auth-atproto plugin for Datasette.</li>
-              <li>The plugin adds &quot;Sign in with Bluesky&quot;, or any other AT Protocol identity, to a Datasette instance.</li>
-              <li>The video also gives an introduction to Datasette permissions.</li>
+              <li>Simon Willison&#x27;s shot-scraper CLI gained a video command earlier this year for recording web interactions.</li>
+              <li>It uses a YAML format to describe a sequence of steps, so agents can produce videos of their own work.</li>
+              <li>Covered in Day 13 of his Datasette Advent series.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>datasette-auth-atproto 0.1</h3>
+              <h3>GPT-6.3 Astra is a beast at video creation and 3D modeling</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>First release (0.1) of an authentication plugin for Datasette, and the subject of the day&#x27;s advent video.</li>
-              <li>Lets users sign in to any Datasette instance with a Bluesky account or other compatible AT Protocol identifier.</li>
-              <li>The sign-in experience is described as feeling much like OpenAI&#x27;s.</li>
+              <li>Simon Willison says one of the most impressive abilities of OpenAI&#x27;s new GPT-6.3 Astra is 2D and 3D animation and modeling.</li>
+              <li>The model has been generally available for only about 48 hours.</li>
+              <li>He shares his own experiments and digs into how it achieved the results.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Research &amp; Papers</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Auditing Semantic Fidelity in Autonomous Formalisation: Evidence from Anthropic&#x27;s Lean Mechanisation of Fermat&#x27;s Last Theorem</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Presents a semantic-fidelity audit of selected declarations from Anthropic&#x27;s Lean mechanisation of Fermat&#x27;s Last Theorem.</li>
+              <li>Asks whether intermediate formal objects actually represent the mathematics they are meant to capture, beyond proof correctness.</li>
+              <li>Frames this as an assurance question raised by large-scale autonomous formalisation.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.17398" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/anthropic-sdk-csharp: Vertex-v1.0.7</h3>
-              <span class="digest-source">Anthropic GitHub</span>
+              <h3>Disentangling Answer Correctness and Evidence Provenance in Retrieval-Augmented Generation for Engineering Standards</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Bumps the required System.Text.Json version to 10.0.16, which fixes CVE-2026-128145.</li>
-              <li>Apps pinning System.Text.Json, System.Text.Encodings.Web or System.IO.Pipelines below 10.0.16 will hit build error NU1605 until the pin is raised.</li>
-              <li>This is the Vertex package release, v1.0.7.</li>
+              <li>Argues RAG evaluation should look beyond retrieval quality and answer correctness to whether citations can be verified by software.</li>
+              <li>Uses a 2x2 controlled experiment on engineering standards to separate answer correctness from evidence provenance.</li>
+              <li>A correct answer does not imply the model can produce verifiable citations.</li>
             </ul>
-            <a href="https://github.com/anthropics/anthropic-sdk-csharp/releases/tag/Vertex-v1.0.7" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.17422" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/anthropic-sdk-csharp: Mcp-v1.0.2</h3>
-              <span class="digest-source">Anthropic GitHub</span>
+              <h3>The Answer Is Always First, and That Is Where Small Models Are Weakest: Position Bias in LLM Tool Selection on MetaTool Task2</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Bumps the required System.Text.Json version to 10.0.16, which fixes CVE-2026-128145.</li>
-              <li>Apps pinning System.Text.Json, System.Text.Encodings.Web or System.IO.Pipelines below 10.0.16 will hit build error NU1605 until the pin is raised.</li>
-              <li>This is the Mcp package release, v1.0.2.</li>
+              <li>Studies position bias in tool selection on the widely used MetaTool Task2 benchmark.</li>
+              <li>Notes that in every released row the correct answer sits first, which small models exploit or are weak against.</li>
+              <li>Highlights that tool selection is the step every request passes through before any work is done.</li>
             </ul>
-            <a href="https://github.com/anthropics/anthropic-sdk-csharp/releases/tag/Mcp-v1.0.2" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.17348" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/anthropic-sdk-csharp: GoogleCloud-v1.0.5</h3>
-              <span class="digest-source">Anthropic GitHub</span>
+              <h3>Not All Linguistic Capabilities Degrade Equally Under Quantization</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Bumps the required System.Text.Json version to 10.0.16, which fixes CVE-2026-128145.</li>
-              <li>Apps pinning System.Text.Json, System.Text.Encodings.Web or System.IO.Pipelines below 10.0.16 will hit build error NU1605 until the pin is raised.</li>
-              <li>This is the GoogleCloud package release, v1.0.5.</li>
+              <li>Finds that low-precision quantization does not degrade all linguistic capabilities equally.</li>
+              <li>Says aggregate metrics such as perplexity and task accuracy obscure the differential degradation.</li>
+              <li>Evaluates distinct linguistic capabilities separately.</li>
             </ul>
-            <a href="https://github.com/anthropics/anthropic-sdk-csharp/releases/tag/GoogleCloud-v1.0.5" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.17349" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>DSALT: Sparse Attention with Adaptive Windows and Content-Selected Landmarks</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>DSALT is a sparse attention design with adaptive windows and content-selected landmarks.</li>
+              <li>Motivated by softmax attention never assigning an exact zero, so every token mixes with every earlier one.</li>
+              <li>Measures the resulting pull toward a common average using the Dobrushin coefficient of each attention matrix.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.17467" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Millrace: Efficient Pipelined Training for Speculative Decoding</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Millrace targets efficient pipelined training of draft models for speculative decoding.</li>
+              <li>Modern drafts learn from the larger model&#x27;s intermediate features, which makes their training cost high.</li>
+              <li>Speculative decoding speeds inference by having a small draft model propose tokens the large model verifies in parallel.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.17468" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>LLMs as Automated Trading Strategy Generators</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Proposes an agentic framework for turning large datasets into executable, explainable trading strategies.</li>
+              <li>Argues pure LLM prompting is brittle, opaque and non-deterministic for such tasks.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.17405" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
