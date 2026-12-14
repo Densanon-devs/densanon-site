@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://densanon.com/densadox.html">
+  <title>DensaDox — Right-Click to Shrink Any File, Byte for Byte | Densanon</title>
+  <meta name="description" content="DensaDox shrinks files further than zip and xz and gives them back byte for byte. Right-click Deflate and Inflate on Mac and Windows. Free and open source (Apache-2.0).">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dx-hero { padding: 80px 0 56px; text-align: center; }
+    .dx-hero h1 { font-size: 3.2rem; margin-bottom: 16px; }
+    .dx-hero .subtitle { font-size: 1.25rem; color: var(--color-text-muted); max-width: 680px; margin: 0 auto 32px; line-height: 1.6; }
+    .dx-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .dx-note { color: var(--color-text-muted); font-size: 0.85rem; margin-top: 14px; }
+    .dx-section { padding: 56px 0; }
+    .dx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 32px; }
+    .dx-card { background: var(--color-surface, #14171c); border: 1px solid var(--color-border, #2a2f3a); border-radius: 14px; padding: 22px; }
+    .dx-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .dx-card p { color: var(--color-text-muted); line-height: 1.55; margin: 0; }
+    .dx-table { width: 100%; max-width: 760px; margin: 28px auto 0; border-collapse: collapse; }
+    .dx-table th, .dx-table td { padding: 10px 12px; border-bottom: 1px solid var(--color-border, #2a2f3a); text-align: right; }
+    .dx-table th:first-child, .dx-table td:first-child { text-align: left; }
+    .dx-table td.win { color: var(--color-accent, #5b8def); font-weight: 700; }
+    .dx-text { text-align: center; max-width: 700px; margin: 0 auto; color: var(--color-text-muted); line-height: 1.7; }
+    .dx-steps { max-width: 640px; margin: 24px auto 0; color: var(--color-text-muted); line-height: 1.8; }
+    .btn.disabled { opacity: 0.55; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="dx-hero">
+      <div class="container">
+        <h1>Right-click. Smaller. Exactly.</h1>
+        <p class="subtitle">DensaDox shrinks files further than zip and xz, and gives them back <strong>byte for byte</strong>. It checks every file before keeping it, and never touches your original. Free and open source.</p>
+        <div class="dx-cta">
+          <a id="macBtn" class="btn btn-primary" href="https://github.com/Densanon-devs/densadox/releases/download/v1.0.0/DensaDox.dmg">Download for Mac</a>
+          <a id="winBtn" class="btn btn-primary disabled" href="#" aria-disabled="true">Windows: coming shortly</a>
+          <a class="btn btn-outline" href="https://github.com/Densanon-devs/densadox">Source on GitHub</a>
+        </div>
+        <div class="dx-note" id="verNote">v1.0.0 · Mac (Intel and Apple Silicon, macOS 11+) · Windows 10/11 · Apache-2.0</div>
+      </div>
+    </section>
+
+    <section class="dx-section">
+      <div class="container">
+        <h2 style="text-align:center;">How it works</h2>
+        <div class="dx-grid">
+          <div class="dx-card"><h3>Deflate</h3><p>Right-click any file and choose Deflate. DensaDox packs it into a <code>.dox</code> beside the original, rebuilds it in memory, and keeps the <code>.dox</code> only if the rebuilt file matches the original byte for byte.</p></div>
+          <div class="dx-card"><h3>Inflate</h3><p>Right-click a <code>.dox</code> and choose Inflate. You get the original file back next to it. DensaDox never overwrites anything: if the name is taken, it writes "name (inflated)".</p></div>
+          <div class="dx-card"><h3>Why it's smaller</h3><p>Zip treats a file as a stream of bytes. DensaDox first reads what the file is (a document, a table, JSON, a JPEG) and keeps only what's particular to it. Then it compresses that small plan.</p></div>
+          <div class="dx-card"><h3>Files stay readable forever</h3><p>The <code>.dox</code> format is published, and every version of DensaDox opens every older <code>.dox</code>. A file you deflate today will still inflate in ten years.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dx-section" style="background: var(--color-surface-alt, #0f1115);">
+      <div class="container">
+        <h2 style="text-align:center;">Smaller than zip and xz</h2>
+        <p class="dx-text">Sizes in bytes for example files from the DensaDox repository. Every DensaDox result restores the original byte for byte.</p>
+        <table class="dx-table">
+          <thead><tr><th>File</th><th>Original</th><th>zip -9</th><th>xz -9e</th><th>DensaDox</th></tr></thead>
+          <tbody>
+            <tr><td>ledger.csv (table)</td><td>68,589</td><td>7,282</td><td>5,776</td><td class="win">2,716</td></tr>
+            <tr><td>members.json (data)</td><td>53,402</td><td>4,342</td><td>3,880</td><td class="win">2,028</td></tr>
+            <tr><td>guide.md (text)</td><td>3,075</td><td>1,550</td><td>1,652</td><td class="win">1,228</td></tr>
+            <tr><td>flag.jpg (photo)</td><td>2,540</td><td>2,439</td><td>2,456</td><td class="win">1,312</td></tr>
+          </tbody>
+        </table>
+        <p class="dx-text" style="margin-top:18px;font-size:0.9rem;">Measured with <code>densadox verify</code> on DensaDox 1.0. How much you save depends on the file; DensaDox does best on documents, tables, data and JPEG photos.</p>
+      </div>
+    </section>
+
+    <section class="dx-section">
+      <div class="container">
+        <h2 style="text-align:center;">Built from a plan</h2>
+        <p class="dx-text">All of DensaDox is one plan file, <code>densadox.outline</code>, built by the Densanon Micro assembler into a native program for Mac, Windows and Linux. The downloads are built from the plan in the repository, so building it yourself gives the same bytes. To change DensaDox, edit the plan and build it again. There is no other source.</p>
+        <p class="dx-text" style="margin-top:18px;">Developers: the <a href="https://github.com/Densanon-devs/densadox/blob/main/docs/FORMAT.md"><code>.dox</code> format spec</a> is public, and DensaDox also runs on the command line (<code>densadox deflate FILE</code>, <code>densadox inflate FILE.dox</code>).</p>
+      </div>
+    </section>
+
+    <section class="dx-section" style="background: var(--color-surface-alt, #0f1115);">
+      <div class="container">
+        <h2 style="text-align:center;">Install</h2>
+        <div class="dx-steps">
+          <p><strong>Mac:</strong> open <code>DensaDox.dmg</code> and double-click <em>Install DensaDox</em>. Right-click a file in Finder → Quick Actions → <em>Deflate</em>, or a <code>.dox</code> → <em>Inflate</em>. Signed and notarized by Densanon LLC.</p>
+          <p><strong>Windows:</strong> run <code>DensaDox-setup.exe</code>. No admin rights needed. Right-click a file → <em>Deflate (DensaDox)</em>, or a <code>.dox</code> → <em>Inflate (DensaDox)</em>. On Windows 11 these are under "Show more options". Uninstall from Settings → Apps.</p>
+          <p>Private by design: DensaDox works entirely on your computer. Your files are never uploaded anywhere.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script>
+    // Version + Windows installer from the same manifest DensaDox's update check reads.
+    fetch('densadox-version.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (v) {
+        if (v.windowsUrl) {
+          var w = document.getElementById('winBtn');
+          w.href = v.windowsUrl; w.textContent = 'Download for Windows';
+          w.classList.remove('disabled'); w.removeAttribute('aria-disabled');
+        }
+        if (v.macUrl) document.getElementById('macBtn').href = v.macUrl;
+        if (v.version) document.getElementById('verNote').textContent =
+          'v' + v.version + ' · Mac (Intel and Apple Silicon, macOS 11+) · Windows 10/11 · Apache-2.0';
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>
