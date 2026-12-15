@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 14, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 15, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,130 +15,141 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 14, 2026</div>
+        <div class="digest-date-badge">December 15, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">Simon Willison leads the day with two tooling stories: a shot-scraper video command that lets agents record their own work, and early impressions of OpenAI&#x27;s GPT-6.3 Astra for 2D and 3D animation. The research pool centres on trustworthiness: auditing Anthropic&#x27;s Lean formalisation of Fermat&#x27;s Last Theorem, verifiable citations in RAG, position bias in tool selection, and uneven quantization damage, alongside new work on sparse attention and speculative decoding.</p>
+        <p class="digest-intro">IBM Research&#x27;s Programmatic Inference leads a day focused on making model output checkable, while new papers question benchmark correlations, side effects of model repair, and how well agents cope with shared cloud infrastructure. Simon Willison&#x27;s Datasette Advent posts and fresh Claude Code and Agent SDK releases round out the tooling news.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
-        <h2 class="digest-section-title">Tools &amp; Practical</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)</h3>
-              <span class="digest-source">Simon Willison</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Simon Willison&#x27;s shot-scraper CLI gained a video command earlier this year for recording web interactions.</li>
-              <li>It uses a YAML format to describe a sequence of steps, so agents can produce videos of their own work.</li>
-              <li>Covered in Day 13 of his Datasette Advent series.</li>
-            </ul>
-            <a href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>GPT-6.3 Astra is a beast at video creation and 3D modeling</h3>
-              <span class="digest-source">Simon Willison</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Simon Willison says one of the most impressive abilities of OpenAI&#x27;s new GPT-6.3 Astra is 2D and 3D animation and modeling.</li>
-              <li>The model has been generally available for only about 48 hours.</li>
-              <li>He shares his own experiments and digs into how it achieved the results.</li>
-            </ul>
-            <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
         <h2 class="digest-section-title">Research &amp; Papers</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Auditing Semantic Fidelity in Autonomous Formalisation: Evidence from Anthropic&#x27;s Lean Mechanisation of Fermat&#x27;s Last Theorem</h3>
+              <h3>The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>The authors say standard Spearman correlation misses how benchmark relationships change across performance levels.</li>
+              <li>Using copula-based modeling on Open LLM Leaderboard v2 data, they report conditional Spearman values dropping by as much as 97% among top models.</li>
+              <li>They conclude that a model ranking first on one benchmark and last on another is common among frontier models.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.19047" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>The Last Mile of Model Safety: Targeted Model Repair</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Presents a semantic-fidelity audit of selected declarations from Anthropic&#x27;s Lean mechanisation of Fermat&#x27;s Last Theorem.</li>
-              <li>Asks whether intermediate formal objects actually represent the mathematics they are meant to capture, beyond proof correctness.</li>
-              <li>Frames this as an assurance question raised by large-scale autonomous formalisation.</li>
+              <li>The authors propose targeted model repair: a contained, offline fix to an existing checkpoint for one failed behavior, judged against a specification of what should and should not change.</li>
+              <li>They test it on multilingual safety and cybersecurity assistance; both repairs met their goals but caused side effects.</li>
+              <li>The authors say a repaired model is only worth deploying if effects on utility, capability, fairness and language behavior are acceptable.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.17398" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.19057" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Disentangling Answer Correctness and Evidence Provenance in Retrieval-Augmented Generation for Engineering Standards</h3>
+              <h3>CloudGym: Can AI Agents Manage Shared Cloud Infrastructure?</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Argues RAG evaluation should look beyond retrieval quality and answer correctness to whether citations can be verified by software.</li>
-              <li>Uses a 2x2 controlled experiment on engineering standards to separate answer correctness from evidence provenance.</li>
-              <li>A correct answer does not imply the model can produce verifiable citations.</li>
+              <li>CloudGym is a benchmark of 102 cases across 19 AWS services where other actors change resources concurrently, per the authors.</li>
+              <li>The top model, Opus 5.5, passed 34.3% of cases versus 97.1% when working in isolation.</li>
+              <li>The dataset and evaluation framework are open-sourced on GitHub.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.17422" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.19067" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>The Answer Is Always First, and That Is Where Small Models Are Weakest: Position Bias in LLM Tool Selection on MetaTool Task2</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Studies position bias in tool selection on the widely used MetaTool Task2 benchmark.</li>
-              <li>Notes that in every released row the correct answer sits first, which small models exploit or are weak against.</li>
-              <li>Highlights that tool selection is the step every request passes through before any work is done.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.17348" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Not All Linguistic Capabilities Degrade Equally Under Quantization</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Finds that low-precision quantization does not degrade all linguistic capabilities equally.</li>
-              <li>Says aggregate metrics such as perplexity and task accuracy obscure the differential degradation.</li>
-              <li>Evaluates distinct linguistic capabilities separately.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.17349" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>DSALT: Sparse Attention with Adaptive Windows and Content-Selected Landmarks</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>DSALT is a sparse attention design with adaptive windows and content-selected landmarks.</li>
-              <li>Motivated by softmax attention never assigning an exact zero, so every token mixes with every earlier one.</li>
-              <li>Measures the resulting pull toward a common average using the Dobrushin coefficient of each attention matrix.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.17467" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Millrace: Efficient Pipelined Training for Speculative Decoding</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Millrace targets efficient pipelined training of draft models for speculative decoding.</li>
-              <li>Modern drafts learn from the larger model&#x27;s intermediate features, which makes their training cost high.</li>
-              <li>Speculative decoding speeds inference by having a small draft model propose tokens the large model verifies in parallel.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.17468" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>LLMs as Automated Trading Strategy Generators</h3>
+              <h3>Position: A Blueprint for the Reflect-Abstract-Integrate Architecture for Agent Self-Evolution from Production Failures</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Proposes an agentic framework for turning large datasets into executable, explainable trading strategies.</li>
-              <li>Argues pure LLM prompting is brittle, opaque and non-deterministic for such tasks.</li>
+              <li>The authors propose Reflect-Abstract-Integrate (RAI), letting agents learn from production failures without updating model parameters.</li>
+              <li>It turns a failure into a reusable rule with structural variables, then tracks and prunes rules by how much they prevent failures.</li>
+              <li>This is a position paper with a theoretical argument; the authors say no controlled evaluation has been run yet.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.17405" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.19200" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Tools &amp; Practical</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Programmatic Inference: Compiling Requests into Self-Verifying Programs</h3>
+              <span class="digest-source">Hugging Face Blog</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>IBM Research&#x27;s approach has a generator write a Python program per request, with checks and retries via the open-source Mellea library, demonstrated with Granite 4.1 at 3B and 8B.</li>
+              <li>The authors report instruction-following averages rising from 37.4 to 42.1 (3B) and 41.0 to 46.3 (8B).</li>
+              <li>They say 3B with ProgInf (42.1) matches direct 8B (41.0), and the largest gains come on counting and length constraints.</li>
+            </ul>
+            <a href="https://huggingface.co/blog/ibm-research/programmatic-inference" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>anthropics/claude-code: v2.1.347</h3>
+              <span class="digest-source">Anthropic GitHub</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Adds /eval-builder (beta on paid Claude plans) to test /code-review on past pull requests and see whether a REVIEW.md change helps.</li>
+              <li>Adds a prompt to allow an action that auto mode blocked, shown when Claude stops without it.</li>
+            </ul>
+            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>anthropics/claude-agent-sdk-python: v0.2.194</h3>
+              <span class="digest-source">Anthropic GitHub</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Adds a wait_for_background_agents option to the Python Agent SDK.</li>
+              <li>When enabled, receive_response() keeps reading after a ResultMessage while background sub-agents run, yielding their results as they finish.</li>
+              <li>Without it, the release notes say background work could be silently lost on disconnect.</li>
+            </ul>
+            <a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Refactoring tables in Datasette with &quot;extract columns&quot; (Datasette Advent Day 14)</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Simon Willison describes a Datasette feature he just landed but has not yet released in an alpha.</li>
+              <li>It adds a UI for refactoring a denormalized table by extracting one or several columns.</li>
+              <li>Day 14 of his Datasette Advent series.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/14/refactoring-tables/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>sqlite-utils 4.4</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>sqlite-utils 4.4: table.transform() and table.extract() now accept a before_swap= callback.</li>
+              <li>It lets you inspect or modify the replacement table after rows are copied but before it replaces the original.</li>
+              <li>The release notes say the feature was suggested by GPT-6.3 Astra.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/14/sqlite-utils/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Quoting Sarah Drasner</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Sarah Drasner argues AI absorbs much of the toolchain and FFI/binding friction that kept teams away from targeting WASM.</li>
+              <li>She says it also creates a large new need for fast, portable sandboxes.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/14/sarah-drasner/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
