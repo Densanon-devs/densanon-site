@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 15, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 16, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 15, 2026</div>
+        <div class="digest-date-badge">December 16, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">IBM Research&#x27;s Programmatic Inference leads a day focused on making model output checkable, while new papers question benchmark correlations, side effects of model repair, and how well agents cope with shared cloud infrastructure. Simon Willison&#x27;s Datasette Advent posts and fresh Claude Code and Agent SDK releases round out the tooling news.</p>
+        <p class="digest-intro">Hugging Face leads with two local-first releases: Diffusers.js for browser image, video and music generation, and three much smaller Phonon text-to-speech models. Simon Willison&#x27;s Datasette Advent series and a new Claude Code release cover tooling, while arXiv papers look at skill refinement, chain-of-thought monitoring and computer-use benchmarks.</p>
       </div>
     </section>
 
@@ -29,51 +29,39 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>The authors say standard Spearman correlation misses how benchmark relationships change across performance levels.</li>
-              <li>Using copula-based modeling on Open LLM Leaderboard v2 data, they report conditional Spearman values dropping by as much as 97% among top models.</li>
-              <li>They conclude that a model ranking first on one benchmark and last on another is common among frontier models.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.19047" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>The Last Mile of Model Safety: Targeted Model Repair</h3>
+              <h3>SkillRefiner: Offline Skill Refinement from Historical Agent Traces</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The authors propose targeted model repair: a contained, offline fix to an existing checkpoint for one failed behavior, judged against a specification of what should and should not change.</li>
-              <li>They test it on multilingual safety and cybersecurity assistance; both repairs met their goals but caused side effects.</li>
-              <li>The authors say a repaired model is only worth deploying if effects on utility, capability, fairness and language behavior are acceptable.</li>
+              <li>The authors propose refining deployed agent skills from historical execution traces and outcomes, without generating new rollouts.</li>
+              <li>The method summarizes long trajectories, clusters recurring behaviors and failures, and derives targeted edits from each cluster.</li>
+              <li>They report gains over LLM- and human-authored skills on spreadsheet, math and pull-request review tasks, using 1.4-42x fewer refinement tokens than competing methods.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.19057" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.22969" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>CloudGym: Can AI Agents Manage Shared Cloud Infrastructure?</h3>
+              <h3>Chain-of-Thought Reliance does not Guarantee Monitorability</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>CloudGym is a benchmark of 102 cases across 19 AWS services where other actors change resources concurrently, per the authors.</li>
-              <li>The top model, Opus 5.5, passed 34.3% of cases versus 97.1% when working in isolation.</li>
-              <li>The dataset and evaluation framework are open-sourced on GitHub.</li>
+              <li>The authors test the idea that models are easier to monitor on harder tasks because they rely more on their chain of thought.</li>
+              <li>In hint-based evaluations, they find increased reliance does not improve monitorability and can reduce it by up to 30 percentage points.</li>
+              <li>A simple truncation heuristic recovers up to 16 points, and they conclude reliance alone does not guarantee monitorability.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.19067" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.22997" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Position: A Blueprint for the Reflect-Abstract-Integrate Architecture for Agent Self-Evolution from Production Failures</h3>
+              <h3>Beyond Getting It Done: Decoupling What Agents Achieve from How They See and Act</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The authors propose Reflect-Abstract-Integrate (RAI), letting agents learn from production failures without updating model parameters.</li>
-              <li>It turns a failure into a reusable rule with structural variables, then tracks and prunes rules by how much they prevent failures.</li>
-              <li>This is a position paper with a theoretical argument; the authors say no controlled evaluation has been run yet.</li>
+              <li>The authors introduce ScreenPlay, a benchmark of 90 tasks from six open-source games for computer-use agents.</li>
+              <li>For 45 tasks they also provide a text version, and across five models changing the interface changes which model leads.</li>
+              <li>They report GPT-6 Sol leads GUI execution at 84.4% but ranks last on the text version, at 86.7%.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.19200" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.22981" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -83,73 +71,63 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Programmatic Inference: Compiling Requests into Self-Verifying Programs</h3>
+              <h3>Introducing Diffusers.js: local image, video and music generation in your browser</h3>
               <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>IBM Research&#x27;s approach has a generator write a Python program per request, with checks and retries via the open-source Mellea library, demonstrated with Granite 4.1 at 3B and 8B.</li>
-              <li>The authors report instruction-following averages rising from 37.4 to 42.1 (3B) and 41.0 to 46.3 (8B).</li>
-              <li>They say 3B with ProgInf (42.1) matches direct 8B (41.0), and the largest gains come on counting and length constraints.</li>
+              <li>Hugging Face says Diffusers.js runs diffusion models in the browser on the user&#x27;s own GPU through WebGPU kernels, with no server or API key.</li>
+              <li>It covers eight model families across images, video (Wan 2.1) and music (ACE-Step 1.5), loading checkpoints straight from the Hub.</li>
+              <li>It is a preview release, so the API may change; the first run downloads several gigabytes of weights.</li>
             </ul>
-            <a href="https://huggingface.co/blog/ibm-research/programmatic-inference" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/diffusersjs" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/claude-code: v2.1.347</h3>
+              <h3>Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB</h3>
+              <span class="digest-source">Hugging Face Blog</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Gradium released three English Phonon models (4.5M, 6.8M and 13M parameters) with downloads from 11.5 MB at q8; the code is open source, but the weights of these three are licensed for non-commercial use only (CC BY-NC 4.0).</li>
+              <li>The 6.8M and 13M models support custom voices designed or cloned in Gradium Studio, while the 4.5M model has nine built-in voices.</li>
+              <li>The authors report the 13M model has a lower word error rate on hard sentences than the earlier 31M model (1.83% vs 2.08%).</li>
+            </ul>
+            <a href="https://huggingface.co/blog/phonon-small" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>anthropics/claude-code: v2.1.348</h3>
               <span class="digest-source">Anthropic GitHub</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Adds /eval-builder (beta on paid Claude plans) to test /code-review on past pull requests and see whether a REVIEW.md change helps.</li>
-              <li>Adds a prompt to allow an action that auto mode blocked, shown when Claude stops without it.</li>
+              <li>Adds attachments (images and documents sent with a prompt) to the input of UserPromptSubmit hooks, and new keys to select text and open links in fullscreen mode.</li>
+              <li>Adds CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP so claude -p can restore a damaged ~/.claude.json from its newest good backup.</li>
+              <li>Fixes include a 2.1.347 regression that made every message fail behind gateways that reject a new beta header.</li>
             </ul>
-            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/claude-agent-sdk-python: v0.2.194</h3>
-              <span class="digest-source">Anthropic GitHub</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Adds a wait_for_background_agents option to the Python Agent SDK.</li>
-              <li>When enabled, receive_response() keeps reading after a ResultMessage while background sub-agents run, yielding their results as they finish.</li>
-              <li>Without it, the release notes say background work could be silently lost on disconnect.</li>
-            </ul>
-            <a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Refactoring tables in Datasette with &quot;extract columns&quot; (Datasette Advent Day 14)</h3>
+              <h3>Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Simon Willison describes a Datasette feature he just landed but has not yet released in an alpha.</li>
-              <li>It adds a UI for refactoring a denormalized table by extracting one or several columns.</li>
-              <li>Day 14 of his Datasette Advent series.</li>
+              <li>Willison says Fly.io released Sprites 2.0 and he wants sandboxed code execution in Datasette Agent for tasks like importing data and cleanup that SQL alone cannot do.</li>
+              <li>The video demos datasette-agent-sandbox-sprites, the first backend for a planned general datasette-agent-sandbox abstraction.</li>
+              <li>He notes Fly.io has sponsored his work before but says this was not paid content.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/14/refactoring-tables/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>sqlite-utils 4.4</h3>
+              <h3>datasette 1.0a49</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>sqlite-utils 4.4: table.transform() and table.extract() now accept a before_swap= callback.</li>
-              <li>It lets you inspect or modify the replacement table after rows are copied but before it replaces the original.</li>
-              <li>The release notes say the feature was suggested by GPT-6.3 Astra.</li>
+              <li>Willison says the biggest feature is column extraction, which moves selected columns into another table linked by a foreign key.</li>
+              <li>The release adds an API explorer and an improved system for debugging permission checks.</li>
+              <li>Permission checks are now marked as used when they gate a real action, and plugins get a new request_permission_checks() hook.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/14/sqlite-utils/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Quoting Sarah Drasner</h3>
-              <span class="digest-source">Simon Willison</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Sarah Drasner argues AI absorbs much of the toolchain and FFI/binding friction that kept teams away from targeting WASM.</li>
-              <li>She says it also creates a large new need for fast, portable sandboxes.</li>
-            </ul>
-            <a href="https://simonwillison.net/2026/Dec/14/sarah-drasner/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/16/datasette/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Computation Morning Digest - December 15, 2026 | Densanon</title>
+  <title>Computation Morning Digest - December 16, 2026 | Densanon</title>
   <meta name="description" content="Daily computation news digest - hardware, research, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 15, 2026</div>
+        <div class="digest-date-badge">December 16, 2026</div>
         <h1>Computation Morning <span>Digest</span></h1>
-        <p class="digest-intro">Platform and policy shifts lead today: Microsoft is dropping legacy BIOS boot from future Windows and rewriting the Xbox PC app in Rust, while Nvidia reportedly halts some China shipments. A new US export rule targets backside power delivery chip technology, and researchers pitch gain-cell memory for LLM inference on chiplets. Quantum news covers Terra Quantum&#x27;s listing plans and a room-temperature molecular sensing demo.</p>
+        <p class="digest-intro">Linux kernel work and chip process news lead today: Zswap batch freeing, a proposed gpu_type attribute and Intel&#x27;s LASS for KVM, plus TSMC&#x27;s 2 nm SRAM results from IEDM. Research covers a vLLM plugin for reading model internals during inference and a client-side measurement of free-tier LLM latency. A rumor about RTX 3070 Ti production is flagged as unconfirmed.</p>
       </div>
     </section>
 
@@ -29,57 +29,47 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Microsoft removes 1980&#x27;s-era legacy BIOS support in Windows 11 27H2</h3>
+              <h3>Nvidia may not be restarting RTX 3070 Ti production after all</h3>
               <span class="digest-source">Tom&#x27;s Hardware</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Microsoft has announced it is removing legacy BIOS boot support from future versions of Windows, per Tom&#x27;s Hardware.</li>
-              <li>The headline ties the change to Windows 11 27H2 and a move to UEFI-only booting for modern boot protections.</li>
+              <li>Per Tom&#x27;s Hardware, rumors of an RTX 3070 Ti factory restart may be false.</li>
+              <li>A Chinese hardware modder described as reputable says the incoming GPUs use silicon from a stalled 2022 order, so this is a claim from one source, not confirmed by Nvidia.</li>
             </ul>
-            <a href="https://www.tomshardware.com/software/windows/microsoft-removes-1980s-era-legacy-bios-support-in-windows-11-27h2-moving-to-uefi-only-to-support-modern-boot-protections" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.tomshardware.com/pc-components/gpus/nvidia-may-not-be-restarting-rtx-3070-ti-production-after-all-new-gpus-reportedly-use-2022-silicon-from-a-stalled-chip-order" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Microsoft rewrites Xbox PC app in Rust, cutting start-up time to 1.7 seconds and RAM usage by up to 70%</h3>
-              <span class="digest-source">Tom&#x27;s Hardware</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Tom&#x27;s Hardware reports a Rust rewrite of the Xbox PC app is now in testing with Xbox Insiders.</li>
-              <li>The report says memory usage is reportedly improved by up to 70%, with a 1.7-second start-up time cited in the headline.</li>
-            </ul>
-            <a href="https://www.tomshardware.com/software/windows/microsoft-rewrites-xbox-pc-app-in-rust-cutting-start-up-time-to-1-7-seconds-and-ram-usage-by-up-to-70-percent-experimental-preview-build-now-live-for-xbox-insiders-to-begin-testing" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Nvidia suspends China shipments of AI chips permitted under US export rules, cancels planned RTX Pro 5500 servers</h3>
-              <span class="digest-source">Tom&#x27;s Hardware</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Per Tom&#x27;s Hardware, shipments of the L20, RTX Pro 5000 and RTX Pro 6000D to China were quietly halted with no announcement.</li>
-              <li>Nvidia also reportedly told clients it was canceling its planned RTX Pro 5500 servers.</li>
-            </ul>
-            <a href="https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>AMD Moves Their In-House Open-Source OS To Running On Linux 7.3, Other Improvements</h3>
+              <h3>Generic &quot;gpu_type&quot; Proposed For Linux DRM Drivers For Differentiating iGPU vs. dGPU</h3>
               <span class="digest-source">Phoronix</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Phoronix says AMD built its own Debian-based Linux distro, the Ryzen AI Developer Platform, for its Ryzen AI Halo systems.</li>
-              <li>The article reports the distro is now moving to run on Linux 7.3.</li>
+              <li>Phoronix reports a multi-driver patch series that proposes a generic &quot;gpu_type&quot; sysfs attribute for Linux DRM drivers.</li>
+              <li>The attribute would show whether a graphics device is integrated or discrete, following an earlier AMDGPU-only proposal.</li>
             </ul>
-            <a href="https://www.phoronix.com/news/Ryzen-AI-Dev-Platform-Linux-7.3" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.phoronix.com/news/Linux-GPU-Type-Proposal" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Go Lays Out New Guidelines For AI/LLM-Based Contributions</h3>
+              <h3>Batch Entry Freeing Shows Very Nice Improvement For Linuz Zswap Performance</h3>
               <span class="digest-source">Phoronix</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Google&#x27;s Go programming language project has published new guidelines for contributions made with AI and LLM tools, per Phoronix.</li>
+              <li>Phoronix says patches on the Linux kernel mailing list add batch entry freeing to Zswap, the compressed RAM cache placed in front of disk swap.</li>
+              <li>The report describes promising performance results from the batching work.</li>
             </ul>
-            <a href="https://www.phoronix.com/news/Go-Guidelines-For-Ai-LLMs" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.phoronix.com/news/Zswap-Batch-Entry-Freeing" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Intel Contributes Linear Address Space Separation &quot;LASS&quot; Support To KVM</h3>
+              <span class="digest-source">Phoronix</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Phoronix reports Intel is contributing Linear Address Space Separation (LASS) support to KVM.</li>
+              <li>LASS reached the mainline kernel in Linux 7.1, and the KVM work is aimed at Linux 7.5.</li>
+            </ul>
+            <a href="https://www.phoronix.com/news/Intel-LASS-KVM-Virtualization" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -89,14 +79,36 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>What New Backside Power Delivery Export Controls Mean for Chip Designers and Foundries</h3>
+              <h3>How TSMC Boosted 2 nm SRAM Cell Current by 7% Without Sacrificing Yield</h3>
               <span class="digest-source">SemiWiki</span>
             </div>
             <ul class="digest-takeaways">
-              <li>SemiWiki reports the US Bureau of Industry and Security is adding worldwide licensing requirements for certain software and technology used to develop or manufacture chips with backside power delivery.</li>
-              <li>The article says the rule reaches upstream into chip design, affecting EDA and the semiconductor industry.</li>
+              <li>At IEDM 2026, TSMC reported raising the maximum operating voltage of its 2 nm nanosheet SRAM by more than 100 mV and bitcell current by 7%, per SemiWiki.</li>
+              <li>The authors attribute the gains to design-technology co-optimization (DTCO) that combined process changes with design changes, and the headline says yield was not sacrificed.</li>
             </ul>
-            <a href="https://semiwiki.com/semiconductor-manufacturers/intel/377483-what-new-backside-power-delivery-export-controls-mean-for-chip-designers-and-foundries/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://semiwiki.com/semiconductor-manufacturers/tsmc/377550-how-tsmc-boosted-2-nm-sram-cell-current-by-7-without-sacrificing-yield/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Unlocking Z-Pitch Scaling For Next-Generation 3D NAND Flash</h3>
+              <span class="digest-source">Semiconductor Engineering</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Semiconductor Engineering looks at reducing oxide and word-line layer thicknesses (Z-pitch scaling) to stack more layers in 3D NAND flash.</li>
+              <li>The stated aim is to add layers at a manageable cost.</li>
+            </ul>
+            <a href="https://semiengineering.com/unlocking-z-pitch-scaling-for-next-generation-3d-nand-flash/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Room-Temp Deposition Of Low-k Boron Nitride Dielectrics For Advanced Interconnects (UT Austin, TEL)</h3>
+              <span class="digest-source">Semiconductor Engineering</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Researchers at the University of Texas at Austin and Tokyo Electron published work on plasma-enhanced growth of low-k amorphous boron nitride films on silicon.</li>
+              <li>The abstract excerpt says growth with borazine at 25 C produces stoichiometric a-BN films; the work targets advanced interconnect dielectrics.</li>
+            </ul>
+            <a href="https://semiengineering.com/room-temp-deposition-of-low-k-boron-nitride-dielectrics-for-advanced-interconnects-ut-austin-tel/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -106,36 +118,26 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Gain-Cell Memory For Energy-Efficient LLM Inference On 2.5D Chiplet Architectures (USC, Stanford, Yale)</h3>
-              <span class="digest-source">Semiconductor Engineering</span>
+              <h3>Client-Side Measurement of Free-Tier LLM Inference: Server-Side TTFT Tails and Reasoning Overhead across Three Providers</h3>
+              <span class="digest-source">ArXiv CS (Architecture + Distributed + Performance)</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Researchers at USC, Stanford and Yale published &quot;Let2Gain&quot;, on LLM inference for 2.5D chiplet accelerators using 2T gain-cell memory.</li>
-              <li>The abstract frames it as a response to growing computation and memory demands of AI workloads.</li>
+              <li>The arXiv paper reports 6,604 client-side probe samples across Groq, Gemini and Mistral free tiers, and finds much of the Groq and Gemini 429 refusals came from the probe&#x27;s own quota exhaustion.</li>
+              <li>Among successful Gemini requests, 9.8% exceeded 10 s time to first token (p99 44.8 s); Groq&#x27;s reasoning-token prefix added a median 574 ms.</li>
+              <li>The authors retract an earlier claim that Gemini daytime service is worse, calling it a quota artifact. Free-tier only, client-measured, submitted to ACM SIGMETRICS 2027.</li>
             </ul>
-            <a href="https://semiengineering.com/gain-cell-memory-for-energy-efficient-llm-inference-on-2-5d-chiplet-architectures-usc-stanford-yale/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.22965" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Terra Quantum Moves Closer to $3.5 Billion Public Listing, Expands Into Semiconductors and Drug Discovery</h3>
-              <span class="digest-source">The Quantum Insider</span>
+              <h3>MIA: Runtime-Reconfigurable Access to Model Internals in LLM Inference Engines</h3>
+              <span class="digest-source">ArXiv CS (Architecture + Distributed + Performance)</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The Quantum Insider reports Terra Quantum and Axiom Intelligence Acquisition Corp 1 confidentially submitted paperwork for a merger that would take the Swiss company public.</li>
-              <li>The proposed valuation is approximately $3.5 billion, and the company is expanding into semiconductors and drug discovery.</li>
+              <li>The arXiv paper presents MIA, a plugin for the vLLM server that reads and writes model internals per request while serving.</li>
+              <li>The authors say it generates each output token 2.9 to 14.1 times faster than existing systems that support per-request hidden state capture, at 1 to 16 requests per second.</li>
             </ul>
-            <a href="https://thequantuminsider.com/2026/12/15/terra-quantum-moves-closer-to-3-5-billion-public-listing-expands-into-semiconductors-and-drug-discovery/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>NVision Demonstrates Room-Temperature Quantum Sensing with a Single Molecule</h3>
-              <span class="digest-source">The Quantum Insider</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>NVision demonstrated optical readout of the electron spin of a single custom-designed organic molecule at room temperature.</li>
-              <li>The Quantum Insider cites a 27% photoluminescence quantum yield for the molecule.</li>
-            </ul>
-            <a href="https://thequantuminsider.com/2026/12/15/nvision-room-temperature-quantum-sensing-single-molecule/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.22967" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
