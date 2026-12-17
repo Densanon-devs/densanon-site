@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 16, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 17, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 16, 2026</div>
+        <div class="digest-date-badge">December 17, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">Hugging Face leads with two local-first releases: Diffusers.js for browser image, video and music generation, and three much smaller Phonon text-to-speech models. Simon Willison&#x27;s Datasette Advent series and a new Claude Code release cover tooling, while arXiv papers look at skill refinement, chain-of-thought monitoring and computer-use benchmarks.</p>
+        <p class="digest-intro">Hugging Face ships tokenizers 1.0 with large speedups and starts a policy memo series on open and closed model security. New arXiv papers look at how much math ability educational models really need, how to measure what entity extractors miss, and how small models can learn a culture without losing general skills.</p>
       </div>
     </section>
 
@@ -29,39 +29,81 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>SkillRefiner: Offline Skill Refinement from Historical Agent Traces</h3>
+              <h3>Does Performance on Educational Tasks Depend on LLMs&#x27; Math Ability?</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The authors propose refining deployed agent skills from historical execution traces and outcomes, without generating new rollouts.</li>
-              <li>The method summarizes long trajectories, clusters recurring behaviors and failures, and derives targeted edits from each cluster.</li>
-              <li>They report gains over LLM- and human-authored skills on spreadsheet, math and pull-request review tasks, using 1.4-42x fewer refinement tokens than competing methods.</li>
+              <li>GradeDescent removes grade-level math ability from a model step by step, then tests it on knowledge tracing, answer scoring and student simulation.</li>
+              <li>Math ability mostly matters when task data is scarce: weaker models need 2.5 times more data to match stronger ones.</li>
+              <li>With enough fine-tuning, all versions reach the same performance without regaining the removed math ability.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.22969" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.25177" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Chain-of-Thought Reliance does not Guarantee Monitorability</h3>
-              <span class="digest-source">ArXiv cs.AI</span>
+              <h3>Auditing Recall of Named Entity Recognition Systems via Representative Sentence Sampling</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The authors test the idea that models are easier to monitor on harder tasks because they rely more on their chain of thought.</li>
-              <li>In hint-based evaluations, they find increased reliance does not improve monitorability and can reduce it by up to 30 percentage points.</li>
-              <li>A simple truncation heuristic recovers up to 16 points, and they conclude reliance alone does not guarantee monitorability.</li>
+              <li>An entity recognition system&#x27;s misses leave no trace in its output, so recall cannot be measured from predictions alone.</li>
+              <li>The authors show that comparing several systems does not fix this, because some mentions are missed by all of them.</li>
+              <li>Fully annotating a random sample of 200 sentences estimated recall within 2.9 points across 17 settings.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.22997" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.25443" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Beyond Getting It Done: Decoupling What Agents Achieve from How They See and Act</h3>
+              <h3>TRIDENT: Post-Selection Evidence Accountability for Token-Efficient RAG</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Citation checkers are often calibrated on random passages but then applied to passages a retriever has already selected.</li>
+              <li>TRIDENT treats this as a post-selection problem and issues support certificates with controlled error rates, or abstains.</li>
+              <li>The authors also report better multi-hop question answering at matched token budgets on three benchmarks.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.25259" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>CulTURLU: Learning Turkish Culture, Keeping General Skills</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Gemma models with 1, 2 and 4 billion parameters were trained on a verified Turkish culture dataset mixed with general data.</li>
+              <li>The 4-billion-parameter model rose from 0.528 to 0.653 on a 1,000-question culture test.</li>
+              <li>Reinforcement learning, distillation and weight merging largely restored math and instruction-following skills.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.25428" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>A Self-Improving Rubric-Generation Agent for Machine Learning Paper Reproduction</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The authors introduce ScreenPlay, a benchmark of 90 tasks from six open-source games for computer-use agents.</li>
-              <li>For 45 tasks they also provide a text version, and across five models changing the interface changes which model leads.</li>
-              <li>They report GPT-6 Sol leads GUI execution at 84.4% but ranks last on the text version, at 86.7%.</li>
+              <li>A rubric-writing agent improves its own policy through proposed edits that are accepted only if they pass a validation gate.</li>
+              <li>Four updates were accepted within 30 rounds, with model weights kept fixed.</li>
+              <li>On 330 held-out submissions, scoring error fell from 0.1276 to 0.0943 compared with a more detailed human-designed policy.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.22981" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.25198" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Product &amp; Industry</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Hugging Face Memo Series</h3>
+              <span class="digest-source">Hugging Face Blog</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Hugging Face is starting a series of short policy memos that present an open source perspective.</li>
+              <li>The first memo argues that highly capable open and closed models carry comparable security risks and benefits.</li>
+              <li>It says 2026&#x27;s agentic cyber incidents were largely driven by proprietary systems, while open models were critical to the defensive response.</li>
+            </ul>
+            <a href="https://huggingface.co/blog/huggingface/hugging-face-memo-series-security" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -71,63 +113,39 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Introducing Diffusers.js: local image, video and music generation in your browser</h3>
+              <h3>tokenizers v1.0.0: Faster. Correct. Everywhere.</h3>
               <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Hugging Face says Diffusers.js runs diffusion models in the browser on the user&#x27;s own GPU through WebGPU kernels, with no server or API key.</li>
-              <li>It covers eight model families across images, video (Wan 2.1) and music (ACE-Step 1.5), loading checkpoints straight from the Hub.</li>
-              <li>It is a preview release, so the API may change; the first run downloads several gigabytes of weights.</li>
+              <li>Version 1.0.0 is up to 50 times faster than 0.23 and gives the same token ids in 99.99% of encodes.</li>
+              <li>It adds WebAssembly bindings under 2 MB and cuts memory use for Llama 3&#x27;s tokenizer from 27.1 to 9.8 MiB in the Rust API.</li>
+              <li>Training, windowing and byte offsets are not available yet, and the transformers library still uses 0.23.</li>
             </ul>
-            <a href="https://huggingface.co/blog/diffusersjs" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/tokenizers-v1-release" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB</h3>
-              <span class="digest-source">Hugging Face Blog</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Gradium released three English Phonon models (4.5M, 6.8M and 13M parameters) with downloads from 11.5 MB at q8; the code is open source, but the weights of these three are licensed for non-commercial use only (CC BY-NC 4.0).</li>
-              <li>The 6.8M and 13M models support custom voices designed or cloned in Gradium Studio, while the 4.5M model has nine built-in voices.</li>
-              <li>The authors report the 13M model has a lower word error rate on hard sentences than the earlier 31M model (1.83% vs 2.08%).</li>
-            </ul>
-            <a href="https://huggingface.co/blog/phonon-small" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>anthropics/claude-code: v2.1.348</h3>
+              <h3>anthropics/claude-code: v2.1.349</h3>
               <span class="digest-source">Anthropic GitHub</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Adds attachments (images and documents sent with a prompt) to the input of UserPromptSubmit hooks, and new keys to select text and open links in fullscreen mode.</li>
-              <li>Adds CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP so claude -p can restore a damaged ~/.claude.json from its newest good backup.</li>
-              <li>Fixes include a 2.1.347 regression that made every message fail behind gateways that reject a new beta header.</li>
+              <li>The release adds opt-in event subscriptions from MCP servers and a built-in plugin that searches the Claude API docs.</li>
+              <li>Resumed sessions now tell Claude that an interrupted command or edit may already have run.</li>
+              <li>The default limit on subagents running at once rises from 20 to 64, or 32 on machines with 4 GB of memory or less.</li>
             </ul>
-            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)</h3>
+              <h3>Datasette Enrichments (Datasette Advent Day 16)</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Willison says Fly.io released Sprites 2.0 and he wants sandboxed code execution in Datasette Agent for tasks like importing data and cleanup that SQL alone cannot do.</li>
-              <li>The video demos datasette-agent-sandbox-sprites, the first backend for a planned general datasette-agent-sandbox abstraction.</li>
-              <li>He notes Fly.io has sponsored his work before but says this was not paid content.</li>
+              <li>Datasette Enrichments applies row-by-row transformations to a table, such as geocoding or regular expression extraction.</li>
+              <li>The latest release adds support for Datasette Agent, which can suggest and configure enrichments.</li>
+              <li>The post is day 16 of Simon Willison&#x27;s Datasette Advent series.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>datasette 1.0a49</h3>
-              <span class="digest-source">Simon Willison</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Willison says the biggest feature is column extraction, which moves selected columns into another table linked by a foreign key.</li>
-              <li>The release adds an API explorer and an improved system for debugging permission checks.</li>
-              <li>Permission checks are now marked as used when they gate a real action, and plugins get a new request_permission_checks() hook.</li>
-            </ul>
-            <a href="https://simonwillison.net/2026/Dec/16/datasette/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/16/datasette-enrichments/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
