@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robotics Morning Digest - December 17, 2026 | Densanon</title>
+  <title>Robotics Morning Digest - December 18, 2026 | Densanon</title>
   <meta name="description" content="Daily robotics news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 17, 2026</div>
+        <div class="digest-date-badge">December 18, 2026</div>
         <h1>Robotics Morning <span>Digest</span></h1>
-        <p class="digest-intro">A humanoid robot now plays table tennis using only its onboard cameras, and ABB is opening its industrial robots to C++, Python and ROS 2 developers. Agility Robotics reports its first results as a public company, and new papers cover multi-robot protocols and drone testing.</p>
+        <p class="digest-intro">Today&#x27;s robotics digest spans research on LiDAR-based world models for autonomous racing, adaptive control of soft robots and faster hierarchical planning, alongside industry news on a home EV-charging robot arm, virtual PLCs and adhesive-assembled apparel. Open-source tools for ROS 2 debugging and robot-data search round out the picks.</p>
       </div>
     </section>
 
@@ -29,51 +29,38 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Ping-Pong Robot Is a Breakthrough for Humanoids</h3>
-              <span class="digest-source">IEEE Spectrum Robotics</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>SMASH, from the University of Hong Kong and Kinetix, plays table tennis without external motion capture.</li>
-              <li>It runs on a Unitree G1 with a reported end-to-end latency under 20 milliseconds.</li>
-              <li>The team says its camera setup costs less than $2,500.</li>
-            </ul>
-            <a href="https://spectrum.ieee.org/ping-pong-humanoid-robot" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Ad hoc Protocols with Code-as-Policy for Decentralized Multi-Robot Control</h3>
+              <h3>Offline Abstract World Model for Autonomous Racing from LiDAR</h3>
               <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>P-CaP lets robots negotiate a communication protocol in natural language, then write it into their own control code.</li>
-              <li>The resulting code runs in each robot&#x27;s control loop, separate from the language model.</li>
-              <li>It matched or beat language-only and communication-free baselines on all four tasks tested.</li>
+              <li>Targets the difficulty of generalizing learned driving policies to unseen tracks in autonomous racing.</li>
+              <li>Avoids the explicit state estimation that conventional approaches rely on, which can add computational overhead and sensitivity to estimation errors.</li>
+              <li>Builds an offline abstract world model from LiDAR.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.25186" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.27239" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Towards LLM-Driven Automated Testing of small Uncrewed Aerial Systems</h3>
+              <h3>Online Predictive Coding for Adaptive Shape Control of Soft Robots</h3>
               <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The authors interviewed 22 drone practitioners about testing autonomous aircraft.</li>
-              <li>They found weak links between requirements and test evidence, limited realism and fragmented automation.</li>
-              <li>They propose a workflow of specialized language model agents, with early prototypes only.</li>
+              <li>Addresses soft robots&#x27; nonlinear effects from compliance, which make modeling difficult.</li>
+              <li>Notes that such robots are typically controlled with data-driven methods trained offline on fixed data; this work proposes online predictive coding for adaptive shape control.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.25189" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.27250" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Researchers develop edible robot powered by a chemical reaction</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>Amortizing Both Levels of Hierarchical JEPA Planning with Learned Macro-Action Proposals and Action Decoders</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Researchers built a rolling robot with cookies as rigid parts and gelatin membranes as flexible ones.</li>
-              <li>A reaction between citric acid and sodium bicarbonate produces the gas that moves it, with no electronics for locomotion.</li>
-              <li>The safety results are preliminary and do not show that it is safe for people to eat.</li>
+              <li>Builds on two-level hierarchical JEPA planning, which uses top-down gradient-based MPC.</li>
+              <li>Reports the baseline is slow: 25 s per task on an H200 GPU for Push-T, with 68% of that spent in level-2 search.</li>
+              <li>Proposes learned macro-action proposals and action decoders to amortize both planning levels.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/16/researchers-develop-edible-robot-powered-by-a-chemical-reaction/108824/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.27272" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -83,39 +70,48 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Agility Robotics expects $183M in expenses in 2026, with “negligible” revenue</h3>
-              <span class="digest-source">The Robot Report</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Agility Robotics released its first earnings report since listing on the Nasdaq in November.</li>
-              <li>It expects $183 million in 2026 expenses and describes its revenue as negligible.</li>
-              <li>The company has $300 million in committed orders for Digit, subject to conditions, and signed eight new facility deployments this year.</li>
-            </ul>
-            <a href="https://www.therobotreport.com/agility-robotics-expects-183m-in-expenses-in-2026-with-negligible-revenue/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Human delivery drivers are showing Spot the way</h3>
-              <span class="digest-source">The Robot Report</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Boston Dynamics and Veho are testing the Spot quadruped for last-mile delivery.</li>
-              <li>A pilot is under way in Boston neighborhoods.</li>
-              <li>Boston Dynamics tried package delivery with an earlier hydraulic Spot nearly a decade ago.</li>
-            </ul>
-            <a href="https://www.therobotreport.com/human-delivery-drivers-are-showing-spot-the-way/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Spot robot trials contamination swabbing at JET fusion facility</h3>
+              <h3>Pneura develops soft robotic arm for automatic home EV charging</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>A UK team tested Spot for collecting contamination samples at the JET fusion facility.</li>
-              <li>An operator controls the arm remotely, with haptic feedback on surface contact.</li>
-              <li>The team reports that the robot&#x27;s samples met laboratory testing requirements.</li>
+              <li>Pneura is preparing to demonstrate Arc, a home EV charging robot that connects and disconnects the plug automatically.</li>
+              <li>It uses a flexible robotic arm designed to handle variations in how a vehicle is parked.</li>
+              <li>Initial support is planned for Tesla vehicles.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/16/spot-robot-trials-contamination-swabbing-at-jet-fusion-facility/108825/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/17/pneura-develops-soft-robotic-arm-for-automatic-home-ev-charging/108888/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>CODESYS highlights hardware-independent industrial control with virtual PLCs</h3>
+              <span class="digest-source">Robotics &amp; Automation News</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>CODESYS Virtual Control SL lets manufacturers run multiple PLCs on suitable shared computing hardware.</li>
+              <li>The containerized runtime supports IEC 61131-3 languages so engineers can keep familiar development tools.</li>
+            </ul>
+            <a href="https://roboticsandautomationnews.com/2026/12/17/codesys-highlights-hardware-independent-industrial-control-with-virtual-plcs/108887/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>CreateMe launches robot-made T-shirt without a single stitch</h3>
+              <span class="digest-source">Robotics &amp; Automation News</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>CreateMe launched its first direct-to-consumer T-shirt, assembled by robots with adhesive bonding instead of sewing.</li>
+              <li>The black crewneck costs $75 and is made in Newark, California, using American-grown cotton from US mills.</li>
+            </ul>
+            <a href="https://roboticsandautomationnews.com/2026/12/17/createme-launches-robot-made-t-shirt-without-a-single-stitch/108886/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Misumi and MagLev Aero partner to scale electric aircraft propulsion manufacturing</h3>
+              <span class="digest-source">Robotics &amp; Automation News</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Misumi Americas and MagLev Aero announced a manufacturing partnership for electric aircraft propulsion.</li>
+              <li>It aims to move MagLev Aero&#x27;s magnetic levitation-based HyperDrive platform from prototypes toward volume production.</li>
+            </ul>
+            <a href="https://roboticsandautomationnews.com/2026/12/17/misumi-and-maglev-aero-partner-to-scale-electric-aircraft-propulsion-manufacturing/108889/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -125,27 +121,25 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>ABB wants AI developers to put its robots to work</h3>
-              <span class="digest-source">The Robot Report</span>
+              <h3>ros2-detective: LLM-powered CLI that diagnoses TF and transform failures from your running robot</h3>
+              <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>OmniCore RobotDriver is a software library for controlling ABB&#x27;s industrial and collaborative robots.</li>
-              <li>Developers can use C++, Python and ROS 2 instead of proprietary languages.</li>
-              <li>It can also collect motion data for training AI models.</li>
+              <li>ros2-detective is an open-source CLI that collects structured state from a running ROS 2 system.</li>
+              <li>It uses Claude to produce a root cause and fix command for failures; v0.1 focuses on TF/transform problems and installs via pip.</li>
             </ul>
-            <a href="https://www.therobotreport.com/abb-wants-ai-developers-to-put-its-robots-to-work/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/ros2-detective-llm-powered-cli-that-diagnoses-tf-and-transform-failures-from-your-running-robot/61133" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>AMPLIFIED: A Modular Toolchain for Evaluating Deliberative Planning and Verifiable Execution in Robotics</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
+              <h3>Building semantic search for robotics data</h3>
+              <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>AMPLIFIED is an open source toolchain for planning and executing robot missions in changing environments.</li>
-              <li>Its modular design lets teams swap in community planners and low-level controllers.</li>
-              <li>The authors demonstrate it on an anti-poaching scenario in simulation and in a lab.</li>
+              <li>The Foxglove team wrote up how they built semantic search for robot data and the challenges they overcame.</li>
+              <li>Shared for community members who want to roll out their own.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.25167" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/building-semantic-search-for-robotics-data/61181" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -155,15 +149,14 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Native ROS 2 Jazzy support for unitree_ros2 on Ubuntu 24.04</h3>
-              <span class="digest-source">ROS Discourse</span>
+              <h3>Show HN: UMI-101 – Teach a low-cost robot arm new tasks using only a camera</h3>
+              <span class="digest-source">Hacker News Robotics</span>
             </div>
             <ul class="digest-takeaways">
-              <li>A developer has added native ROS 2 Jazzy support to Unitree&#x27;s unitree_ros2 packages on Ubuntu 24.04.</li>
-              <li>It uses the packaged Cyclone DDS middleware, with no need to build it from source.</li>
-              <li>Compatibility with ROS 2 Humble is kept, and the branch is public.</li>
+              <li>Show HN project UMI-101 teaches a low-cost robot arm new tasks using only a camera.</li>
+              <li>Code is available on GitHub.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/native-ros-2-jazzy-support-for-unitree-ros2-on-ubuntu-24-04/61060" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://github.com/walterjansma/umi-101" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
