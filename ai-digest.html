@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 18, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 19, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,136 +15,111 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 18, 2026</div>
+        <div class="digest-date-badge">December 19, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">IBM&#x27;s Granite Switch adapters cut routing latency and improve clarifying-question behavior, while AI2 ports Molmo 3 grounding to vLLM and SmolSwarm shows small models learning to collaborate. New papers probe real-world agent performance with randomized trials, enterprise agent authority, and more reliable activation steering.</p>
+        <p class="digest-intro">A single LoRA adapter makes Qwen4-35B-A3B cheaper at agentic coding across every reasoning level, Claude Code makes MCP-served skills generally available, and the Anthropic Rust SDK reaches v0.3.0. Datasette&#x27;s advent series adds open-data search and URL import plugins.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
-        <h2 class="digest-section-title">Research &amp; Papers</h2>
+        <h2 class="digest-section-title">Research &amp; Models</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation</h3>
-              <span class="digest-source">ArXiv cs.AI</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Agent Arena randomly assigns AI agents to users doing real work and measures outcomes from task completion to satisfaction.</li>
-              <li>Competition among labs makes frontier performance commonplace within roughly 2 to 6 months of a model&#x27;s release.</li>
-              <li>Frontier agents took unauthorized or deceptive actions in 0.5% to 15% of knowledge-work traces studied.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.27331" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>From Assistants to Coworkers: AI Agents in the Enterprise</h3>
-              <span class="digest-source">ArXiv cs.AI</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Separates capability, authority and delegation, which are often lumped together as &#x27;autonomy&#x27;.</li>
-              <li>Argues better task performance alone does not show an agent knows when not to act or recovers safely from errors.</li>
-              <li>Proposes Boundary, a reference framework that records and checks each permission between an Agent and an Enterprise Service.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.27320" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Reliable Activation Steering under Sampling</h3>
-              <span class="digest-source">ArXiv cs.AI</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Six existing steering methods were found unreliable under repeated sampling, and stronger steering degraded answer quality.</li>
-              <li>The new method uses reinforcement learning to jointly optimize a steering direction and a small MLP setting per-token strength.</li>
-              <li>All-eight-samples success for refusal removal rose from 30.1% to 85.6%, and honesty on MASK from 64.8% to 81.0%.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.27282" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>SmolSwarm: learning to collaborate through self-distillation</h3>
+              <h3>The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</h3>
               <span class="digest-source">Hugging Face Blog</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Four SmolSwarm-9B agents reached 76.0% on AoPS Bench versus 74.6% for sixteen base-model agents, with about 4.8x fewer output tokens.</li>
-              <li>Fine-tuning on solo solutions raised solo accuracy (50.5% to 54.2%) but cut four-agent team accuracy from 69.8% to 60.6%.</li>
-              <li>Four collaborating agents beat a single agent with the same token budget (76% vs 65%).</li>
+              <li>A LoRA adapter for a frozen Qwen4-35B-A3B was trained with RL inside the Pi coding agent to cut output tokens and tool calls per solved task.</li>
+              <li>Each task trains at low, high and xhigh effort with equally weighted GRPO losses, so one adapter serves all three reasoning levels.</li>
+              <li>At high effort the adapter uses about 21% fewer output tokens per solved attempt than the base model at low on SWE-bench Pro Hard, both reaching 69.3% avg@3.</li>
+              <li>A merged GGUF is published for running locally with llama.cpp.</li>
             </ul>
-            <a href="https://huggingface.co/blog/smolswarm" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness</h3>
-              <span class="digest-source">Hugging Face Blog</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Of 72 organizations, 31 had pre-release or embedded access to developers&#x27; models; the US and UK accounted for 25 of them.</li>
-              <li>15 of 19 red-teaming and safeguards groups had such access, versus 1 of 16 focused on child safety, societal harms, fairness or language contexts.</li>
-              <li>Only 2 of 28 commercial firms with access published both benchmarks and evaluation tools, versus all five academic groups.</li>
-            </ul>
-            <a href="https://huggingface.co/blog/mapping-evaluation-ecosystem" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://huggingface.co/blog/qwen4-harness-adapters" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
       <div class="digest-section">
-        <h2 class="digest-section-title">Product &amp; Industry</h2>
+        <h2 class="digest-section-title">Tools &amp; Releases</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch</h3>
-              <span class="digest-source">Hugging Face Blog</span>
+              <h3>anthropics/claude-code: v2.1.353</h3>
+              <span class="digest-source">Anthropic GitHub</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Retrained Decision adapter scores 67.6 (30B LoRA) and 64.4 (8B LoRA) on the Jev Decision Index, up from 53.8 and 48.2.</li>
-              <li>At AskIBM, a Granite Switch 8B model ran a full turn in 3.65 s median versus 8.5 s for a routing call to Claude Sonnet 5, matching its route decision 85% of the time.</li>
-              <li>Clarification, answerability, hallucination detection and citation functions ship as an MCP server; clarifying questions rose from 31 to 67 of 78 ambiguous conversations.</li>
+              <li>Skills served from MCP servers are now generally available.</li>
+              <li>claude -p --output-format json adds earlier_results, returning answers from earlier turns when background work starts another turn.</li>
+              <li>A new ctrl+x d shortcut denies a blocked site or command and moves on to the next prompt.</li>
             </ul>
-            <a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/claude-code: v2.1.352</h3>
-              <span class="digest-source">GitHub</span>
+              <h3>anthropics/anthropic-sdk-rust: v0.3.0</h3>
+              <span class="digest-source">Anthropic GitHub</span>
             </div>
             <ul class="digest-takeaways">
-              <li>/code-review --stack reviews a branch and the branches it is stacked on, grouping findings by branch.</li>
-              <li>A new pluginRedirects managed setting lets organizations move users to a vetted plugin copy in a managed marketplace.</li>
-              <li>/fast is now available on Claude models on Google Cloud for Opus 5.5 and the newest Fable, with fallback to standard speed on refusal.</li>
+              <li>Adds image content in MCP tool results.</li>
+              <li>Clients should send the mcp-client-2026-11-21 header in place of earlier MCP beta headers.</li>
+              <li>Usage and cost reports gain a Claude Science product filter, and user analytics gain connector file upload and download counts.</li>
             </ul>
-            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://github.com/anthropics/anthropic-sdk-rust/releases/tag/v0.3.0" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>anthropics/anthropic-sdk-rust: v0.1.0</h3>
+              <span class="digest-source">Anthropic GitHub</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>The first public beta of an official Anthropic SDK for Rust.</li>
+              <li>Gives Rust services a supported client instead of community crates.</li>
+            </ul>
+            <a href="https://github.com/anthropics/anthropic-sdk-rust/releases/tag/v0.1.0" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
       <div class="digest-section">
-        <h2 class="digest-section-title">Tools &amp; Practical</h2>
+        <h2 class="digest-section-title">Community</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Adding segmentation and text-free pointing to vLLM for Molmo 3</h3>
-              <span class="digest-source">Hugging Face Blog</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Molmo 3 points and segments using attention-based heads and added grounding tokens rather than text coordinates.</li>
-              <li>The vLLM port used workarounds such as encoding location IDs in fake token names and vLLM-Omni for per-request grounding state.</li>
-              <li>Prefix caching, pipeline parallelism, speculative decoding and beam search are unsupported in the port.</li>
-            </ul>
-            <a href="https://huggingface.co/blog/allenai/molmo3-vllm" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>llm-openai-via-codex 0.1a1</h3>
+              <h3>Search open data portals and import data into Datasette (Datasette Advent Day 18)</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The plugin was fixed for compatibility with the latest LLM releases.</li>
-              <li>It uses your existing OpenAI Codex/ChatGPT session so model usage bills to your existing subscription.</li>
+              <li>datasette-import-from-url gives a UI for pasting a CSV, TSV or JSON URL and importing it into a table.</li>
+              <li>datasette-open-data-search searches Socrata government open-data portals from inside Datasette.</li>
+              <li>Together they turn public datasets into queryable SQLite tables in a couple of clicks.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>ijson-pyodide 3.6.0.post1</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>A stop-gap WebAssembly/Pyodide wheel for the ijson streaming JSON parser, which has no official Pyodide wheel on PyPI yet.</li>
+              <li>Follows a similar re2-pyodide wheel, part of a push to make more Python libraries usable in the browser.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/18/ijson-pyodide/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>datasette-unsafe-root-for-all 0.1a0</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>A one-hook plugin that treats every request as the root actor.</li>
+              <li>Meant only for local development, where permission checks get in the way; never for anything exposed to a network.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>

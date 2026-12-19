@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robotics Morning Digest - December 18, 2026 | Densanon</title>
+  <title>Robotics Morning Digest - December 19, 2026 | Densanon</title>
   <meta name="description" content="Daily robotics news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,148 +15,147 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 18, 2026</div>
+        <div class="digest-date-badge">December 19, 2026</div>
         <h1>Robotics Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s robotics digest spans research on LiDAR-based world models for autonomous racing, adaptive control of soft robots and faster hierarchical planning, alongside industry news on a home EV-charging robot arm, virtual PLCs and adhesive-assembled apparel. Open-source tools for ROS 2 debugging and robot-data search round out the picks.</p>
+        <p class="digest-intro">Atlas finished 98% of a parts-sequencing pilot at Hyundai but ran at half the needed speed, a ROS 2 warehouse sim surfaces three traffic gridlocks that short demos hid, and grid-based distributed MPC for robot fleets lands on ROS 2 Jazzy. Amazon signs Zipline for 2027 drone delivery and defense dealmaking hits a record $74.4B.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
-        <h2 class="digest-section-title">Research &amp; Papers</h2>
+        <h2 class="digest-section-title">Research</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Offline Abstract World Model for Autonomous Racing from LiDAR</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
+              <h3>Three traffic gridlocks I found in a ROS 2 warehouse simulation</h3>
+              <span class="digest-source">Open Robotics Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Targets the difficulty of generalizing learned driving policies to unseen tracks in autonomous racing.</li>
-              <li>Avoids the explicit state estimation that conventional approaches rely on, which can add computational overhead and sensitivity to estimation errors.</li>
-              <li>Builds an offline abstract world model from LiDAR.</li>
+              <li>An Isaac Sim 6.2 + ROS 2 Jazzy warehouse with arms, AMRs, forklifts and pedestrians looked fine in short demos.</li>
+              <li>Twenty-minute runs exposed three distinct gridlock patterns: long-horizon soak tests catch what demos miss.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.27239" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/three-traffic-gridlocks-i-found-in-a-ros-2-warehouse-simulation/61208" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Online Predictive Coding for Adaptive Shape Control of Soft Robots</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
+              <h3>gridbased_dmpc: grid-based distributed MPC for fleets of mobile robots (ROS 2 Jazzy, Gazebo Harmonic)</h3>
+              <span class="digest-source">Open Robotics Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Addresses soft robots&#x27; nonlinear effects from compliance, which make modeling difficult.</li>
-              <li>Notes that such robots are typically controlled with data-driven methods trained offline on fixed data; this work proposes online predictive coding for adaptive shape control.</li>
+              <li>A ROS 2 package coordinating fleets of differential-drive robots in industrial spaces with distributed MPC on a grid.</li>
+              <li>Ported from ROS 1 Noetic to ROS 2 Jazzy and Gazebo Harmonic.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.27250" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/gridbased-dmpc-grid-based-distributed-mpc-for-fleets-of-mobile-robots-ros-2-jazzy-gazebo-harmonic/61222" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Amortizing Both Levels of Hierarchical JEPA Planning with Learned Macro-Action Proposals and Action Decoders</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
+              <h3>Estimating contact force vs. payload inertia from ros2_control joint states alone: real-world observability limits?</h3>
+              <span class="digest-source">Open Robotics Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Builds on two-level hierarchical JEPA planning, which uses top-down gradient-based MPC.</li>
-              <li>Reports the baseline is slow: 25 s per task on an H200 GPU for Push-T, with 68% of that spent in level-2 search.</li>
-              <li>Proposes learned macro-action proposals and action decoders to amortize both planning levels.</li>
+              <li>Asks whether payload inertia and external contact forces can be separated using only joint positions, velocities and efforts.</li>
+              <li>Real bag recordings of a 6-DoF arm show where the theory runs out in practice.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.27272" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/estimating-contact-force-vs-payload-inertia-from-ros2-control-joint-states-alone-real-world-observability-limits/61202" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>AI could spot early signs of Alzheimer&#x27;s in under a minute</h3>
+              <span class="digest-source">ScienceDaily</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>A speech-analysis screening tool aims to detect subtle cognitive changes in under a minute.</li>
+              <li>Could flag dementia risk years before conventional diagnosis.</li>
+            </ul>
+            <a href="https://www.sciencedaily.com/releases/2026/12/261215225746.htm" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
       <div class="digest-section">
-        <h2 class="digest-section-title">Product &amp; Industry</h2>
+        <h2 class="digest-section-title">Industry</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Pneura develops soft robotic arm for automatic home EV charging</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>Boston Dynamics targets 2x speed improvement after Atlas pilot</h3>
+              <span class="digest-source">The Robot Report</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Pneura is preparing to demonstrate Arc, a home EV charging robot that connects and disconnects the plug automatically.</li>
-              <li>It uses a flexible robotic arm designed to handle variations in how a vehicle is parked.</li>
-              <li>Initial support is planned for Tesla vehicles.</li>
+              <li>Atlas reached 98% parts-sequencing completion at Hyundai&#x27;s Georgia plant.</li>
+              <li>It ran at half the required speed and needed human help, so the next target is 2x speed.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/17/pneura-develops-soft-robotic-arm-for-automatic-home-ev-charging/108888/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>CODESYS highlights hardware-independent industrial control with virtual PLCs</h3>
+              <h3>Amazon partners with Zipline to launch drone delivery services in 2027</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>CODESYS Virtual Control SL lets manufacturers run multiple PLCs on suitable shared computing hardware.</li>
-              <li>The containerized runtime supports IEC 61131-3 languages so engineers can keep familiar development tools.</li>
+              <li>Zipline will fly Amazon orders from selected US delivery sites starting in 2027.</li>
+              <li>Focus is Amazon Now, the retailer&#x27;s quick-commerce service.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/17/codesys-highlights-hardware-independent-industrial-control-with-virtual-plcs/108887/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/18/amazon-partners-with-zipline-to-launch-drone-delivery-services-in-2027/108989/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>CreateMe launches robot-made T-shirt without a single stitch</h3>
+              <h3>Defense dealmaking reaches record $74.4 billion as demand for specialist technology grows</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>CreateMe launched its first direct-to-consumer T-shirt, assembled by robots with adhesive bonding instead of sewing.</li>
-              <li>The black crewneck costs $75 and is made in Newark, California, using American-grown cotton from US mills.</li>
+              <li>Defense deals hit a record $74.4 billion in 2026, up 86%.</li>
+              <li>Autonomous systems, robotics and AI drive the demand.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/17/createme-launches-robot-made-t-shirt-without-a-single-stitch/108886/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/18/defense-dealmaking-reaches-record-74-4-billion-as-demand-for-specialist-technology-grows/108974/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Misumi and MagLev Aero partner to scale electric aircraft propulsion manufacturing</h3>
+              <h3>Schneider Electric identifies four industrial automation trends for 2027</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Misumi Americas and MagLev Aero announced a manufacturing partnership for electric aircraft propulsion.</li>
-              <li>It aims to move MagLev Aero&#x27;s magnetic levitation-based HyperDrive platform from prototypes toward volume production.</li>
+              <li>Physical AI, tighter energy-production integration and resource productivity lead Schneider&#x27;s 2027 outlook.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/17/misumi-and-maglev-aero-partner-to-scale-electric-aircraft-propulsion-manufacturing/108889/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/18/schneider-electric-identifies-four-industrial-automation-trends-for-2027/108990/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>How to win your first customers in robotics</h3>
+              <span class="digest-source">The Robot Report</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Chef Robotics shares how startups can validate product-market fit and avoid pilot purgatory.</li>
+            </ul>
+            <a href="https://www.therobotreport.com/how-to-win-your-first-customers-in-robotics/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
       <div class="digest-section">
-        <h2 class="digest-section-title">Tools &amp; Practical</h2>
+        <h2 class="digest-section-title">Tools</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>ros2-detective: LLM-powered CLI that diagnoses TF and transform failures from your running robot</h3>
-              <span class="digest-source">ROS Discourse</span>
+              <h3>Rqt_bag comes back to life!</h3>
+              <span class="digest-source">Open Robotics Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>ros2-detective is an open-source CLI that collects structured state from a running ROS 2 system.</li>
-              <li>It uses Claude to produce a root cause and fix command for failures; v0.1 focuses on TF/transform problems and installs via pip.</li>
+              <li>Reworks the slow, sluggish ROS 2 rqt_bag UI so it is usable on real recordings again.</li>
+              <li>An alternative to PlotJuggler, Foxglove and Lichtblick for bag inspection.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/ros2-detective-llm-powered-cli-that-diagnoses-tf-and-transform-failures-from-your-running-robot/61133" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/rqt-bag-comes-back-to-life/61212" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Building semantic search for robotics data</h3>
-              <span class="digest-source">ROS Discourse</span>
+              <h3>Ascentiz opens its exoskeleton platform to third-party developers</h3>
+              <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The Foxglove team wrote up how they built semantic search for robot data and the challenges they overcame.</li>
-              <li>Shared for community members who want to roll out their own.</li>
+              <li>The B-core Pi 1 onboard computer lets developers run their own apps and attach external sensors to a working exoskeleton.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/building-semantic-search-for-robotics-data/61181" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Community Highlights</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Show HN: UMI-101 – Teach a low-cost robot arm new tasks using only a camera</h3>
-              <span class="digest-source">Hacker News Robotics</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Show HN project UMI-101 teaches a low-cost robot arm new tasks using only a camera.</li>
-              <li>Code is available on GitHub.</li>
-            </ul>
-            <a href="https://github.com/walterjansma/umi-101" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/18/ascentiz-opens-its-exoskeleton-platform-to-third-party-developers/108982/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
