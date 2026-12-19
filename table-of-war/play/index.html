@@ -3197,7 +3197,7 @@ function verNewer(remote, current) {
 const STORE_URL = 'https://store.steampowered.com/app/5060350/Table_of_War/';
 function wishlistShown() { return !!(S && S.demo) && !window.__WT_STEAM__; }
 function wishlistBtn(cls) {
-  return wishlistShown() ? ibtn('keep', 'openExternal(STORE_URL)', { cls: cls || 'sm', word: t('demo.wishlist', 'Wishlist on Steam') }) : '';
+  return wishlistShown() ? ibtn('keep', 'openExternal(STORE_URL)', { cls: cls || 'sm', word: t('demo.wishlist', 'Get it on Steam') }) : '';
 }
 async function openExternal(url) {
   // Tauri first. This used to look for window.__TAURI__.opener, which is only present when
@@ -6181,7 +6181,7 @@ function showRunResult() {
         : 'Raise the Ascension dial on the Deploy screen to take it on.'}</div>
     </div>` : ''}
     ${wishlistShown() ? `<div class="choice" style="text-align:center;border-color:var(--gold)">
-      <div class="d" style="line-height:1.5">${t('demo.wishlist_pitch', 'The full war is three more acts, every commander, achievements and unlockables. Wishlist it and Steam will tell you the day it launches.')}</div>
+      <div class="d" style="line-height:1.5">${t('demo.wishlist_pitch', 'The full war is out now on Steam: three more acts, every commander, achievements and unlockables.')}</div>
       <div style="margin-top:8px">${wishlistBtn('sm')}</div>
     </div>` : ''}
     ${(S.daily && S.daily.date) ? `<div class="choice dboard" id="dboard"><div class="d" style="text-align:center">Daily Commission — ${S.daily.date}</div></div>` : ''}
@@ -9221,7 +9221,7 @@ function showGenerals() {
   o.innerHTML = `<div class="oframe titled menu${S.demo ? ' demo' : ''}"><div class="ofbanner ofhdr tableofwar"><img src="assets/ui/hdr/table_of_war.png" alt="Table of War"></div><h1>TABLE OF WAR</h1>${best ? '<p>Best score ' + best + '</p>' : ''}`
     + `<div class="menucols">`
     +   `<div class="mzone mzone-a">`
-    +     `<div class="menutop">${S.demo ? '<div class="choice demo-note' + (wishlistShown() ? ' wish' : '') + '"><b>DEMO</b><span>One commander, Act 1 only.<br><span class="dn-long">The full campaign, every commander, achievements and unlockables are coming to Steam.</span><span class="dn-short">The full game is coming to Steam.</span></span>' + (wishlistShown() ? `<div class="dn-wish">${wishlistBtn('')}</div>` : '') + '</div>' : dailyPanel}</div>`
+    +     `<div class="menutop">${S.demo ? '<div class="choice demo-note' + (wishlistShown() ? ' wish' : '') + '"><b>DEMO</b><span>One commander, Act 1 only.<br><span class="dn-long">The full campaign, every commander, achievements and unlockables are out now on Steam.</span><span class="dn-short">The full game is out now on Steam.</span></span>' + (wishlistShown() ? `<div class="dn-wish">${wishlistBtn('')}</div>` : '') + '</div>' : dailyPanel}</div>`
     +     `<div class="menumid">${resume}${seedField}</div>`
     +     genCards
     +   `</div>`
