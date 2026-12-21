@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 20, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 21, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,67 +15,131 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 20, 2026</div>
+        <div class="digest-date-badge">December 21, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">A quiet Saturday: Maciej Cegłowski on the gap between people who code with AI and people who only chat with it, Simon Willison on how datasette.io runs on its own tool, and two Anthropic tooling releases, one of which now refuses credentials files other users can read.</p>
+        <p class="digest-intro">Today&#x27;s AI digest centers on research into how LLMs behave and are evaluated, from figurative-language bias to self-knowledge scaling and IRT-based benchmarking. Agent infrastructure also features, with NVIDIA&#x27;s secure computer-use agent, MCP tool routing, and a new Anthropic Python SDK release. On the practical side, Datasette Lite gets an easier self-hosted web component.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
-        <h2 class="digest-section-title">Community</h2>
+        <h2 class="digest-section-title">Research &amp; Papers</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Quoting Maciej Cegłowski</h3>
-              <span class="digest-source">Simon Willison</span>
+              <h3>NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>People who had written code or cleaned data with AI help were sure it was transformative.</li>
-              <li>People who had only chatted with it in text were far less convinced: what you think of AI depends on how you&#x27;ve used it.</li>
+              <li>NVIDIA-Labs Open Computer Agent (NOCA) targets secure, scalable computer use.</li>
+              <li>Computer-use agents operate a machine through its GUI, browser, and shell, completing workflows no application API exposes.</li>
+              <li>They act with the user&#x27;s authority while reading content anyone may have written, which makes security a central concern.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/19/maciej-ceglowski/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.29645" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)</h3>
-              <span class="digest-source">Simon Willison</span>
+              <h3>TriAD: A Tri-Mode Autoregressive-Diffusion Language Model</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The project&#x27;s own site runs on Datasette, so the tool shows off what it can do.</li>
-              <li>Video transcript pages are made with MacWhisper plus Claude Code, a cheap way to turn talks into pages people can search.</li>
+              <li>TriAD is a tri-mode autoregressive-diffusion language model.</li>
+              <li>Autoregressive decoding generates one token per sequence per forward pass, limiting throughput, while diffusion models predict multiple tokens in parallel.</li>
+              <li>Many AR-to-diffusion conversion methods rely on costly full fine-tuning, which the work aims to avoid.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/19/datasette-io/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.29567" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>LLMs Judge You Harshly When You Speak Figuratively</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>LLMs judge people and their work, from moral advice to scientific paper review.</li>
+              <li>The study finds these judgments become harsher when the question is phrased figuratively.</li>
+              <li>Only the question is rewritten metaphorically for each moral scenario, isolating the effect of phrasing.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.29571" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Scaling Relationships and Family Resemblance Effects in LLMs Across Self-Knowledge and Self-Regarding Disposition Metrics</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Some LLM self-modeling constructs vary strongly with scale, while others depend mainly on model family.</li>
+              <li>Previously published self-recognition and self-regarding disposition metrics are tested under a unified protocol.</li>
+              <li>The test covers 60 models.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.29685" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Rethinking Item Response Theory for LLM Evaluation with Item-Marginalized Maximum Likelihood</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Item Response Theory is increasingly used to rank language models, analyze benchmarks, and reduce evaluation cost.</li>
+              <li>Conventional IRT estimation was built for many examinees and comparatively few items, a geometry that differs from modern LLM evaluation.</li>
+              <li>The paper proposes item-marginalized maximum likelihood as an alternative.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.29610" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Physics Checks Expose, but Forced Repair Fabricates: Auditing LLM Extraction of Perovskite Solar Cell Data with a Deterministic Provenance Gate</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Researchers tested LLM extraction of perovskite solar cell data on 15,139 device records.</li>
+              <li>Physics checks expose bad extractions, but asking the model to repair failures forces it to fabricate values.</li>
+              <li>A deterministic provenance gate is used to audit the extraction.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.29853" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
       <div class="digest-section">
-        <h2 class="digest-section-title">Tools</h2>
+        <h2 class="digest-section-title">Tools &amp; Practical</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/anthropic-cli: v2.22.0</h3>
-              <span class="digest-source">Anthropic GitHub</span>
+              <h3>The &lt;datasette-lite&gt; Web Component (Datasette Advent Day 20)</h3>
+              <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Adds a &#x27;none&#x27; option to Workspace safeguards_storage, for zero data retention.</li>
-              <li>`ant auth` now refuses a credentials file that its group or other users can read.</li>
+              <li>Datasette Lite runs Datasette entirely in the browser using Pyodide and WebAssembly.</li>
+              <li>Self-hosting Datasette Lite on your own site was previously undocumented and convoluted.</li>
+              <li>A new &lt;datasette-lite&gt; Web Component addresses this (Datasette Advent Day 20).</li>
             </ul>
-            <a href="https://github.com/anthropics/anthropic-cli/releases/tag/v2.22.0" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/sandbox-runtime: v0.0.84</h3>
+              <h3>anthropics/anthropic-sdk-python: v2.23.0</h3>
               <span class="digest-source">Anthropic GitHub</span>
             </div>
             <ul class="digest-takeaways">
-              <li>CI changes only: the Windows and Linux test suites now run in parallel parts.</li>
-              <li>Nothing you need to do if you use the sandbox.</li>
+              <li>Anthropic Python SDK v2.23.0 adds Claude Science to the product filter of usage and cost reports.</li>
+              <li>It adds connector file upload and download counts and each user&#x27;s tagged request count to analytics.</li>
+              <li>It also adds support for images in MCP tool results.</li>
             </ul>
-            <a href="https://github.com/anthropics/sandbox-runtime/releases/tag/v0.0.84" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abstention, and the Linear-Readout Expressivity Dichotomy</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Targets routing queries across 22 Scheduled Languages to typed Model Context Protocol (MCP) tools.</li>
+              <li>Names three failure modes, including cross-script schema drift and multi-second latency in small language models.</li>
+              <li>Proposes a zero-LLM, graph-constrained dispatch approach with split-conformal abstention.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.29724" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
