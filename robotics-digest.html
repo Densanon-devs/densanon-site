@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robotics Morning Digest - December 21, 2026 | Densanon</title>
+  <title>Robotics Morning Digest - December 22, 2026 | Densanon</title>
   <meta name="description" content="Daily robotics news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 21, 2026</div>
+        <div class="digest-date-badge">December 22, 2026</div>
         <h1>Robotics Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s robotics news centers on learning for manipulation, with new arXiv papers on skill libraries, continual learning, dynamic catching and one-shot imitation. On the industry side, Locus Robotics argues purpose-built warehouse robots will beat humanoids in 2027, Nexxis raises funding for inspection robots, and BMW expands hands-free driving with HERE. A new open-source ROS 2 framework for legged robots rounds out the practical tools.</p>
+        <p class="digest-intro">Today&#x27;s robotics digest covers new work on scaling robot foundation models across embodiments and on how people interact with social and conversational robots. On the industry side, Xsens ties motion capture into Nvidia&#x27;s humanoid training platform and Atlas Robotics readies an autonomous pallet jack for CES 2027. The ROS 2 community adds a visual low-code tool, a safety gate for velocity commands, and a rover simulation.</p>
       </div>
     </section>
 
@@ -29,58 +29,47 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Targeted Reinforcement Learning via Agentic Programmatic Exploration</h3>
+              <h3>Scaling Embodiments for Robot Manipulation</h3>
               <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Targets long-horizon robot tasks that need diverse skills.</li>
-              <li>Explores giving LLM-based coding agents deep reinforcement learning to build hybrid skill libraries mixing modular programs with end-to-end learned policies.</li>
+              <li>Robot foundation models aim to control any robot on any task, but existing datasets cover only a sparse set of embodiments.</li>
+              <li>That sparsity limits cross-embodiment transfer, and the authors introduce a training recipe to address it.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.29497" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.31577" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Hyper-Dynamic Robot Manipulation</h3>
+              <h3>Social Robots and Loneliness: A Meta-Analysis</h3>
               <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Frames reactive skills like ball catching as two parts: learning how the object flies, then learning to move the robot&#x27;s hand to meet it.</li>
-              <li>Aims at robots succeeding at fast, dynamic manipulation tasks.</li>
+              <li>A systematic review and meta-analysis covering 53 studies on whether social robots reduce loneliness.</li>
+              <li>The authors also examine how loneliness itself may shape how people engage with the robots.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.29536" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.31372" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models</h3>
+              <h3>Speaking To, Around, and About: Public Encounters with LLM-Powered Conversational Robots</h3>
               <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Addresses vision-language-action models forgetting earlier skills when learning new behaviors.</li>
-              <li>Uses world-action models to rehearse old skills by generating observations and actions, with a hierarchical generative replay approach.</li>
+              <li>Reports findings from a two-and-a-half-month deployment of two LLM-powered robots in a university building.</li>
+              <li>Argues the one-user, one-robot assumption behind most conversational robots breaks down in public spaces.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.29539" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.31469" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Phase-Frame-Object: Pre-Execution Screening for One-Shot Imitation Learning in Robotic Manipulation</h3>
+              <h3>AcrossWAM2.0: A Compact Adapter-Based Predictive Interface for Robot Policies</h3>
               <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Addresses one-shot imitation, transferring a skill from a single demonstration to a scene with different object poses.</li>
-              <li>Proposes pre-execution screening of the estimated contact phases, scene-to-robot frame transform and object-centric transfer.</li>
+              <li>Argues that lower future-feature prediction error does not by itself mean better closed-loop robot decisions.</li>
+              <li>Studies this with WAM, which maps VLM-native representations to a fixed 64x512 policy context.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.29549" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Measuring the Model, Not the Drive: How Well Do Open-Loop Metrics Predict Closed-Loop Driving Robustness under Visual Degradations?</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Compares open-loop robustness metrics for driving policies under camera corruption against closed-loop evaluation.</li>
-              <li>Notes closed-loop evaluation is mature but expensive, and asks how well open-loop metrics predict it.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.29585" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.31402" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -90,47 +79,37 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Locus Robotics expects purpose-built robots to outperform humanoids in warehouses in 2027</h3>
+              <h3>Xsens integrates motion capture technology with Nvidia’s humanoid robot training platform</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Locus Robotics&#x27; annual outlook expects specialized mobile robots and coordinated automation to deliver more warehouse value than humanoids in 2027.</li>
-              <li>The company argues order-fulfillment economics will continue to favor purpose-built machines.</li>
+              <li>Xsens, a Dutch wearable motion capture developer, introduced an integration with Nvidia Isaac Capture.</li>
+              <li>It is meant to help robotics developers collect and use human movement data for humanoid robot training.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/20/locus-robotics-expects-purpose-built-robots-to-outperform-humanoids-in-warehouses-in-2027/109170/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/21/xsens-integrates-motion-capture-technology-with-nvidias-humanoid-robot-training-platform/109247/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Nexxis raises A$10.5 million to expand industrial inspection robotics business</h3>
+              <h3>Atlas Robotics to showcase autonomous pallet jack at CES 2027</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Australian industrial robotics company Nexxis raised A\$10.5 million (about US\$6.8 million) via a convertible note.</li>
-              <li>Funds will expand its fleet of inspection and maintenance robots, increase manufacturing capacity and speed international expansion.</li>
+              <li>Atlas Robotics will show LeVO, an AI-operated autonomous pallet jack, at CES 2027 in Las Vegas.</li>
+              <li>It is designed to move pallets through existing warehouses.</li>
+              <li>The Pittsburgh company sells it as robots-as-a-service with a monthly fee.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/20/nexxis-raises-a10-5-million-to-expand-industrial-inspection-robotics-business/109171/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/21/atlas-robotics-to-showcase-autonomous-pallet-jack-at-ces-2027/109239/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>HERE Technologies helps BMW expand hands-free driving capabilities</h3>
+              <h3>Interview: How Pixoft is teaching industrial robots to perform complex assembly tasks</h3>
               <span class="digest-source">Robotics &amp; Automation News</span>
             </div>
             <ul class="digest-takeaways">
-              <li>HERE Technologies says its mapping and location intelligence is helping BMW expand hands-free motorway and highway driving assistance to 21 countries.</li>
-              <li>The technology is used in BMW&#x27;s latest generation of vehicles across Europe, North America and Asia.</li>
+              <li>Industrial robots are precise, but delicate assembly requires responding to contact between two physical surfaces rather than following a fixed path.</li>
+              <li>Examples include inserting electronic components and mating connectors.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/20/here-technologies-helps-bmw-expand-hands-free-driving-capabilities/109148/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>European construction trials assess the impact of robots, exoskeletons and digital twins on worker safety</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>The EU-funded BEEYONDERS project tested robotic and digital technologies on active construction sites in Finland, the Netherlands, Italy and Spain.</li>
-              <li>Trials assessed effects on working conditions, safety perceptions and employee performance, including robots, exoskeletons and digital twins.</li>
-            </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/20/european-construction-trials-assess-the-impact-of-robots-exoskeletons-and-digital-twins-on-worker-safety/109163/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://roboticsandautomationnews.com/2026/12/21/interview-how-pixoft-is-teaching-industrial-robots-to-perform-complex-assembly-tasks/109238/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -140,14 +119,36 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>gaitOS: a ROS 2 framework for legged robots (Go2, R1, NAO) with MuJoCo, Gazebo, vendor interface emulation and learned policies</h3>
+              <h3>Open-source visual low-code programming for ROS 2 Jazzy + local Ollama AI (Docker &amp; Jetson Orin NX)</h3>
               <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Open-source ROS 2 framework for legged robots, with support listed for Go2, R1 and NAO.</li>
-              <li>Runs one lifecycle node per robot with a real-time cycle over a shared robot state, plus MuJoCo and Gazebo simulation, vendor interface emulation and learned policies.</li>
+              <li>SHAPE is released under the Apache 2.0 license as an open-source, Blockly-based visual programming environment.</li>
+              <li>It connects ROS 2 Jazzy topics and nodes with MQTT, REST APIs, and local LLMs via Ollama.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/gaitos-a-ros-2-framework-for-legged-robots-go2-r1-nao-with-mujoco-gazebo-vendor-interface-emulation-and-learned-policies/61303" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/open-source-visual-low-code-programming-for-ros-2-jazzy-local-ollama-ai-docker-jetson-orin-nx/61330" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>I put a cmd_vel gate behind Nav2 Jazzy. Idle silence tripped it right away</h3>
+              <span class="digest-source">ROS Discourse</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>qerra_core is a small Python package for ROS 2 Jazzy with a deterministic node between a velocity source and diff_drive_controller.</li>
+              <li>It caps wheel speed and drops to zero, latched until reset, on a stale scan, quiet proposer, close obstacle, or late tick.</li>
+            </ul>
+            <a href="https://discourse.openrobotics.org/t/i-put-a-cmd-vel-gate-behind-nav2-jazzy-idle-silence-tripped-it-right-away/61349" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Six-wheel rover with a robotic arm in ROS 2 Jazzy + Gazebo Harmonic</h3>
+              <span class="digest-source">ROS Discourse</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>A ROS 2 Jazzy and Gazebo Harmonic simulation of a six-wheel skid-steer rover with a robotic arm.</li>
+              <li>It drives through craters, pushes dynamic rocks, and picks a hammer off a table using inverse-kinematics grasp poses.</li>
+            </ul>
+            <a href="https://discourse.openrobotics.org/t/six-wheel-rover-with-a-robotic-arm-in-ros-2-jazzy-gazebo-harmonic/61326" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
