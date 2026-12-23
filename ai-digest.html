@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 22, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 23, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,50 +15,61 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 22, 2026</div>
+        <div class="digest-date-badge">December 23, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">Anthropic released Claude Opus 5.6 and Sonnet 5.6, with Opus 5.6 taking the top spot on the Artificial Analysis Intelligence Index. Research today focuses on agent teams, reasoning robustness, and how to keep AI-assisted peer review and automated research trustworthy.</p>
+        <p class="digest-intro">Boris Cherny says Claude now writes nearly all code merged on the Claude Code team, and Claude Opus 5.6 caught a code-execution bug in a Datasette plugin. Research today covers prompt injection in multi-agent finance systems, real-time computer-use agents, and cross-lingual refusal behavior.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
-        <h2 class="digest-section-title">Product &amp; Industry</h2>
+        <h2 class="digest-section-title">Tools &amp; Practical</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you</h3>
+              <h3>Quoting Boris Cherny</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Anthropic released Claude Sonnet 5.6 and Claude Opus 5.6, priced the same as their predecessors.</li>
-              <li>Simon Willison describes them as major capability upgrades, accompanied by a 2x usage limit and a free reset.</li>
+              <li>Per Boris Cherny, Claude wrote a low single-digit percentage of merged code at Anthropic when Claude Code launched in February 2025, and more than 80% fifteen months later.</li>
+              <li>He says it now writes nearly 100% and that he has not written a line by hand in over a year.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/23/boris-cherny/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Quoting Artificial Analysis</h3>
+              <h3>datasette-export-database 0.3a3</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2.</li>
-              <li>Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top scorer.</li>
+              <li>datasette-export-database 0.3a3 fixes a bug where exporting a database with a malicious filename could trigger code execution.</li>
+              <li>Simon Willison notes the bug was spotted by Claude Opus 5.6 while he was integrating the plugin into another project.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/22/datasette-export-database/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>anthropics/claude-code: v2.1.354</h3>
-              <span class="digest-source">Anthropic GitHub</span>
+              <h3>Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)</h3>
+              <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Claude Opus 5.6 (claude-opus-5-6) is now the default Opus model on most plans and providers, with 1M context at $4/$20 per Mtok.</li>
-              <li>Claude Sonnet 5.6 (claude-sonnet-5-6) is now the default Sonnet model, with 1M context at $2/$10 per Mtok.</li>
+              <li>Alex Garcia added OpenTelemetry support to Datasette earlier this year.</li>
+              <li>In a Datasette Advent video he uses traces to find a slow SQL query in a dashboard built on 7 million flights, then fixes it with indexes.</li>
             </ul>
-            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/22/opentelemetry-traces/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Fetching and streaming user-provided URLs with safehttpx</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Making user-initiated HTTP requests from inside a web application is described as a surprisingly gnarly problem, with attacks like server-side request forgery to consider.</li>
+              <li>The research piece evaluates fetching and streaming user-provided URLs with the safehttpx library.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -68,75 +79,58 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Scaling Up While Scaling Down: Enabling Coordination for Teams of Smaller Open-Weight Agents</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Studies how to scale multi-agent teams using smaller open-weight models instead of only proprietary ones.</li>
-              <li>Notes that proprietary teams are costly to run and hard to analyze because of hidden reasoning.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.31619" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>A Problem-Level View of Perturbation Robustness Prediction in Reasoning Models</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Reasoning models now solve olympiad mathematics, yet their answers can change when a problem is reworded or padded with irrelevant text.</li>
-              <li>Part of the AIMO Interpretability Challenge, which asks whether such fragility can be predicted for a given model and problem.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.31614" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Models Quote, Code Verifies, Humans Judge: Lessons for AI-Assisted Peer Review</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Applies the idea of trusting a model only where a machine can check it to AI-assisted peer review.</li>
-              <li>In the refereekit setup, the model answers with page-cited evidence, code verifies it, and humans make the judgment.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.31590" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Search-Budget Parity Auditing for AutoResearch in Recommender Systems</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>AutoResearch agents now run the experimental loop in recommender-systems research: implement, tune on validation data, and report gains over baselines.</li>
-              <li>Proposes auditing search-budget parity so that reported gains can be trusted.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.31572" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation</h3>
+              <h3>FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>DeskEval-Slides is a fine-grained, production-aligned benchmark for AI presentation generation.</li>
-              <li>Targets LLM agents in office workflows, where generating reliable and usable artifacts is essential.</li>
+              <li>The paper studies indirect prompt injection in financial multi-agent systems, where some agents read untrusted external data and more privileged agents take consequential actions.</li>
+              <li>It asks how this division of labor changes a system&#x27;s exposure to such attacks.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.31455" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.35728" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Tools &amp; Practical</h2>
-        <div class="digest-grid">
-
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Datasette Files (Datasette Advent Day 21)</h3>
-              <span class="digest-source">Simon Willison</span>
+              <h3>CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>datasette-files is a plugin that adds file storage and management to Datasette.</li>
-              <li>Content can live in a BLOB table, on the filesystem, or in object storage via plugins like datasette-files-s3, and files can be attached to existing rows.</li>
+              <li>Targets running dozens or hundreds of stateful AI agents alongside a local open-weights LLM on a single tight-RAM Linux host.</li>
+              <li>Identifies three bottlenecks in stock Linux and stock vLLM 0.35.0, including Linux swap keeping idle microVMs alive as host processes.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/21/datasette-files/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.35695" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Argues existing open-source computer-use agents remain turn-based and rely on heavyweight reasoning, which fails real-time requirements.</li>
+              <li>Explores full-duplex agents as an open-source path to real-time human-AI desktop collaboration.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.35593" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Tools Inside-Out: Improving Post-Training of Large Language Models for Function Calling</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Focuses on function calling in LLM agents, particularly deciding whether any available tool can fulfill a request.</li>
+              <li>Highlights the hard case where a tool looks relevant but cannot actually do the job, and proposes improved post-training.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.35696" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Not All Safety Failures Are Alike: Dissecting Cross-Lingual Refusal Behavior</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Poses the same 404 harmful requests in English and Hindi to Qwen3-8B and Llama-3.1-8B-Instruct.</li>
+              <li>Finds that a refusal rate alone hides what the model does instead, since models refuse less often in lower-resource languages.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.35721" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
