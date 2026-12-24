@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 23, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 24, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,61 +15,45 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 23, 2026</div>
+        <div class="digest-date-badge">December 24, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">Boris Cherny says Claude now writes nearly all code merged on the Claude Code team, and Claude Opus 5.6 caught a code-execution bug in a Datasette plugin. Research today covers prompt injection in multi-agent finance systems, real-time computer-use agents, and cross-lingual refusal behavior.</p>
+        <p class="digest-intro">Today&#x27;s AI digest pairs a Claude Code release for Windows users and Simon Willison&#x27;s Datasette Edit with fresh research on agent benchmarks for production systems, model dishonesty, and the shelf life of safety evidence. Several papers also push on low-resource language alignment and evidence-grounded answers.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
+        <h2 class="digest-section-title">Product &amp; Industry</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>anthropics/claude-code: v2.1.358</h3>
+              <span class="digest-source">Anthropic GitHub</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Claude Code v2.1.358 improves Windows auto mode.</li>
+              <li>It now checks an rm in Git Bash whose target is not written out, such as cd out &amp;&amp; rm -rf *, instead of asking or refusing.</li>
+            </ul>
+            <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
         <h2 class="digest-section-title">Tools &amp; Practical</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Quoting Boris Cherny</h3>
+              <h3>Datasette Edit (Datasette Advent Day 23)</h3>
               <span class="digest-source">Simon Willison</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Per Boris Cherny, Claude wrote a low single-digit percentage of merged code at Anthropic when Claude Code launched in February 2025, and more than 80% fifteen months later.</li>
-              <li>He says it now writes nearly 100% and that he has not written a line by hand in over a year.</li>
+              <li>Datasette Edit (edit.datasette.io) is a new way to create, modify, and clean SQLite database files.</li>
+              <li>It evolved from Datasette Lite, which runs Datasette in the browser using WebAssembly and Pyodide.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/23/boris-cherny/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>datasette-export-database 0.3a3</h3>
-              <span class="digest-source">Simon Willison</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>datasette-export-database 0.3a3 fixes a bug where exporting a database with a malicious filename could trigger code execution.</li>
-              <li>Simon Willison notes the bug was spotted by Claude Opus 5.6 while he was integrating the plugin into another project.</li>
-            </ul>
-            <a href="https://simonwillison.net/2026/Dec/22/datasette-export-database/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)</h3>
-              <span class="digest-source">Simon Willison</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Alex Garcia added OpenTelemetry support to Datasette earlier this year.</li>
-              <li>In a Datasette Advent video he uses traces to find a slow SQL query in a dashboard built on 7 million flights, then fixes it with indexes.</li>
-            </ul>
-            <a href="https://simonwillison.net/2026/Dec/22/opentelemetry-traces/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Fetching and streaming user-provided URLs with safehttpx</h3>
-              <span class="digest-source">Simon Willison</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Making user-initiated HTTP requests from inside a web application is described as a surprisingly gnarly problem, with attacks like server-side request forgery to consider.</li>
-              <li>The research piece evaluates fetching and streaming user-provided URLs with the safehttpx library.</li>
-            </ul>
-            <a href="https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://simonwillison.net/2026/Dec/23/datasette-edit/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -79,58 +63,80 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems</h3>
+              <h3>Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The paper studies indirect prompt injection in financial multi-agent systems, where some agents read untrusted external data and more privileged agents take consequential actions.</li>
-              <li>It asks how this division of labor changes a system&#x27;s exposure to such attacks.</li>
+              <li>The Production Engineering Benchmark (PEB) grades AI agents on live production systems.</li>
+              <li>It targets the gap left by frontier benchmarks that use fixed tests in frozen environments.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.35728" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.37838" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents</h3>
+              <h3>(Why) Are AI Models Dishonest?</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Targets running dozens or hundreds of stateful AI agents alongside a local open-weights LLM on a single tight-RAM Linux host.</li>
-              <li>Identifies three bottlenecks in stock Linux and stock vLLM 0.35.0, including Linux swap keeping idle microVMs alive as host processes.</li>
+              <li>Examines why LLMs generate dishonest claims that contradict their internal beliefs when pressured.</li>
+              <li>Prior work blames training that rewards agreeable responses; this paper asks which contextual features lead a model to be dishonest.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.35695" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.37768" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
+              <h3>The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Argues existing open-source computer-use agents remain turn-based and rely on heavyweight reasoning, which fails real-time requirements.</li>
-              <li>Explores full-duplex agents as an open-source path to real-time human-AI desktop collaboration.</li>
+              <li>Safety claims rest on evaluations of one specific system state, yet the systems keep changing through fine-tuning, distillation, prompting, and tool integration.</li>
+              <li>The paper looks at how to scope behavioral safety evidence across that LLM lifecycle.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.35593" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.37840" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Tools Inside-Out: Improving Post-Training of Large Language Models for Function Calling</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
+              <h3>MathStack-DE: A Natural-Language and Symbolic Mathematics Corpus with Executable Grading</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Focuses on function calling in LLM agents, particularly deciding whether any available tool can fulfill a request.</li>
-              <li>Highlights the hard case where a tool looks relevant but cannot actually do the job, and proposes improved post-training.</li>
+              <li>MathStack-DE is a natural-language and symbolic mathematics corpus with executable grading.</li>
+              <li>It builds on computer-aided assessment, where randomized parameters give one question many versions and typed answer fields restrict submissions.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.35696" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.37875" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Not All Safety Failures Are Alike: Dissecting Cross-Lingual Refusal Behavior</h3>
+              <h3>Decision Assistants</h3>
               <span class="digest-source">ArXiv cs.CL</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Poses the same 404 harmful requests in English and Hindi to Qwen3-8B and Llama-3.1-8B-Instruct.</li>
-              <li>Finds that a refusal rate alone hides what the model does instead, since models refuse less often in lower-resource languages.</li>
+              <li>Argues that as AI agents speed up execution, deciding what to do becomes the bottleneck.</li>
+              <li>Takes a step toward better decision support by training language models to predict the consequences of decisions.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.35721" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.37771" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Generating Data for Evidence-Grounded Scientific Question Answering</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Presents a data generation pipeline for evidence-grounded scientific question answering.</li>
+              <li>Aims to curb plausible but unsupported answers when the available evidence is incomplete or insufficient.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.37856" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>HausaPref: Toward LLM Alignment in Hausa with a Native-Speaker Preference Dataset</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>HausaPref is a pilot preference dataset for aligning LLMs in Hausa.</li>
+              <li>It contains 400 everyday prompts in eight categories, addressing the near-absence of preference data for African languages.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.37883" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
