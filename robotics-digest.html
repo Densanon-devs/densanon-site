@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robotics Morning Digest - December 24, 2026 | Densanon</title>
+  <title>Robotics Morning Digest - December 25, 2026 | Densanon</title>
   <meta name="description" content="Daily robotics news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,114 +15,81 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 24, 2026</div>
+        <div class="digest-date-badge">December 25, 2026</div>
         <h1>Robotics Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s robotics digest looks back at the year&#x27;s top robotics stories and covers the EU&#x27;s batch of machinery standards and a SEK 2.7 billion farm automation deal. In research, papers span multi-object navigation, flexible-cadence world models, surgical simulators and Titan descent planning. On the tools side, Open-RMF shows next-generation prototype demos and RoboTool brings kinematics to FreeCAD.</p>
+        <p class="digest-intro">Today&#x27;s robotics roundup looks at why humanoid robots are moving away from legs, plus new research on language-driven humanoid control, robust SLAM, and faster action-model inference. On the tools side, ROS Discourse brings a faster IPOPT solver, a Rust rewrite of the ros2 CLI, and notes from the latest ROS PMC meeting.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
-        <h2 class="digest-section-title">Research &amp; Papers</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>NavInOne addresses sequences of object searches, where an agent must carry experience from one search to the next.</li>
-              <li>The agent must also decide whether each target has been reached.</li>
-              <li>The paper argues that learning these decisions separately can overlook how they depend on each other.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.37792" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Spectral Latent World Models for Cadence-Flexible Planning</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Latent world models for planning are tied to a fixed time grid, such as frameskip 5 predictions on a 5-frame grid.</li>
-              <li>The paper proposes spectral latent world models for cadence-flexible planning.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.37900" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>From Passive Phantoms to Sensorized Testbeds: Physical Simulators for Robot-Assisted Surgery</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Physical simulators for robot-assisted surgery are moving from passive phantoms to sensorized testbeds.</li>
-              <li>Sensorized testbeds measure tool-tissue interaction, unlike passive phantoms that lack onboard skill assessment.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.37938" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Deep Reinforcement Learning for Planetary Exploration: Deploying IoT Networks During Descent to Titan</h3>
-              <span class="digest-source">ArXiv cs.RO</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>The paper applies deep reinforcement learning to deploying IoT networks during descent to Titan.</li>
-              <li>Titan&#x27;s haze hides its surface until the final kilometers of descent, preventing prior deployment planning.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.37969" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
         <h2 class="digest-section-title">Product &amp; Industry</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>The Top 5 Robotics Stories of 2026</h3>
+              <h3>Humanoid Robots Take a Step Back From Legs</h3>
               <span class="digest-source">IEEE Spectrum Robotics</span>
             </div>
             <ul class="digest-takeaways">
-              <li>IEEE Spectrum looks back at the top robotics stories of 2026.</li>
-              <li>It describes 2026 as a somewhat less bonkers year for robotics than recent ones.</li>
-              <li>It notes an uncomfortable amount of money is still being bet on robots solving problems they arguably don&#x27;t need to.</li>
+              <li>Fully humanoid robots promise to slot into human jobs by replicating the human form, but that promise remains unrealized.</li>
+              <li>Despite high-profile demonstrations, humanoids have yet to be deployed in any large-scale way.</li>
+              <li>The headline points to wheeled designs as a step back from legs.</li>
             </ul>
-            <a href="https://spectrum.ieee.org/top-robots-stories-2026" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://spectrum.ieee.org/wheeled-humanoid-robot" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Research &amp; Papers</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>SSPARC: Stable Streaming Parallel Text-to-Motion Humanoid Robot Controller</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>SSPARC is a text-to-motion controller that lets humanoid robots be driven by natural language.</li>
+              <li>It targets real-world use, where new instructions must be incorporated on the fly while other motions are still being coordinated.</li>
+              <li>The title describes the controller as stable, streaming, and parallel.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.39819" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>EU adopts around 800 harmonized machinery standards ahead of new regulations</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>Decision-Guided Adaptive Data Sampling for Autonomous Driving Model Training</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The European Commission adopted an implementing decision covering around 800 harmonized standards on December 16.</li>
-              <li>The standards help manufacturers meet safety requirements of the EU&#x27;s new Machinery Regulation.</li>
+              <li>Large driving datasets contain redundant scenes and biased distributions in which safety-critical scenarios are rare.</li>
+              <li>The paper proposes decision-guided adaptive data sampling for training autonomous driving models.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/23/eu-adopts-around-800-harmonized-machinery-standards-ahead-of-new-regulations/109371/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.39849" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Munters to sell foodtech business to farm automation specialist Big Dutchman for SEK 2.7 billion</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>A Robust SLAM System Enhanced for Degenerate Motion Scenarios via Semantic Filtering and Bayesian Motion Consistency</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Munters signed a binding agreement to sell its foodtech business, operating under the Speria brand, to Big Dutchman.</li>
-              <li>The deal values the business at SEK 2.7 billion (about $256.83 million) on a cash- and debt-free basis.</li>
-              <li>Big Dutchman is a German farm automation specialist.</li>
+              <li>Dynamic SLAM methods based on epipolar constraints tend to fail in geometrically degenerate motion such as pure rotation.</li>
+              <li>The proposed system adds semantic filtering and Bayesian motion consistency to stay robust in these scenarios.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/23/munters-to-sell-foodtech-business-to-farm-automation-specialist-big-dutchman-for-sek-2-7-billion/109370/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.39860" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Lights-out manufacturing: Are factories digitally ready for fully autonomous operations?</h3>
-              <span class="digest-source">Robotics &amp; Automation News</span>
+              <h3>SwiftRTC: Accelerating Real-Time Chunking in World Action Models Without Retraining</h3>
+              <span class="digest-source">ArXiv cs.RO</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Lights-out manufacturing is fast becoming a viable option for fully automated operations.</li>
-              <li>Connected systems, autonomous decision-making and trusted data are pivotal to turning the factory lights out, according to the article&#x27;s author.</li>
+              <li>Training-time real-time chunking (RTC) adds computational and time overhead, while inference-time RTC adds guidance latency.</li>
+              <li>SwiftRTC preserves the original RTC update on existing world action models without retraining.</li>
+              <li>A component called AutoAct is used to identify actions as part of the method.</li>
             </ul>
-            <a href="https://roboticsandautomationnews.com/2026/12/23/lights-out-manufacturing-are-factories-digitally-ready-for-fully-autonomous-operations/109369/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.39884" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
@@ -132,27 +99,51 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Happy Holidays from Open-RMF: Next-Gen Prototype Demos</h3>
+              <h3>Hybrid fleets on Next-Gen Open-RMF: combining fixed-path and MAPF-planned robots (Master&#x27;s thesis)</h3>
               <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>The Open-RMF team shared demos of its next-generation prototype.</li>
-              <li>The post gives a snapshot of how the multi-agent planning and execution stack is scaling.</li>
-              <li>It is a status update rather than a formal release.</li>
+              <li>A master&#x27;s student plans thesis work on traffic management for fleets of autonomous mobile robots in industrial environments.</li>
+              <li>The goal is to combine fixed-path robots and MAPF-planned robots on Next-Gen Open-RMF.</li>
+              <li>The work is intended to be released as open source.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/happy-holidays-from-open-rmf-next-gen-prototype-demos/61407" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/hybrid-fleets-on-next-gen-open-rmf-combining-fixed-path-and-mapf-planned-robots-masters-thesis/61454" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>## RoboTool: CAD-Native Robotics Kinematics and Pinocchio Integration in FreeCAD</h3>
+              <h3>smf: faster IPOPT for trajectory optimization and MPC, free and pip-installable</h3>
               <span class="digest-source">ROS Discourse</span>
             </div>
             <ul class="digest-takeaways">
-              <li>RoboTool is an independent robotics kinematics library with transparent mathematical implementations.</li>
-              <li>It covers robot analysis, differential kinematics and numerical inverse kinematics.</li>
-              <li>It integrates Pinocchio within FreeCAD.</li>
+              <li>smf is a free replacement solver for CasADi/IPOPT users, aimed at the linear-system solves that take much of the time.</li>
+              <li>It needs no HSL licence and no change to the model, and installs with pip install smf-solver.</li>
+              <li>The repository includes an example planning a drone&#x27;s flight past obstacles.</li>
             </ul>
-            <a href="https://discourse.openrobotics.org/t/robotool-cad-native-robotics-kinematics-and-pinocchio-integration-in-freecad/61405" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://discourse.openrobotics.org/t/smf-faster-ipopt-for-trajectory-optimization-and-mpc-free-and-pip-installable/61439" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>rost2: the ros2 CLI rewritten in Rust, with a diagnose command for AI agents</h3>
+              <span class="digest-source">ROS Discourse</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>rost2 is a rewrite of the ros2 command line in Rust, covering all 20 commands of ROS 2 Lyrical as a single file with no Python needed.</li>
+              <li>The author reports ros2 topic list taking 0.52 s versus 0.006 s for rost2.</li>
+              <li>It adds commands for AI agents, including rost2 diagnose.</li>
+            </ul>
+            <a href="https://discourse.openrobotics.org/t/rost2-the-ros2-cli-rewritten-in-rust-with-a-diagnose-command-for-ai-agents/61437" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>ROS PMC Minutes for December 22, 2026</h3>
+              <span class="digest-source">ROS Discourse</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>The ROS PMC met on Tuesday, December 22, 2026, with low attendance because of the holidays.</li>
+              <li>Several items were deferred to January.</li>
+              <li>Business included changes to the ROS 2 charter for PMC members.</li>
+            </ul>
+            <a href="https://discourse.openrobotics.org/t/ros-pmc-minutes-for-december-22-2026/61422" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
