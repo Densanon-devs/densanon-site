@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 27, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 29, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,70 +15,105 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 27, 2026</div>
+        <div class="digest-date-badge">December 29, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">A short holiday AI digest. Armin Ronacher looks back on a year of agentic engineering, Simon Willison says coding agents have lowered his tolerance for technical debt, and two smaller pieces on static Git hosting and a new Datasette plugin.</p>
+        <p class="digest-intro">Today&#x27;s AI digest is all research: a training-free way to speed up Mamba prefill, an evaluation of LLM agents doing text-to-SQL model improvement, and audits of accent and gender bias in speech and language models. Applied and formal work rounds it out, from LLM ensembles for medical literature screening to a Lean 4 verified proof and a new Turkic lexical resource.</p>
       </div>
     </section>
 
     <div class="container digest-content">
 
       <div class="digest-section">
-        <h2 class="digest-section-title">Community &amp; Opinion</h2>
+        <h2 class="digest-section-title">Research &amp; Papers</h2>
         <div class="digest-grid">
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Endings and Beginnings</h3>
-              <span class="digest-source">Simon Willison</span>
+              <h3>ReBound: Readout-Aware Boundary Pruning for Efficient Mamba Prefill</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Armin Ronacher&#x27;s end-of-year review of where agentic engineering stands and what needs to come next.</li>
-              <li>Willison shares Armin&#x27;s worry that the people who have opted out of agent tools are often the ones whose experience is most needed to shape them.</li>
-              <li>Worth reading in full if you build or use coding agents.</li>
+              <li>Mamba models decode efficiently, but prefill still runs every prompt token through every layer.</li>
+              <li>ReBound is a training-free, readout-aware boundary pruning method aimed at making Mamba prefill more efficient.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.41482" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>You Can&#x27;t Force People to Fix Things: An Interview with Colin Percival</h3>
-              <span class="digest-source">Simon Willison</span>
+              <h3>AutoResearch-SQL: Evaluating LLM Agents for Text-to-SQL Model Improvement</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Willison says that since he leaned into coding agents, his tolerance for technical debt has gone way down.</li>
-              <li>Debt used to be a trade of development time; when an agent can do the cleanup cheaply, leaving debt in place is harder to justify.</li>
-              <li>Posted as a comment on the Hacker News thread about Colin Percival&#x27;s interview.</li>
+              <li>AutoResearch-SQL asks whether LLM agents can improve a text-to-SQL model: pick promising methods, test them within a compute budget, and revise plans as evidence accumulates.</li>
+              <li>It is presented as a benchmark for evaluating agent decision-making in model-improvement research.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/27/hn-51072289/" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-        </div>
-      </div>
-      <div class="digest-section">
-        <h2 class="digest-section-title">Tools &amp; Releases</h2>
-        <div class="digest-grid">
-
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Publishing Git repos with a static site generator</h3>
-              <span class="digest-source">Simon Willison</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Alex Chan moved their public projects off GitHub to their own static hosting.</li>
-              <li>It works through Git&#x27;s &#x27;dumb&#x27; HTTP protocol, which can serve a read-only, cloneable repository from plain static files.</li>
-              <li>No Git server process is needed: any static host can serve clones.</li>
-            </ul>
-            <a href="https://simonwillison.net/2026/Dec/27/git-repos-static/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.41495" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>datasette-sparklines 0.1</h3>
-              <span class="digest-source">Simon Willison</span>
+              <h3>Accent Bias in Automatic Speech Recognition for South and Southeast Asian English Speakers</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
             </div>
             <ul class="digest-takeaways">
-              <li>A new Datasette plugin for rendering sparkline charts.</li>
-              <li>Willison built it while recording a video walkthrough.</li>
+              <li>Studies accent bias in English speech recognition across South and Southeast Asian speakers.</li>
+              <li>Argues that evaluations often pool non-native English speakers into one group or focus on a single accent, hiding differences.</li>
             </ul>
-            <a href="https://simonwillison.net/2026/Dec/25/datasette-sparklines/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.41478" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Compositional Gender Associations in Language Models</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Gender association audits usually score cues in isolation, though a model&#x27;s association may depend on how cues combine.</li>
+              <li>The paper tests whether isolated cue effects suffice to predict the association realized in a joint context.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.41493" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Proposes a bagging and meta-learning framework that ensembles multiple prompts and LLMs for systematic literature screening.</li>
+              <li>Applied to non-alcoholic fatty liver disease; ensemble strategies across prompts and LLMs were described as underexplored.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.41563" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel</h3>
+              <span class="digest-source">ArXiv cs.AI</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Presents a rigorous proof of a cyclic inequality for nonnegative reals with x^2+y^2+z^2=12, using a constrained Positivstellensatz certificate.</li>
+              <li>Includes an equality characterization and a Lean 4 formal proof, framed as a case study of upgrades to the DMVK verification kernel.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.41536" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>TurkicLex: A Lexical Knowledge Graph for the Turkic Languages</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>TurkicLex is an open lexical knowledge graph for the Turkic languages.</li>
+              <li>It combines 97 public resources, such as Wiktionary, wordnets, bilingual dictionaries and cognate lists, joining words across sources and scripts.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.41561" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Learned Rhythmic Transport for Compact Persian Poetic Meter Recognition</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>GeoMeter is a compact character-level classifier for Persian poetic meter.</li>
+              <li>It learns a monotone phase coordinate to recover syllable-weight regularities from a script that leaves many short vowels implicit.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.41526" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
