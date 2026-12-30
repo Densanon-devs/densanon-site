@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Morning Digest - December 29, 2026 | Densanon</title>
+  <title>AI Morning Digest - December 30, 2026 | Densanon</title>
   <meta name="description" content="Daily AI news digest - research, tools, and community highlights curated by Densanon.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/digest.css">
@@ -15,9 +15,9 @@
   <main>
     <section class="digest-hero">
       <div class="container">
-        <div class="digest-date-badge">December 29, 2026</div>
+        <div class="digest-date-badge">December 30, 2026</div>
         <h1>AI Morning <span>Digest</span></h1>
-        <p class="digest-intro">Today&#x27;s AI digest is all research: a training-free way to speed up Mamba prefill, an evaluation of LLM agents doing text-to-SQL model improvement, and audits of accent and gender bias in speech and language models. Applied and formal work rounds it out, from LLM ensembles for medical literature screening to a Lean 4 verified proof and a new Turkic lexical resource.</p>
+        <p class="digest-intro">Today&#x27;s digest leans on research into building reliable agent systems, from routing across many sub-agents to evaluating LLM judges, alongside efficiency work on KV-cache compression. On the industry side, Helen Toner weighs in on Google&#x27;s unclear statement about possibly stolen model weights. Practitioners also share hands-on takes, including voice-controlled 3D printing with OpenAI&#x27;s Skydive.</p>
       </div>
     </section>
 
@@ -29,91 +29,129 @@
 
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>ReBound: Readout-Aware Boundary Pruning for Efficient Mamba Prefill</h3>
+              <h3>How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Mamba models decode efficiently, but prefill still runs every prompt token through every layer.</li>
-              <li>ReBound is a training-free, readout-aware boundary pruning method aimed at making Mamba prefill more efficient.</li>
+              <li>Routing across a growing number of sub-agents (tools or skills) is becoming a key bottleneck in multi-agent systems.</li>
+              <li>Listing every sub-agent in the native function-calling interface or prompt fails at scale due to limited context.</li>
+              <li>The paper measures accuracy, latency, and cost in a production routing system.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.41482" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.45484" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>AutoResearch-SQL: Evaluating LLM Agents for Text-to-SQL Model Improvement</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>AutoResearch-SQL asks whether LLM agents can improve a text-to-SQL model: pick promising methods, test them within a compute budget, and revise plans as evidence accumulates.</li>
-              <li>It is presented as a benchmark for evaluating agent decision-making in model-improvement research.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.41495" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Accent Bias in Automatic Speech Recognition for South and Southeast Asian English Speakers</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Studies accent bias in English speech recognition across South and Southeast Asian speakers.</li>
-              <li>Argues that evaluations often pool non-native English speakers into one group or focus on a single accent, hiding differences.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.41478" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Compositional Gender Associations in Language Models</h3>
-              <span class="digest-source">ArXiv cs.CL</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Gender association audits usually score cues in isolation, though a model&#x27;s association may depend on how cues combine.</li>
-              <li>The paper tests whether isolated cue effects suffice to predict the association realized in a joint context.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.41493" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework</h3>
+              <h3>The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents</h3>
               <span class="digest-source">ArXiv cs.AI</span>
             </div>
             <ul class="digest-takeaways">
-              <li>Proposes a bagging and meta-learning framework that ensembles multiple prompts and LLMs for systematic literature screening.</li>
-              <li>Applied to non-alcoholic fatty liver disease; ensemble strategies across prompts and LLMs were described as underexplored.</li>
+              <li>LLM judges are proposed as building blocks for the audit and update-release layers of evolving enterprise agents.</li>
+              <li>The study tests whether judges can distinguish successful outcomes from mere compliance with standard operating procedures (SOPs).</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.41563" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.45506" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel</h3>
-              <span class="digest-source">ArXiv cs.AI</span>
-            </div>
-            <ul class="digest-takeaways">
-              <li>Presents a rigorous proof of a cyclic inequality for nonnegative reals with x^2+y^2+z^2=12, using a constrained Positivstellensatz certificate.</li>
-              <li>Includes an equality characterization and a Lean 4 formal proof, framed as a case study of upgrades to the DMVK verification kernel.</li>
-            </ul>
-            <a href="https://arxiv.org/abs/2612.41536" target="_blank" rel="noopener" class="card-link">Read full article</a>
-          </div>
-          <div class="digest-card">
-            <div class="digest-card-header">
-              <h3>TurkicLex: A Lexical Knowledge Graph for the Turkic Languages</h3>
+              <h3>BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression</h3>
               <span class="digest-source">ArXiv cs.CL</span>
             </div>
             <ul class="digest-takeaways">
-              <li>TurkicLex is an open lexical knowledge graph for the Turkic languages.</li>
-              <li>It combines 97 public resources, such as Wiktionary, wordnets, bilingual dictionaries and cognate lists, joining words across sources and scripts.</li>
+              <li>KV-cache memory is a major bottleneck for long-context LLM inference.</li>
+              <li>Most compression methods assign a fixed cache budget to every request, causing over- or under-allocation.</li>
+              <li>BRACE-KV selects the budget with risk control instead of a fixed allocation.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.41561" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.45573" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
           <div class="digest-card">
             <div class="digest-card-header">
-              <h3>Learned Rhythmic Transport for Compact Persian Poetic Meter Recognition</h3>
+              <h3>Steering with a Single Token Can Change a Language Model&#x27;s Choice of Strategy</h3>
               <span class="digest-source">ArXiv cs.CL</span>
             </div>
             <ul class="digest-takeaways">
-              <li>GeoMeter is a compact character-level classifier for Persian poetic meter.</li>
-              <li>It learns a monotone phase coordinate to recover syllable-weight regularities from a script that leaves many short vowels implicit.</li>
+              <li>Selects 30 feed-forward channels by alignment with a token&#x27;s output vector and applies fixed offsets only during thinking.</li>
+              <li>Tests whether this changes the model&#x27;s choice of strategy without prescribing a method.</li>
             </ul>
-            <a href="https://arxiv.org/abs/2612.41526" target="_blank" rel="noopener" class="card-link">Read full article</a>
+            <a href="https://arxiv.org/abs/2612.45557" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Gifted Education for Capable LLMs: What Sparse Teaching Improves When Every Answer Is Right</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Studies how sparse in-context teaching changes efficiency and solution strategies when accuracy is already near ceiling.</li>
+              <li>Draws on gifted-education ideas to ask what a teacher can still improve.</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.45520" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Context-Slot Priors in AI Source Selection for AEO and GEO: Controlled Measurements on One Model</h3>
+              <span class="digest-source">ArXiv cs.CL</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Examines whether the order of retrieved sources in context affects which ones an AI answer engine cites.</li>
+              <li>Relevant to answer engine and generative engine optimization (AEO/GEO).</li>
+            </ul>
+            <a href="https://arxiv.org/abs/2612.45621" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Product &amp; Industry</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Quoting Helen Toner</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Toner says that if Google&#x27;s model weights were not stolen, Google should make that crystal clear immediately.</li>
+              <li>She argues the current announcement makes it sound like the weights might have been taken.</li>
+              <li>That would be the first known case of this happening to a leading AI company.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/30/helen-toner/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+        </div>
+      </div>
+      <div class="digest-section">
+        <h2 class="digest-section-title">Tools &amp; Practical</h2>
+        <div class="digest-grid">
+
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Jarvis</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Uses OpenAI&#x27;s Skydive to voice control Bambu Studio on a Mac.</li>
+              <li>Describing a simple 3D object aloud gets it modeled and sent to the printer.</li>
+              <li>Willison calls it the most Tony Stark Jarvis experience he has had.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/30/jarvis/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Quoting Amos Wenger</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>Wenger enjoyed writing code by hand but says AI-assisted coding feels like graduating to a new level of agency.</li>
+              <li>Acknowledges that others are entitled to different deeply held convictions.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/30/amos-wenger/" target="_blank" rel="noopener" class="card-link">Read full article</a>
+          </div>
+          <div class="digest-card">
+            <div class="digest-card-header">
+              <h3>Datasette video advent calendar retrospective</h3>
+              <span class="digest-source">Simon Willison</span>
+            </div>
+            <ul class="digest-takeaways">
+              <li>From December 1 to 25, a short daily video illustrated a feature added to the Datasette ecosystem in 2026.</li>
+              <li>Willison recorded 22 of the 25 videos and Alex Garcia made the other 3.</li>
+            </ul>
+            <a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" target="_blank" rel="noopener" class="card-link">Read full article</a>
           </div>
         </div>
       </div>
